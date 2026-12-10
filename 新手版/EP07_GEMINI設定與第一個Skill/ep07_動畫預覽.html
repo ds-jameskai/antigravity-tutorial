@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP07｜調教最懂你的家教：GEMINI.md 與第一個 Skill</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .skill-pill {
+      display: inline-block; background: linear-gradient(135deg, var(--teal), #34d399);
+      color: #fff; padding: 0.35cqw 0.95cqw; border-radius: 999px; font-weight: 900; font-size: 0.98cqw;
+    }
+    .memo-box {
+      background: #fffbeb; border: 2.5px dashed #f59e0b; border-radius: 1.05cqw; padding: 0.95cqw 1.15cqw;
+      font-size: 0.9cqw; line-height: 1.56;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill">
+      <span class="tag">EP07</span>
+      <span>GEMINI.md 與 Skill</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">第三站開張！<span class="hl">不用每次開新對話都重講一遍規則！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😫 以前每次開新對話…</h3>
+            <div class="step-row warn">💬 「我是AI 學習新手、用繁體中文、數學不要直接給答案、用珍珠奶茶比喻…」</div>
+            <div class="step-row warn">🔁 換一個對話就要重新打一次，手超痠！</div>
+          </div>
+          <div class="card-box">
+            <h3>⚡ 今天學會這兩大超能力！</h3>
+            <div class="step-row ok">📌 <strong>GEMINI.md（常駐備忘錄）</strong>：每次開新對話，AI 自動先讀過這張家教規定小紙條！</div>
+            <div class="step-row ok">🎯 <strong><code>/learn</code> 存成 Skill（自動觸發必殺技）</strong>：把複習 SOP 存成技能卡，以後只要說「幫我做段考複習」，AI 就自動啟動這招！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：什麼是 GEMINI.md -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">超能力①：<span class="hl">GEMINI.md ＝ 貼在書桌前的「家教規定小紙條」</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📄 放在專案最外層的 <code>GEMINI.md</code></h3>
+            <div class="memo-box">
+              <strong># 我的家教規定</strong><br>
+              1. 我是<strong>AI 學習新手</strong>，一律用繁體中文。<br>
+              2. 語氣可愛像漢頓小老師，多用<strong>珍奶 🧋／動漫</strong>比喻。<br>
+              3. 數學題<strong>先給小提示不暴雷解答</strong>。<br>
+              4. 筆記結尾自動附 <strong>3 題不超綱小考</strong>！
+            </div>
+          </div>
+          <div class="card-box warm">
+            <h3>🧠 它什麼時候會生效？</h3>
+            <div class="step-row ok">✅ <strong>每輪自動載入</strong>：只要檔名叫 <code>GEMINI.md</code> 放在專案根目錄，在這個專案開任何對話 AI 都會自動遵守！</div>
+            <div class="step-row ok">✏️ <strong>隨時能改</strong>：想換成「用貓咪做比喻」，請 AI 幫你改那一行就好！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：開新對話實測 GEMINI.md -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實測看看！<span class="hl">開一個「全新對話」，AI 真的全記得！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 全新生物對話</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-side-sec">已建好 GEMINI.md</div>
+              <div class="agy-chat-row active">全新生物對話</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s3U" style="display:none;">請問「半透膜／滲透作用」是什麼意思？（我一句規定都沒重打喔！）</div>
+                <div class="msg-ai" id="s3A" style="display:none;">
+                  🧋 嗨！漢頓小老師用<strong>珍珠奶茶</strong>比喻給你聽：細胞膜就像「吸管濾網」，小顆的水分子過得去，大顆的珍珠（大分子）就過不去！<br>
+                  📝 <strong>最後依約定附 3 題小考：</strong>1. 水會從哪邊往哪邊跑呢？…
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area ph">一句規定都不用重打，AI 自己記得所有規則！</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill" style="background:#fef3c7;color:#92400e;font-weight:800;">📌 GEMINI.md（生效中）</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：Skill + /learn 真實機制 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">超能力②：<span class="hl">用 <code>/learn</code> 存成 Skill 技能卡（會自動感應啟動！）</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：點 ＋ → 操作，呼叫 /learn 存成 Skill</span>
+            <video class="live-vid-player" src="../../assets/videos/ep07_slash_skills.mp4" poster="../../assets/videos/ep07_slash_skills_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>⚡ 用 /learn 把好方法存成永久技能卡！</h3>
+            <div class="step-row ok">① 點輸入框左下「＋ → 操作」（或直接打 <code>/</code>），立刻跳出內建快捷指令表。</div>
+            <div class="step-row ok">② 輸入 <code>/learn</code>，AI 會把你剛剛最滿意的作業流程封裝成 <code>SKILL.md</code>！</div>
+            <div class="step-row">③ 下次只要說「幫我做每週錯題複習」，AI 就會自動感應啟動，不用再重打落落長指令！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：實戰建立 GEMINI.md -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰演示：<span class="hl">一鍵建好 GEMINI.md → 審閱允許 → 立刻生效！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 設定我的 AI 家教</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">設定我的 AI 家教</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">請依《範本_個人專屬GEMINI.md》在專案最外層建立 <code>GEMINI.md</code>！</div>
+                <div class="msg-ai" id="s5Ai" style="display:none;">✅ <code>GEMINI.md</code> 貼到你的數位書桌前囉！現在按左上「＋ 新增對話」問我問題，我都會自動切換成漢頓小老師模式！</div>
+              </div>
+              <div class="composer-card"><div class="composer-input-area ph">也可以接著輸入「/learn」把段考複習 SOP 存成技能卡！</div><div class="composer-bottom"><div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div><div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div></div></div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card"><div class="ov-title">總覽</div><div class="ov-file-pill" id="s5Out" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">📌 GEMINI.md</div></div>
+            </aside>
+          </div>
+          <div class="review-modal" id="s5Modal">
+            <h4>🔒 請求審閱｜建立專案家教規定</h4>
+            <div class="review-list">📌 新增：<code>GEMINI.md</code>（純文字規則檔）</div>
+            <div class="review-actions"><button class="btn-deny">拒絕</button><button class="btn-allow" id="s5Allow">✓ 允許執行</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟互動練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你調教專屬 AI 家教啦！<span class="hl">跟著 4 步拿徽章</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 找到《範本_個人專屬GEMINI.md》（可在右側按 Preview 預覽）<span class="chk-sub">EP07_GEMINI設定與第一個Skill / 範本_個人專屬GEMINI.md</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 在你的學習專案最外層建立 <code>GEMINI.md</code><span class="chk-sub">複製右邊第 1 句咒語，可換成自己最喜歡的飲料或動漫比喻</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 點左上「＋ 新增對話」，驗證 AI 不用提醒就記得！<span class="chk-sub">問一個自然或數學問題，看有沒有用你的比喻＆不暴雷解答</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 輸入 <code>/learn</code> 存一個「段考複習」Skill 並用白話呼叫測試！<span class="chk-sub">存好後開新對話直接說「請幫我做段考複習」，看 AI 自動啟動技能！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>📌 第 1 句：建立專屬 GEMINI.md</h4>
+              <div class="prompt-copy-box" id="pGem">請幫我在這個專案根目錄建立《GEMINI.md》，內容參考附件《範本_個人專屬GEMINI.md》，並把比喻風格加上我最喜歡的「珍珠奶茶跟可愛動漫」！</div>
+              <div class="bench-btn-row" style="margin-top:0.32cqw;"><button class="bench-btn coral" data-copy-target="pGem">📋 複製第 1 句</button></div>
+              <h4 style="margin-top:0.48cqw;">⚡ 第 2 句：用 /learn 存下自動感應 Skill</h4>
+              <div class="prompt-copy-box" id="pSkill">/learn 請把「先整理重點比較表 → 標出常考陷阱 → 最後出 5 題不超綱小考（先藏答案）」存成一個「段考複習」Skill，以後只要我提到要段考複習就自動照這個 SOP 執行！</div>
+              <div class="bench-btn-row" style="margin-top:0.32cqw;">
+                <button class="bench-btn teal" data-copy-target="pSkill">📋 複製第 2 句（/learn）</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分驗收標準：</strong><br>
+              ① 專案根目錄出現 <code>GEMINI.md</code>，開新對話問問題自動用珍奶比喻<br>
+              ② <code>/learn</code> 成功建立技能檔 <code>SKILL.md</code>，之後直接說「幫我段考複習」就自動照 SOP 出表格＋小考！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：EP08 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">幫 AI 裝「外掛」！拍段考表直接建 Google 行事曆</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP08</span>
+            <h3>通知單拍照一秒排進行事曆 ＋ 整理老師 Gmail 📅✨</h3>
+            <p>下一集漢頓小老師要帶你打開左側欄「<strong>🧩 外掛（Plugins）</strong>」，把學校的段考日程表拍照丟給 AI，自動排好行事曆與前一天複習提醒！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">📅 Google Calendar 外掛</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 12/17 08:20 國文段考<br>✓ 12/16 20:00 提醒準備 2B 鉛筆！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP06_專屬出題機與驗算/ep06_動畫預覽.html">◀ 回到 EP06：專屬出題機</a>
+            <a class="ep-cta-btn primary" href="../EP08_外掛接行事曆與Gmail/ep08_動畫預覽.html">立刻進入 EP08：外掛接行事曆與 Gmail ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：寫一次家教規則，以後每個對話都自動遵守！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第三站超能力珊瑚礁第 7 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "每次開新對話都要重複交代我是新手、不要直接給答案，是不是覺得好麻煩？" },
+          { ms: 5200, text: "今天教你兩招超能力：常駐備忘錄 GEMINI.md，還有用斜線 learn 存下會自動感應啟動的 Skill 技能卡！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：GEMINI.md 就像貼在書桌前的家教小紙條！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "只要在你的專案最外層放一個名叫 GEMINI.md 的檔案，它就像貼在書桌前的小紙條，每次開新對話 AI 都會自動先讀過！" },
+          { ms: 5000, text: "你可以寫清楚要用台灣繁中、數學先給小提示、甚至指定用珍珠奶茶來舉例喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：開新對話一句規定都不用重打，AI 自己記得用珍奶比喻！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "看！建好之後按左上角新增對話，問它什麼是半透膜，我一句規定都沒重打——", fn: ({ later, $ }) => { $("s3U").style.display = "block"; later(() => { $("s3A").style.display = "block"; }, 700); } },
+          { ms: 5000, text: "AI 馬上用珍奶跟吸管濾網比喻給你聽，結尾還乖乖附上 3 題小考，超級聰明對吧！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：存好的 Skill 不用打斜線！直接用白話說「幫我段考複習」就會自動啟動！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "那什麼是 Skill 技能卡呢？GEMINI.md 是每天都遵守的家規，而 Skill 是遇到特定任務才會自動打開的專業秘笈！" },
+          { ms: 5800, text: "先用內建指令斜線 learn 把整理表格加小考的步驟存成段考複習技能；以後不用打斜線，直接用白話說「幫我做段考複習」，AI 就會自動感應啟動這招喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：允許建立 GEMINI.md 之後，別忘了開新對話實測看看！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "實作超簡單！把我們準備的《範本_個人專屬GEMINI.md》交給 AI，請它在專案最外層建好，審閱按下允許執行。", fn: ({ later, $ }) => { $("s5Modal").classList.add("show"); $("s5Allow").classList.add("pulse"); later(() => { $("s5Modal").classList.remove("show"); $("s5Ai").style.display = "block"; $("s5Out").style.display = "block"; }, 2200); } },
+          { ms: 4600, text: "這樣你的 Antigravity 就正式變成最懂你的客製化小家教了！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：加一條屬於你自己的小規定，開新對話測試拿徽章！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "輪到你動手設定啦！右邊第一句幫你建好 GEMINI.md，第二句用斜線 learn 存下段考複習技能卡。" },
+          { ms: 5000, text: "建好後一定要按左上「新增對話」用白話測試一下自動感應的效果，完成 4 步驟就打勾領徽章喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：下一集幫 AI 裝上 Google 行事曆跟 Gmail 外掛！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "下一集第 8 集超帥！漢頓小老師要幫 AI 裝上外掛，把學校發的段考表拍照直接寫進 Google 行事曆！" },
+          { ms: 4600, text: "還會教你整理班導師的通知信不漏接重點，我們第 8 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep07",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 2) { $("s3U").style.display = "none"; $("s3A").style.display = "none"; }
+        if (idx === 4) { $("s5Modal").classList.remove("show"); $("s5Allow").classList.remove("pulse"); $("s5Ai").style.display = "none"; $("s5Out").style.display = "none"; }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Kitty・進階實戰坊｜Antigravity 互動教學</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --pink: #e11d48;
+      --pink-dark: #9f1239;
+      --pink-soft: #ffe4e6;
+      --pink-border: #fda4af;
+      --slate: #1e293b;
+      --bg: linear-gradient(155deg, #fff1f2 0%, #f8fafc 46%, #f1f5f9 100%);
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    .wrap {
+      max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+
+    .hero {
+      background: #fff; border: 2.5px solid var(--pink-border); border-radius: 26px;
+      padding: 28px 28px 26px; box-shadow: var(--shadow); position: relative;
+      display: grid; grid-template-columns: 122px 1fr 258px; gap: 22px; align-items: center;
+    }
+    @keyframes stampFloat {
+      0%, 100% { transform: rotate(-2.4deg) translateY(0); }
+      50% { transform: rotate(-1.1deg) translateY(-2px); }
+    }
+    .map-edge-stamp {
+      position: absolute; top: -23px; left: 28px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 18px; border-radius: 16px;
+      font-size: 15px; font-weight: 900; letter-spacing: 0.02em; color: #fff;
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.26);
+      animation: stampFloat 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes stampFloatRight {
+      0%, 100% { transform: rotate(2deg) translateY(0); }
+      50% { transform: rotate(0.8deg) translateY(-2px); }
+    }
+    .home-edge-btn {
+      position: absolute; top: -23px; right: 28px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 18px; border-radius: 16px;
+      font-size: 14.5px; font-weight: 900; letter-spacing: 0.02em;
+      text-decoration: none; color: #78350f;
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.24);
+      animation: stampFloatRight 3.2s ease-in-out infinite;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .home-edge-btn:hover {
+      animation: none;
+      transform: rotate(0deg) translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(245, 158, 11, 0.34);
+    }
+    @media (max-width: 640px) {
+      .map-edge-stamp { left: 12px; padding: 5px 10px; font-size: 11.8px; top: -17px; }
+      .home-edge-btn { right: 12px; padding: 5px 10px; font-size: 11.8px; top: -17px; }
+    }
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .hero-actions { width: 100%; max-width: 320px; }
+    }
+    .kitty-badge {
+      width: 122px; height: 136px; border-radius: 24px;
+      background: linear-gradient(145deg, #fff1f2, #ffe4e6);
+      border: 2.5px solid var(--pink-border);
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px; overflow: hidden;
+    }
+    .kicker {
+      display: inline-block; background: var(--pink-soft); color: var(--pink-dark);
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .hero h1 { margin: 8px 0 8px; font-size: clamp(23px, 2.8vw, 31px); font-weight: 900; color: var(--slate); }
+    .hero p { margin: 0 0 12px; font-size: 14.8px; line-height: 1.62; color: #475569; }
+    .mascot-bubble {
+      background: #fff5f7; border: 2px solid #fecdd3; border-radius: 16px;
+      padding: 11px 15px; font-size: 14.2px; line-height: 1.65; color: #334155; font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .prog-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .prog-track {
+      flex: 1; min-width: 170px; height: 11px; background: #ffe4e6; border-radius: 999px; overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #fb7185, #e11d48);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+    .prog-label { font-size: 13px; font-weight: 800; color: var(--pink-dark); }
+
+    .hero-actions {
+      display: flex; flex-direction: column; gap: 9px; align-items: stretch;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border-radius: 999px; padding: 11px 16px; font-size: 14px; font-weight: 800;
+      text-decoration: none; border: none; cursor: pointer; transition: transform 0.14s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-pink { background: var(--pink); color: #fff; box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25); }
+    .btn-soft { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; }
+    .btn-soft:hover { border-color: var(--pink); color: var(--pink-dark); }
+
+    /* 專案架構與看檔小抄彈窗 */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border: 2.5px solid var(--pink-border); border-radius: 24px;
+      max-width: 780px; width: 100%; padding: 24px 26px;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.28);
+      display: flex; flex-direction: column; gap: 12px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+      background: var(--pink-soft); color: var(--pink-dark);
+    }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: #f1f5f9; color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-card {
+      background: #fff5f7; border: 2px solid #fecdd3; border-radius: 16px; padding: 14px 16px;
+      font-size: 13.5px; line-height: 1.6;
+    }
+    .guide-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--pink-dark); }
+    .tree-pre {
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 11px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.2px; line-height: 1.55;
+      margin: 6px 0; overflow-x: auto; white-space: pre;
+    }
+    .voice-picker {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff5f7; border: 1.5px solid var(--pink-border); border-radius: 999px;
+      padding: 6px 12px; font-size: 12.8px; font-weight: 800; color: var(--pink-dark);
+    }
+    .voice-picker select {
+      border: none; background: transparent; font-size: 12.8px; font-weight: 800;
+      color: var(--slate); outline: none; cursor: pointer;
+    }
+    .reset-link {
+      background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: underline; align-self: center;
+    }
+
+    .stage-block {
+      background: rgba(255,255,255,0.75); border: 2px solid #e2e8f0; border-radius: 24px;
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .stage-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stage-tag {
+      background: var(--slate); color: #fff; font-size: 12.2px; font-weight: 800;
+      padding: 4px 11px; border-radius: 999px;
+    }
+    .stage-title { margin: 0; font-size: 19px; font-weight: 900; color: var(--slate); }
+    .stage-sub { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+
+    .ep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    @media (max-width: 820px) { .ep-grid { grid-template-columns: 1fr; } }
+
+    .ep-card {
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 20px;
+      padding: 17px 18px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; gap: 9px; text-decoration: none; color: inherit;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .ep-card.open:hover {
+      transform: translateY(-3px); border-color: var(--pink);
+      box-shadow: 0 16px 34px rgba(225, 29, 72, 0.14);
+    }
+    .ep-card.locked {
+      background: #f8fafc; opacity: 0.86; cursor: default;
+    }
+    .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ep-code {
+      background: var(--pink); color: #fff; font-size: 12px; font-weight: 900;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .ep-card.locked .ep-code { background: #64748b; }
+    .ep-status {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #fff1f2; color: var(--pink-dark);
+    }
+    .ep-status.done { background: #dcfce7; color: #166534; }
+    .ep-status.locked { background: #e2e8f0; color: #475569; }
+    .ep-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--slate); line-height: 1.38; }
+    .ep-card p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.56; }
+    .ep-out {
+      margin-top: auto; background: #fff5f7; border: 1.5px solid #fecdd3;
+      border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: var(--pink-dark);
+    }
+    .ep-card.locked .ep-out { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+    .ep-foot {
+      display: flex; align-items: center; justify-content: space-between; font-size: 12.2px; font-weight: 700; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="map-edge-stamp">🧭 進階學習地圖・4 階段 10 集</div>
+      <a class="home-edge-btn" href="../index.html">🏠 課程首頁 ↩</a>
+      <div class="kitty-badge" id="adultHeroKitty">
+        <img src="../assets/kitty_rig/body.png" alt="Hello Kitty" style="width:100%;height:100%;object-fit:contain;" />
+      </div>
+      <div>
+        <h1>Hello Kitty・進階實戰坊</h1>
+        <div class="mascot-bubble" id="advHeroSpeech">
+          歡迎來到進階實戰基地！下面 4 大階段、10 集攻略帶你一路打通模型調度、Context 工程、BI 看板與多子代理協作——往下點「<strong>EP01</strong>」立刻開工！🎀✨
+        </div>
+        <div class="prog-row">
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-label" id="progLabel">實戰進度 0 / 1 集</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-soft" href="../名詞小字典.html" style="background:#fffdf2;border-color:#f59e0b;color:#92400e;">📚 AI 名詞小字典</a>
+        <button class="btn btn-soft" id="btnOpenAdvGuide" style="background:#fff5f7;border-color:var(--pink-border);color:var(--pink-dark);">🗂️ 專案架構範本＆看檔小抄</button>
+        <label class="voice-picker">
+          <span>預設配音</span>
+          <select id="advVoiceSelect" title="選擇進階版預設配音員">
+            <option value="hsiaochen">曉臻（溫柔知性）</option>
+            <option value="hsiaoyu">曉雨（活潑女聲）</option>
+            <option value="yunxi">雲希（陽光男聲）</option>
+            <option value="xiaoyi">小藝（可愛卡通）</option>
+          </select>
+        </label>
+        <button class="reset-link" id="btnReset">↺ 重設進階版進度</button>
+      </div>
+    </header>
+
+    <main id="mapContainer" style="display:flex;flex-direction:column;gap:20px;"></main>
+  </div>
+
+  <!-- 進階必看：4 層工程專案架構 ＆ 右側面板看檔速查 -->
+  <div class="modal-backdrop" id="advGuideModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-badge">🎀 Hello Kitty 進階速查表</span>
+        <button class="modal-close" id="advGuideClose" aria-label="關閉">✕</button>
+      </div>
+      <h2 style="margin:0;font-size:20px;color:var(--slate);">標準 4 層工作區架構 ＆ 右側面板開檔全攻略</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>📁 1. 進階 4 層標準專案架構</h3>
+          <div><strong>漸進揭露設計：</strong>AI 開新對話先讀 <code>README.md</code>，不把全部大檔塞進 Context！</div>
+          <div class="tree-pre">📁 Project_Root/
+├── 📌 GEMINI.md（專案憲法與資安鐵律）
+├── 🧭 README.md（40 行內單一真相總索引）
+├── 📥 00_Inbox/（原始會議錄音/草圖/LINE紀錄）
+├── 📋 01_Specs/（定案規格書與合約重點）
+├── 📊 02_Data/（乾淨報價 CSV 與 API 快照）
+└── 📦 99_Outputs/（HTML 看板 / 簡報 / Word 交付）</div>
+          <button class="btn btn-pink" id="btnCopyAdvTree" style="width:100%;padding:8px 14px;font-size:13px;margin-top:6px;">📋 一鍵複製指令：幫我建好 4 層標準專案架構！</button>
+        </div>
+
+        <div class="guide-card" style="background:#f8fafc;border-color:#cbd5e1;">
+          <h3 style="color:var(--slate);">👀 2. 右側面板快捷鍵＆開檔速查</h3>
+          <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:8px;">
+            <strong>🎛️ 右上角 2 顆切換鈕：</strong><br>
+            • <strong><code>⌥⌘O</code> 切換預覽面板</strong>：開關「總覽」浮動小卡（檔案／外掛／背景任務）。<br>
+            • <strong><code>⇧⌘B</code> 切換側邊面板</strong>：展開右半邊工作區（搜尋／<code>Open File</code>／內建瀏覽器／側邊問題）。
+          </div>
+          <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:8px;">
+            <strong>📝 看 <code>.md</code> 報告／總索引：</strong><br>
+            點右側「資料夾 → 點開 <code>.md</code>」，上方直接按 <strong><code>Preview</code></strong> 看表格排版（<code>Raw</code> 切回原始碼），還能點 <strong><code>＋</code></strong> 開多分頁對照！
+          </div>
+          <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;">
+            <strong>📊 看 <code>.html</code> 互動 BI 看板／簡報：</strong><br>
+            右側只顯示程式碼，請用 <strong>Chrome／Safari</strong> 開啟（或在本資料夾起 <code>localhost</code> 讓右側內建瀏覽器看）！
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/hellokitty_rig.js"></script>
+  <script src="course_hub_adv.js"></script>
+  <script>
+    (function () {
+      if (window.createHelloKittyRig) {
+        const kitty = window.createHelloKittyRig(document.getElementById("adultHeroKitty"), "../assets");
+        if (kitty) kitty.setMood("waving");
+      }
+
+      const CP = window.CourseProgress;
+      const stages = window.COURSE_STAGES || [];
+      const episodes = window.COURSE_EPISODES || [];
+
+      const vSel = document.getElementById("advVoiceSelect");
+      if (vSel) {
+        vSel.value = CP.getVoice();
+        vSel.addEventListener("change", () => CP.setVoice(vSel.value));
+      }
+
+      const btnReset = document.getElementById("btnReset");
+      if (btnReset) {
+        btnReset.addEventListener("click", () => {
+          CP.reset(true);
+          renderMap();
+        });
+      }
+
+      function renderMap() {
+        const summary = CP.getSummary();
+        const pct = summary.openCount ? Math.round((summary.completedEps / summary.openCount) * 100) : 0;
+        document.getElementById("progFill").style.width = pct + "%";
+        document.getElementById("progLabel").textContent =
+          `實戰進度 ${summary.completedEps} / ${summary.openCount} 集（檢核 ${summary.checkedChallenges}/${summary.totalOpenChallenges}）`;
+
+        const advSpeech = document.getElementById("advHeroSpeech");
+        if (advSpeech) {
+          if (summary.completedEps >= summary.openCount && summary.openCount > 0) {
+            advSpeech.innerHTML = `恭喜滿星通關全部 10 集實戰！你已掌握從模型調度到多子代理編排的完整工程流，隨時可點下方任一關卡重溫！🎀🏆`;
+          } else if (summary.checkedChallenges > 0 || CP.isWatched(summary.nextEp.id)) {
+            advSpeech.innerHTML = `歡迎回來！你的實戰檢核進度都存好囉～往下滑可自由切換關卡，下一站推薦接著挑戰「<strong>${summary.nextEp.code}：${summary.nextEp.shortTitle}</strong>」！🚀`;
+          } else {
+            advSpeech.innerHTML = `歡迎來到進階實戰基地！下面 4 大階段、10 集攻略帶你一路打通模型調度、Context 工程、BI 看板與多子代理協作——往下點「<strong>EP01</strong>」立刻開工！🎀✨`;
+          }
+        }
+
+        const host = document.getElementById("mapContainer");
+        host.innerHTML = "";
+        stages.forEach((st) => {
+          const eps = episodes.filter((e) => e.stage === st.id);
+          const sec = document.createElement("section");
+          sec.className = "stage-block";
+          sec.style.background = st.bg;
+          sec.innerHTML = `
+            <div class="stage-head">
+              <div class="stage-title-wrap">
+                <span class="stage-tag">${st.badge}</span>
+                <h2 class="stage-title">${st.emoji} ${st.name}</h2>
+              </div>
+              <span class="stage-sub">${st.tagline}</span>
+            </div>
+            <div class="ep-grid"></div>
+          `;
+          const grid = sec.querySelector(".ep-grid");
+          eps.forEach((ep) => {
+            const status = CP.getEpStatus(ep.id);
+            const isOpen = !!ep.href;
+            const checks = CP.getChecks(ep.id, ep.challengeCount);
+            const doneCnt = checks.filter(Boolean).length;
+            const el = document.createElement(isOpen ? "a" : "article");
+            el.className = "ep-card " + (isOpen ? "open" : "locked");
+            if (isOpen) el.href = ep.href;
+
+            let badgeTxt = "📝 規劃完成・即將上線";
+            let badgeCls = "locked";
+            if (status === "done") { badgeTxt = "🎀 已達標破關"; badgeCls = "done"; }
+            else if (status === "in_progress") { badgeTxt = `進行中 (${doneCnt}/${ep.challengeCount})`; badgeCls = ""; }
+            else if (isOpen) { badgeTxt = "▶ 已上線・點擊開課"; badgeCls = ""; }
+
+            el.innerHTML = `
+              <div class="ep-top">
+                <span class="ep-code">${ep.icon} ${ep.code}</span>
+                <span class="ep-status ${badgeCls}">${badgeTxt}</span>
+              </div>
+              <h3>${ep.title}</h3>
+              <p>${ep.summary}</p>
+              <div class="ep-out">📦 實戰產出：${ep.output}</div>
+              <div class="ep-foot">
+                <span>⏱️ 約 ${ep.duration}</span>
+                <span>${isOpen ? `檢核進度 ${doneCnt} / ${ep.challengeCount} →` : "即將開拍"}</span>
+              </div>
+            `;
+            grid.appendChild(el);
+          });
+          host.appendChild(sec);
+        });
+      }
+
+      renderMap();
+
+      const advGuideModal = document.getElementById("advGuideModal");
+      const btnOpenAdvGuide = document.getElementById("btnOpenAdvGuide");
+      const advGuideClose = document.getElementById("advGuideClose");
+      const btnCopyAdvTree = document.getElementById("btnCopyAdvTree");
+      if (btnOpenAdvGuide && advGuideModal) {
+        btnOpenAdvGuide.addEventListener("click", () => advGuideModal.classList.add("open"));
+        advGuideClose.addEventListener("click", () => advGuideModal.classList.remove("open"));
+        advGuideModal.addEventListener("click", (e) => {
+          if (e.target === advGuideModal) advGuideModal.classList.remove("open");
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") advGuideModal.classList.remove("open");
+        });
+      }
+      if (btnCopyAdvTree) {
+        btnCopyAdvTree.addEventListener("click", () => {
+          const prompt = "請在目前專案幫我建立標準 4 層資料夾：00_Inbox、01_Specs、02_Data、99_Outputs，並新增 40 行內的專案總索引 README.md 與基本 GEMINI.md。";
+          const done = () => {
+            btnCopyAdvTree.textContent = "✅ 已複製！去 Antigravity 按 ⌘V 貼上";
+            setTimeout(() => { btnCopyAdvTree.textContent = "📋 一鍵複製指令：幫我建好 4 層標準專案架構！"; }, 2500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(prompt).then(done).catch(done);
+          } else done();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

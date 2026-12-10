@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP05｜顧問級 HTML 簡報轉 PDF 與企業公版 Word 套版</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP05</span><span>HTML 簡報與公版套版</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">兩種職場交付情境：<span class="hl">高美感對外提案 vs 強制公版對內結案</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🎨 情境 A：要讓老闆／客戶驚豔</h3>
+            <div class="step-row ok">直接叫 AI 生 PPT 常排出滿滿純文字白底條列。改採 <strong>「講稿 MD → 單檔 HTML 簡報 → ⌘P 匯出 PDF」</strong>，版面立刻變顧問級！</div>
+          </div>
+          <div class="card-box">
+            <h3>📄 情境 B：公司規定要用指定 .docx / .pptx 公版</h3>
+            <div class="step-row ok">不能隨便換版型！這時要用 <strong>Python 替換公版佔位符（Placeholders）</strong>，完整保留原本頁首、Logo、框線與字型！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實物展示：用 <span class="hl">HTML 寫出來的顧問級簡報 → 一鍵存成 PDF！</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>成品實操：6 頁高顏值簡報翻頁演示</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep05_exec_slides.mp4" poster="../../assets/videos/ep05_exec_slides_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🎨 為什麼這樣排最吸睛？</h3>
+            <div class="op-step safe"><strong>1. 先壓字數再上網頁</strong><br>每頁控制在 1 個結論＋3 張數字卡，質感直接拉滿！</div>
+            <div class="op-step"><strong>2. 加上 `@media print`</strong><br>瀏覽器按 <code>⌘P → 儲存為 PDF</code> 自動每頁剛好一頁 A4 橫式！</div>
+            <a class="bench-btn coral" href="範例成品_Q4數位轉型提案簡報.html" target="_blank" style="justify-content:center;margin-top:0.2cqw;">🎨 立即體驗 6 頁互動簡報</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">企業公版套版揭密：<span class="hl">不破壞公司 Word 格式的正確做法</span></h2>
+        <div class="split-2">
+          <div class="adv-dark-card">
+            <h3>🧩 OOXML 公版佔位符原理</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">打開本集附贈的 <code>示範_公司公版結案報告範本.docx</code>，裡面已經埋好乾淨標記：<br><code>{{專案名稱}}</code>、<code>{{負責人}}</code>、<code>{{達成目標}}</code>、<code>{{風險與建議}}</code></div>
+          </div>
+          <div class="card-box">
+            <h3>🐍 為什麼不叫 AI 重寫整份 Word？</h3>
+            <div class="step-row warn">重寫一定會遺失原本複雜頁首頁尾與表格邊框！</div>
+            <div class="step-row ok">✅ 用 Python（<code>python-docx</code> 或讀取 <code>word/document.xml</code>）精準置換佔位符，<strong>100% 保留原始公版樣式！</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實戰檢查：<span class="hl">套版完成後必看的 2 個防呆</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🔍 防呆 ①：確認沒有殘留 `{{...}}`</h3>
+            <div class="step-row ok">叫腳本或檢查工具掃一次輸出檔，確定所有雙大括號都被填成真實數據，才不會交出半成品！</div>
+          </div>
+          <div class="card-box">
+            <h3>👀 防呆 ②：保留原檔、另存新檔</h3>
+            <div class="step-row warn">永遠設定另存為 <code>結案報告_已完成.docx</code>，不要直接覆寫掉空白的公版母片！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">一站式管線串聯：<span class="hl">EP02~EP05 成果大合體</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🔄 上游資料來源</h3>
+            <div class="step-row">EP03 週報重點 ＋ EP04 十一月營收 +55.2% 數據</div>
+          </div>
+          <div class="card-box">
+            <h3>📦 雙軌同步交付</h3>
+            <div class="step-row ok">① 對外提案：6 頁高顏值 HTML 簡報（可印 PDF）<br>② 對內歸檔：一鍵自動套好值的公司公版 <code>.docx</code>！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP05 實作練習室：<span class="hl">產出簡報並套用《公司公版結案報告範本.docx》！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 點開上方範例《範例成品_Q4數位轉型提案簡報.html》試按 ← → 翻頁<span class="chk-sub">按一次 ⌘P 預覽列印轉成 PDF 的版面效果</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 把 <code>示範_公司公版結案報告範本.docx</code> 加進對話，複製右邊套版指令<span class="chk-sub">讓 AI 用 Python 讀取佔位符並另存新檔（不覆寫原範本）</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 在 Finder 打開產出的正式 <code>.docx</code> 確認沒有殘留 <code>{{...}}</code><span class="chk-sub">確認所有數字都對齊前面課程的正確結果</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 完成以上對照，勾滿 4 格獲得 EP05 達標徽章！<span class="chk-sub">第二階段「職場資料管線」圓滿破關！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>📄 一鍵複製「公版 .docx 安全套版」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請寫一支 Python 腳本讀取《示範_公司公版結案報告範本.docx》，將裡面的 {{專案名稱}}、{{負責人}}、{{驗收日期}}、{{達成目標}} 與 {{風險與建議}} 替換為「Q4 智慧倉儲雙倉上線專案（十一月營收 +55.2%、12/22 驗收、ERP 改 Polling Diff 與 DB Read-Only）」並另存為《Q4結案報告_正式版.docx》（不得修改原範本），最後驗證輸出檔已無殘留大括號！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <a class="bench-btn teal" href="範例成品_Q4數位轉型提案簡報.html" target="_blank">🎨 看 HTML 簡報成品</a>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP05 驗收標準對照：</strong><br>
+              ① HTML 簡報在瀏覽器正常換頁，按 <code>⌘P</code> 自動分頁成 6 頁 PDF。<br>
+              ② 另存產出 <code>Q4結案報告_正式版.docx</code>，原範本保持原封不動。<br>
+              ③ 輸出 Word 檔內無殘留任何 <code>{{...}}</code> 字串！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">第三階段「客製化大腦」—— GEMINI.md 分層規則契約！</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">STAGE 3・進階 EP06</span>
+            <h3>不用每次重複交代格式與紅線！打造可繼承的團隊規則契約 📜⚡</h3>
+            <p>恭喜破完第二階段！從 EP06 起進入第三階段，Kitty 要帶你掌握 <strong><code>GEMINI.md</code> 由內往外的階層繼承、去重機制與 24 KB 規則預算管理</strong>！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">📜 全域 vs 專案分層規則</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 全域 ~/.gemini/GEMINI.md<br>✓ 專案 GEMINI.md（精簡高命中率）</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP04_資料Diff與BI儀表板/ep04_動畫預覽.html">◀ 回到 EP04：資料 Diff 與 BI 看板</a>
+            <a class="ep-cta-btn primary" href="../EP06_GEMINI規則分層與預算/ep06_動畫預覽.html">立刻進入 EP06：GEMINI.md 規則分層 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：對外提案用 HTML 簡報衝顏值，對內繳交用 Python 套進公司公版！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "歡迎來到進階 EP05！商業簡報跟正式文件是最耗時間的輸出，今天我們要掌握兩種截然不同的致勝武器。" },
+          { ms: 5600, text: "對外提案追求設計感，就用先寫講稿再轉 HTML 簡報的路線；公司強制規定要用現有 Word 公版，就交給 Python 精準套版！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：先壓低每頁文字密度，再透過 @media print 完美匯出 PDF。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "高顏值簡報的秘密不在軟體，而在「先決定文字密度」：每頁只放一個結論跟兩三張資訊卡片，寫成含列印 CSS 的 HTML 後按 Command P 就能直接存成 PDF！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：在公司 .docx 範本放進 {{佔位符}}，就能 100% 保住頁首頁尾與框線！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "碰到公司制式 Word 報告，千萬別叫 AI 從頭重畫一張，否則頁首 Logo 跟表格框線一定會跑掉。" },
+          { ms: 5200, text: "我們只要在空白公版放上大括號佔位符，讓 Python 腳本幫你置換成正確文字，原汁原味的版型就會穩穩留著！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：套版後記得掃描有沒有殘留大括號，並且永遠另存新檔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "套版完必做兩個專業檢核：第一是確認沒留下任何忘記替換的大括號，第二是另存成正式版檔名，絕對不要覆蓋掉原本的空白母片。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：把 EP03 的進度表與 EP04 的數據直接灌進提案與報告！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "做到這裡，你已經把前面幾集的會議情報跟報表數據，串成了一條完整的雙軌文件生產線囉！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：試試把資料安全套進本集的《示範_公司公版結案報告範本.docx》吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "本集資料夾裡真的放了一張標準 Word 公版範本與 6 頁互動簡報成品！照左邊步驟練習套版並驗證無殘留標記，就能拿徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集進入第三階段，教你寫出分層且不爆預算的 GEMINI.md！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "第二階段圓滿破關！下一集進階 EP06，我們要深入「客製化大腦」，帶你設計全域與專案分層的 GEMINI.md 契約！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep05", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

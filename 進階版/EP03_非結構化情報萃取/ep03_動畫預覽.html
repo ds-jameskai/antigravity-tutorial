@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP03｜非結構化情報萃取管線：錄音、白板與合約</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+  <style>
+    .audio-card {
+      background: #0f172a; color: #fff; border-radius: 1.05cqw; padding: 0.95cqw 1.15cqw;
+      border: 2px solid #334155; display: flex; flex-direction: column; gap: 0.55cqw;
+    }
+    .audio-card audio { width: 100%; height: 2.3cqw; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP03</span><span>非結構化情報萃取</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">職場最痛的雜亂資料：<span class="hl">錄音＋白板拍照＋合約文字</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>😵 直接丟一句「幫我整理」會怎樣？</h3>
+            <div class="step-row warn">AI 常寫成一大段散文、漏掉誰負責哪一項、甚至把沒提到的日期自己「腦補」填上去！</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 Kitty 的結構化萃取管線（Pipeline）</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">① <strong>明確 Schema</strong>：指定固定欄位（事項 / Owner / 期限 / 來源）</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">② <strong>禁止腦補條款</strong>：沒說到的資訊一律標 <code>待確認</code></div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">③ <strong>可追溯來源</strong>：每條結論附上出自錄音、白板或合約</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實操步驟①：點左下角「<span class="hl">＋ → 📎 檔案／📁 資料夾</span>」一次匯入</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：＋多模態投餵與萃取指令</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep03_multimodal_prompt.mp4" poster="../../assets/videos/ep03_multimodal_prompt_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>📐 搭配必勝萃取指令</h3>
+            <div class="op-step safe"><strong>1. 鎖死輸出欄位 Schema</strong><br><code>| 事項 | Owner | Deadline | 來源依據 | 風險 |</code></div>
+            <div class="op-step warn"><strong>2. 一定要加「禁止腦補」</strong><br>找不到的期限或負責人一律填 <code>待確認</code>，不准 AI 亂猜！</div>
+            <div class="op-step"><strong>3. 去口語贅字</strong><br>自動刪掉「那個、呃、啊還有」等寒暄廢話。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實物試聽：<span class="hl">真實會議決策錄音（1_會議決策錄音.mp3）</span></h2>
+        <div class="split-2">
+          <div class="audio-card">
+            <h3 style="margin:0;font-size:1.12cqw;color:#fda4af;">🎙️ 播放本集真實會議錄音素材</h3>
+            <audio controls src="示範_專案會議素材包/1_會議決策錄音_Q4系統上線.mp3"></audio>
+            <div style="font-size:0.84cqw;color:#cbd5e1;line-height:1.5;">
+              💡 裡面穿插了「那個、呃、啊還有」等真實口語，包含：<br>
+              • 12/22 雙倉同步上線、12/15 Kevin 交付 Gateway<br>
+              • 12/19 Mina 完成 UAT 壓測、Lily 送簽 +3.8 萬預算
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>✨ Antigravity 怎麼吃進這份錄音？</h3>
+            <div class="step-row ok">只要在對話框點「＋ → 📎 檔案」選入 <code>.mp3</code>，AI 就能直接聽音轉寫並比對其他文字檔！</div>
+            <div class="step-row">再搭配白板架構圖與合約文字，一次做跨來源交叉整理。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實物看懂：<span class="hl">《2_白板架構草圖.svg》AI 到底讀到了什麼？</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame">
+            <div class="shot-canvas">
+              <img class="shot-img" src="../screenshots/09_ep03_whiteboard.png" alt="白板架構草圖與紅筆風險圈註真實畫面" />
+              <div class="pin-box blue" style="left:36.5%;top:20.5%;width:25.2%;height:24.8%;">
+                <span class="pin-tag">① 自動識別 Kevin 12/15</span>
+              </div>
+              <div class="pin-box" style="left:6.0%;top:53.0%;width:88.0%;height:39.5%;">
+                <span class="pin-tag">② 抓出紅筆圈註的隱藏技術風險！</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🔗 跨檔案交叉驗證</h3>
+            <div class="op-step"><strong>錄音檔只說了「誰與何時」</strong><br>Kevin 12/15、Mina 12/19。</div>
+            <div class="op-step safe"><strong>白板圖補齊規格與風險</strong><br>JWT 限流 <code>100 req/s</code>、ERP 無 Webhook 改 5 分鐘 Polling Diff、正式 DB 僅開唯讀！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">合約條款把關：<span class="hl">自動揪出罰則、付款與保密紅線</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📜 3_客戶合約條款摘要.txt 重點</h3>
+            <div class="step-row ok">• <strong>收款</strong>：UAT 簽章後 15 工作日內付 40%（195,200 元）</div>
+            <div class="step-row warn">• <strong>罰則</strong>：延誤超 5 日，每日罰契約總價千分之二（上限 10%）</div>
+            <div class="step-row warn">• <strong>保密</strong>：嚴禁客戶名單與金鑰入雲端第三方或公開版控</div>
+          </div>
+          <div class="card-box">
+            <h3>🛡️ 必須人工覆核的 3 個數字</h3>
+            <div class="step-row">任何 AI 萃取出來的「<strong>金額、日期百分比、違約條件</strong>」，交付前都一定要自己對照原檔點檢一遍（Human-in-the-Loop）！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP03 實作練習室：<span class="hl">一鍵轉換《示範_專案會議素材包》！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 將整個 <code>示範_專案會議素材包</code> 資料夾加進 Antigravity 對話<span class="chk-sub">同時包含會議錄音 MP3、白板 SVG 與合約摘要</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊含 Schema 與「禁止腦補」的指令送出執行<span class="chk-sub">觀察 AI 如何把 3 種不同格式融合在同一張追蹤表</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 人工複核金額（+38,000／488,000／195,200）與 3 個日期<span class="chk-sub">養成對照原始來源依據的專業審稿習慣</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 審閱確認寫入《PM週報與行動清單.md》無誤，完成打勾！<span class="chk-sub">集滿 4 格解鎖 EP03 徽章</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「3 合 1 結構化萃取（含 Schema）」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請讀取《示範_專案會議素材包》的錄音 MP3、白板圖與合約摘要，嚴格禁止腦補（缺少的資訊標為「待確認」），為我整理成《PM週報與行動清單.md》，必須包含：1.本週決議 3 條；2.標準表格（欄位：事項 | Owner | Deadline | 來源依據）；3.合約罰則與資安紅線提醒！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP03 驗收標準對照：</strong><br>
+              • <strong>Kevin</strong>｜API Gateway（JWT+100req/s）｜12/15｜錄音＋白板<br>
+              • <strong>Mina</strong>｜UAT 壓力測試｜12/19 17:00｜錄音＋白板<br>
+              • <strong>Lily</strong>｜Edge Gateway +3.8 萬簽核｜本週五前｜錄音<br>
+              • <strong>風險</strong>：ERP 改 5 分鐘 Polling Diff、DB 唯讀帳號、延誤超 5 天日罰千分之二！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">Excel/API 地端 Diff 與單檔互動 BI 儀表板</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP04</span>
+            <h3>抓出報表每一個欄位異動，再一鍵變成主管愛看的看板 📈✨</h3>
+            <p>下一集 Kitty 要揭曉為什麼跟 Google Sheets 等雲端 API 溝通時<strong>一定要靠「地端快照＋程式 Diff」</strong>才能 100% 抓準差異，還會帶你做出可點擊篩選的互動 BI 儀表板！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">📈 10 月 vs 11 月報表稽核</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 地端程式精準算出 +/- 差異<br>✓ 生成單檔可離線互動 BI HTML</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP02_Context工程與專案架構/ep02_動畫預覽.html">◀ 回到 EP02：Context 工程與架構</a>
+            <a class="ep-cta-btn primary" href="../EP04_資料Diff與BI儀表板/ep04_動畫預覽.html">立刻進入 EP04：資料 Diff 與 BI 看板 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：先定 Schema 再加「禁止腦補」，AI 才會產出專業級追跡表。",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "歡迎來到進階 EP03！工作上最常遇到的是錄音檔、白板草圖跟合約條款同時塞在同一個專案。" },
+          { ms: 5600, text: "如果只寫「幫我整理重點」，AI 很容易漏掉負責人跟期限；我們要建立標準化萃取管線，規定欄位而且禁止腦補！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：固定欄位 Schema ＋ 來源依據欄位，審稿效率翻三倍。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "管線的第一步是鎖定表格 Schema，例如：事項、負責人 Owner、Deadline，還有一欄超實用的「來源依據」。" },
+          { ms: 5200, text: "同時加上負向約束：口語贅字全刪，找不到人名或日期一律填「待確認」，絕不准 AI 自己猜！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：點左邊播放器可以試聽本集真實的會議決策錄音 MP3！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "我們在素材包裡放了一段真實的會議錄音，你可以直接點左邊播放聽聽看，裡面有很多口語停頓跟四個關鍵數字。" },
+          { ms: 5000, text: "把 MP3 丟給 Antigravity，AI 會自動去掉「那個、呃」，精準抓出 12 月 15 號、19 號跟 22 號的時程。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：錄音講「誰與何時」，白板圖補上「技術規格與紅筆風險」。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "除了聲音檔，白板草圖上的紅筆備註藏了關鍵風險：ERP 不支援 Webhook 要改輪詢，而且正式資料庫只能開唯讀帳號。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：金額、日期與違約罰則一定要保留來源依據並親自點檢！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "最後再加上合約摘要裡的收款比例、延誤違約金跟資安保密條款。記得：關鍵金額與日期，最後一定要自己核對一次喔！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：把《示範_專案會議素材包》整個丟進對話框實戰一次吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "現在打開練習室，複製右邊含 Schema 與防腦補規定的指令，一次把錄音、白板和合約整理成正式 PM 週報，集滿四勾拿徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集 EP04 要揭曉 API 地端 Diff 秘訣與互動 BI 儀表板！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "下一集進階 EP04，我們要處理最硬核的 Excel 與 Google Sheets 數據比對，現場做一個可篩選的 BI 儀表板！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep03", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

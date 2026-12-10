@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>醜魚漢頓・新手入門館｜Antigravity 互動教學</title>
+  <style>
+    :root {
+      --bg-aqua: #e6f8f7;
+      --teal: #2c9c97;
+      --teal-dark: #1d6f6b;
+      --teal-light: #b8ece9;
+      --coral: #ff8fa3;
+      --coral-deep: #f0627d;
+      --yellow: #ffd166;
+      --blue: #2563eb;
+      --ink: #243b4a;
+      --muted: #64748b;
+      --shadow: 0 14px 36px rgba(36, 59, 74, 0.1);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 236, 233, 0.72), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 209, 102, 0.25), transparent 36%),
+        radial-gradient(circle at 80% 85%, rgba(255, 143, 163, 0.2), transparent 42%),
+        linear-gradient(170deg, #e9faf9 0%, #f7fcfc 52%, #fffaf5 100%);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(44, 156, 151, 0.14) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    .bubbles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bubble {
+      position: absolute; bottom: -10vh; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(143, 227, 222, 0.34));
+      border: 1.5px solid rgba(255,255,255,0.8);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.88); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-115vh) translateX(22px) scale(1.1); opacity: 0; }
+    }
+
+    .page-wrap {
+      position: relative; z-index: 2;
+      max-width: 1120px; margin: 0 auto; padding: 40px 20px 64px;
+    }
+
+    /* ========== HERO 冒險總部 ========== */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid var(--teal-light); border-radius: 28px;
+      padding: 24px 26px 22px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+      margin-bottom: 28px; position: relative; overflow: visible;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; right: 12px; top: 12px; width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes stampFloat {
+      0%, 100% { transform: rotate(-2.4deg) translateY(0); }
+      50% { transform: rotate(-1.1deg) translateY(-2px); }
+    }
+    .map-edge-stamp {
+      position: absolute; top: -23px; left: 28px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 18px; border-radius: 16px;
+      font-size: 15px; font-weight: 900; letter-spacing: 0.02em; color: #fff;
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
+      animation: stampFloat 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes stampFloatRight {
+      0%, 100% { transform: rotate(2deg) translateY(0); }
+      50% { transform: rotate(0.8deg) translateY(-2px); }
+    }
+    .home-edge-btn {
+      position: absolute; top: -23px; right: 28px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 18px; border-radius: 16px;
+      font-size: 14.5px; font-weight: 900; letter-spacing: 0.02em;
+      text-decoration: none; color: #78350f;
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.24);
+      animation: stampFloatRight 3.2s ease-in-out infinite;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .home-edge-btn:hover {
+      animation: none;
+      transform: rotate(0deg) translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(245, 158, 11, 0.34);
+    }
+    @media (max-width: 640px) {
+      .map-edge-stamp { left: 12px; padding: 5px 10px; font-size: 11.8px; top: -17px; }
+      .home-edge-btn { right: 12px; padding: 5px 10px; font-size: 11.8px; top: -17px; }
+    }
+
+    .hero-mascot-col {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-rig-box {
+      width: 122px; height: 136px; border-radius: 24px;
+      background: linear-gradient(145deg, #f0fbfa, #daf5f3);
+      border: 2.5px solid var(--teal-light);
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-rig-box:hover { transform: scale(1.05); }
+
+    .hero-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: #fff8e6; border: 1.5px solid var(--yellow); color: #92400e;
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .hero-title {
+      margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 900; color: var(--ink); line-height: 1.25;
+    }
+    .hero-title span { color: var(--teal-dark); }
+    .mascot-bubble {
+      background: #f0fbfa; border: 2px solid var(--teal-light); border-radius: 16px;
+      padding: 10px 14px; font-size: 14.5px; line-height: 1.55; color: var(--ink); font-weight: 600;
+    }
+
+    .prog-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 2px;
+    }
+    .prog-bar-outer {
+      flex: 1; min-width: 180px; height: 14px; background: #e8f3f3; border-radius: 999px;
+      overflow: hidden; border: 1.5px solid #cdeae8;
+    }
+    .prog-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal) 0%, #34d399 60%, var(--yellow) 100%);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .prog-label { font-size: 13px; font-weight: 800; color: var(--teal-dark); white-space: nowrap; }
+
+    .hero-actions {
+      display: flex; flex-direction: column; gap: 9px; align-items: stretch; min-width: 215px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border-radius: 999px; padding: 11px 18px; font-size: 14.5px; font-weight: 800;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-coral {
+      background: var(--coral-deep); color: #fff;
+      box-shadow: 0 8px 20px rgba(240, 98, 125, 0.32);
+    }
+    .btn-coral:hover { background: #e14d6a; transform: translateY(-2px); }
+    .btn-soft {
+      background: #eef9f8; color: var(--teal-dark); border: 1.5px solid var(--teal-light);
+    }
+    .btn-soft:hover { background: #dff4f3; transform: translateY(-1px); }
+
+    .voice-picker {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 6px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted);
+    }
+    .voice-picker select {
+      border: none; background: transparent; font-size: 12.5px; font-weight: 800;
+      color: var(--teal-dark); cursor: pointer; outline: none;
+    }
+    .reset-link {
+      align-self: flex-end; background: none; border: none; color: #94a3b8;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 4px;
+    }
+    .reset-link:hover { color: var(--coral-deep); text-decoration: underline; }
+
+    /* ========== 學習地圖 4 大島嶼區域 ========== */
+    .map-trail { display: flex; flex-direction: column; gap: 0; }
+
+    .stage-island {
+      border-radius: 26px; padding: 22px 24px 24px;
+      border: 2.5px solid #d4efed; box-shadow: 0 12px 30px rgba(36, 59, 74, 0.07);
+      position: relative;
+    }
+    .stage-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .stage-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stage-pill {
+      color: #fff; font-size: 12.5px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+    }
+    .stage-name { margin: 0; font-size: 21px; font-weight: 900; color: var(--ink); }
+    .stage-tagline { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+
+    .ep-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+    }
+
+    /* 關卡卡片 */
+    .ep-card {
+      background: #ffffff; border-radius: 20px; padding: 16px 18px;
+      border: 2.5px solid #dceeed; box-shadow: 0 8px 20px rgba(36, 59, 74, 0.06);
+      display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
+      position: relative; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+    }
+    .ep-card.is-open { cursor: pointer; }
+    .ep-card.is-open:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal);
+      box-shadow: 0 16px 32px rgba(44, 156, 151, 0.18);
+    }
+    .ep-card.is-done {
+      border-color: #4ade80;
+      background: linear-gradient(160deg, #ffffff 0%, #f0fdf4 100%);
+    }
+    .ep-card.is-locked {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px dashed #cbd5e1;
+      cursor: pointer;
+    }
+    .ep-card.is-locked:hover {
+      transform: translateY(-2px);
+      border-color: #94a3b8;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ep-num-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: #e8f8f7; color: var(--teal-dark);
+    }
+    .ep-card.is-done .ep-num-badge { background: #dcfce7; color: #166534; }
+    .ep-card.is-locked .ep-num-badge { background: #f1f5f9; color: #64748b; }
+
+    .ep-status {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .st-ready { background: #ffe4ea; color: #be123c; }
+    .st-prog { background: #fef3c7; color: #92400e; }
+    .st-done { background: #dcfce7; color: #166534; }
+    .st-lock { background: #f1f5f9; color: #64748b; }
+
+    .ep-title-row { display: flex; align-items: center; gap: 9px; }
+    .ep-icon {
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 21px;
+      background: #f0fbfa; border: 1.5px solid var(--teal-light);
+    }
+    .ep-card.is-locked .ep-icon { background: #f8fafc; border-color: #e2e8f0; filter: grayscale(0.25); }
+    .ep-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.35; }
+    .ep-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; flex: 1; }
+
+    .ep-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 8px; border-top: 1px dashed #e2e8f0; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .chk-dots { display: flex; align-items: center; gap: 5px; }
+    .chk-dot {
+      width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff;
+    }
+    .chk-dot.on { background: #22c55e; border-color: #16a34a; }
+    .ep-go { color: var(--coral-deep); font-weight: 900; }
+    .ep-card.is-done .ep-go { color: #15803d; }
+
+    /* 島嶼之間虛線小路 */
+    .trail-connector {
+      height: 36px; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .trail-dots {
+      display: flex; flex-direction: column; gap: 5px; align-items: center;
+    }
+    .trail-dots span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--teal-light);
+    }
+    .trail-dots span:nth-child(2) { width: 9px; height: 9px; background: var(--teal); opacity: 0.65; }
+
+    /* ========== 未來關卡預告彈窗 ========== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(20, 39, 50, 0.45); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      background: #fff; border: 3px solid var(--teal-light); border-radius: 24px;
+      max-width: 480px; width: 100%; padding: 24px 26px;
+      box-shadow: 0 24px 54px rgba(20, 39, 50, 0.28);
+      display: flex; flex-direction: column; gap: 12px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-box.wide { max-width: 760px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guide-card {
+      background: #f8fcfc; border: 2px solid #d5eceb; border-radius: 16px; padding: 14px 16px;
+      font-size: 13.5px; line-height: 1.6;
+    }
+    .guide-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--teal-dark); }
+    .tree-pre {
+      background: #1e293b; color: #f8fafc; border-radius: 12px; padding: 11px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55;
+      margin: 6px 0; overflow-x: auto; white-space: pre;
+    }
+    @media (max-width: 720px) { .guide-grid { grid-template-columns: 1fr; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: #f1f5f9; color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .modal-output {
+      background: #fffdf7; border: 2px dashed var(--yellow); border-radius: 14px;
+      padding: 12px 14px; font-size: 13.5px; line-height: 1.55;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .hero-kicker { align-self: center; }
+      .hero-actions { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="page-wrap">
+    <header class="hero-card">
+      <div class="map-edge-stamp">🧭 新手學習地圖・4 島 12 關</div>
+      <a class="home-edge-btn" href="../index.html">🏠 課程首頁 ↩</a>
+      <div class="hero-mascot-col">
+        <div class="hero-rig-box" id="heroRig" title="點我跟漢頓小老師打招呼！"></div>
+      </div>
+
+      <div class="hero-main">
+        <h1 class="hero-title"><span>醜魚漢頓</span>・新手入門館</h1>
+        <div class="mascot-bubble" id="heroSpeech">
+          嗨囉！這張地圖藏著 4 座小島、12 關趣味冒險～往下點「<strong>EP01 開箱你的 AI 讀書基地</strong>」出發，完成挑戰就能點亮破關徽章喔！🫧
+        </div>
+        <div class="prog-row">
+          <div class="prog-bar-outer"><div class="prog-bar-fill" id="progFill"></div></div>
+          <span class="prog-label" id="progLabel">冒險進度 0 / 2 關</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-soft" href="../名詞小字典.html" style="background:#fffdf2;border-color:var(--yellow);color:#92400e;">📚 AI 名詞小字典</a>
+        <button class="btn btn-soft" id="btnOpenGuide">🗂️ 書包資料夾範本＆看檔小抄</button>
+        <label class="voice-picker">
+          <span>預設聲音</span>
+          <select id="mapVoiceSelect" title="選擇所有集數預設配音員">
+            <option value="yunxi">雲希（陽光男聲）</option>
+            <option value="hsiaoyu">曉雨（活潑女聲）</option>
+            <option value="hsiaochen">曉臻（溫柔姐姐）</option>
+            <option value="xiaoyi">小藝（可愛卡通）</option>
+          </select>
+        </label>
+        <button class="reset-link" id="btnReset">↺ 重設學習進度</button>
+      </div>
+    </header>
+
+    <main class="map-trail" id="mapTrail"></main>
+  </div>
+
+  <!-- 未解鎖集數預告彈窗 -->
+  <div class="modal-backdrop" id="lockModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="ep-num-badge" id="mCode">EP03</span>
+        <button class="modal-close" id="mClose" aria-label="關閉">✕</button>
+      </div>
+      <h2 id="mTitle" style="margin:0;font-size:20px;color:var(--teal-dark);"></h2>
+      <p id="mDesc" style="margin:0;font-size:14px;color:var(--muted);line-height:1.6;"></p>
+      <div class="modal-output">
+        <strong>✨ 這一關你會做出什麼？</strong><br>
+        <span id="mOut"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+        <span style="font-size:12.5px;color:var(--muted);font-weight:700;" id="mDur"></span>
+        <button class="btn btn-soft" id="mOk" style="padding:8px 18px;font-size:13.5px;">知道啦，我先破前面幾關！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新手必看：書包資料夾黃金架構 ＆ .md/.html 怎麼看 彈窗 -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <span class="ep-num-badge">🎒 新手必備小抄</span>
+        <button class="modal-close" id="gClose" aria-label="關閉">✕</button>
+      </div>
+      <h2 style="margin:0;font-size:21px;color:var(--teal-dark);">專案怎麼分？做出來的 .md 跟 .html 怎麼打開看？</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>📁 1. 專案與資料夾黃金分法</h3>
+          <div><strong>最佳分法：1 個學期建 1 個大專案！</strong>（獨立大報告如科展才另開專案）</div>
+          <div class="tree-pre">📁 我的學習基地/
+├── 📌 GEMINI.md（家教小紙條）
+├── 📥 00_待整理收件匣/（放學照片錄音先丟這！）
+├── 📖 01_國文/（課文注釋 / 考卷錯題）
+├── 🔤 02_英文/（單字文法 / 發音遊戲）
+├── 📐 03_數學/（單元筆記 / 錯題本）
+├── 🌿 04_生物/（講義筆記 / 實驗考卷）
+├── 🌍 05_社會_地理歷史公民/
+└── 🏆 99_段考總複習與日程表/</div>
+          <button class="btn btn-coral" id="btnCopyTreePrompt" style="width:100%;padding:8px 14px;font-size:13px;margin-top:6px;">📋 一鍵複製指令：請 AI 幫我建好整套書包資料夾！</button>
+        </div>
+
+        <div class="guide-card" style="background:#fffdf7;border-color:var(--yellow);">
+          <h3>👀 2. 右側面板點開 <code>.md</code> 與 <code>.html</code> 怎麼看？</h3>
+          <p style="margin:0 0 8px;">按右上角 <strong><code>◫ 切換側邊面板（⇧⌘B）→ Open File</code></strong>（或總覽 → 📄 檔案）開啟檔案時，這兩種格式操作不同喔：</p>
+          <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:8px;">
+            <strong>📝 看 <code>.md</code> 重點筆記／錯題本（最快！）：</strong><br>
+            ① 點開 <code>.md</code> 後按上方 <strong><code>Preview</code></strong> 一秒看漂亮表格與排版（點 <code>Raw</code> 才看 <code>#</code> 原始碼），也能按 <strong><code>＋</code></strong> 開多分頁！<br>
+            ② 要印成彩色紙本帶去學校？考前請 AI 轉成馬卡龍 HTML 再按 <code>⌘P</code> 存 PDF！
+          </div>
+          <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;">
+            <strong>🎮 看 <code>.html</code> 網頁／小遊戲／簡報：</strong><br>
+            右側只會顯示程式碼，記得叫 AI <strong>「用預設瀏覽器打開」</strong>，或去 <strong>Finder</strong> 找到檔案<strong>連點兩下</strong>開玩！
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/hangyodon_rig.js"></script>
+  <script src="../assets/course_hub.js"></script>
+  <script>
+    (function makeBubbles() {
+      const box = document.getElementById("bubbles");
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const sz = 14 + (i % 5) * 10;
+        b.style.cssText = `width:${sz}px;height:${sz}px;left:${(i * 6.7 + 2) % 96}%;animation-duration:${8 + (i % 5) * 2.4}s;animation-delay:${-(i * 1.3)}s;`;
+        box.appendChild(b);
+      }
+    })();
+
+    const rig = window.createHangyodonRig(document.getElementById("heroRig"), "../assets");
+    if (rig) rig.setMood("waving");
+
+    const heroRigBox = document.getElementById("heroRig");
+    let cheerTimer = 0;
+    heroRigBox.addEventListener("click", () => {
+      if (!rig) return;
+      rig.setMood("celebrate");
+      clearTimeout(cheerTimer);
+      cheerTimer = setTimeout(() => {
+        const sum = window.CourseProgress.getSummary();
+        rig.setMood(sum.completedEps === sum.openCount && sum.openCount > 0 ? "celebrate" : "waving");
+      }, 2200);
+    });
+
+    function openLockModal(ep) {
+      document.getElementById("mCode").textContent = `${ep.icon} ${ep.code}・敬請期待`;
+      document.getElementById("mTitle").textContent = ep.title;
+      document.getElementById("mDesc").textContent = ep.summary;
+      document.getElementById("mOut").textContent = ep.output;
+      document.getElementById("mDur").textContent = `⏱ 預計片長：${ep.duration}`;
+      document.getElementById("lockModal").classList.add("open");
+    }
+    const closeLockModal = () => document.getElementById("lockModal").classList.remove("open");
+    document.getElementById("mClose").onclick = closeLockModal;
+    document.getElementById("mOk").onclick = closeLockModal;
+    document.getElementById("lockModal").addEventListener("click", (e) => {
+      if (e.target.id === "lockModal") closeLockModal();
+    });
+
+    const guideModal = document.getElementById("guideModal");
+    document.getElementById("btnOpenGuide").onclick = () => guideModal.classList.add("open");
+    document.getElementById("gClose").onclick = () => guideModal.classList.remove("open");
+    guideModal.addEventListener("click", (e) => { if (e.target === guideModal) guideModal.classList.remove("open"); });
+    document.getElementById("btnCopyTreePrompt").onclick = () => {
+      const p = "請幫我在目前專案資料夾底下，建立學習基地黃金書包資料夾結構：00_待整理收件匣、01_國文（含課文注釋、考卷錯題）、02_英文（含單字文法、發音遊戲）、03_數學（含單元筆記、錯題本）、04_生物（含講義筆記、實驗考卷）、05_社會_地理歷史公民、99_段考總複習與日程表，並寫一份《書包使用說明.md》！";
+      const btn = document.getElementById("btnCopyTreePrompt");
+      const done = () => {
+        btn.textContent = "✅ 已複製！去 Antigravity 開好新專案按 ⌘V 貼上";
+        setTimeout(() => { btn.textContent = "📋 一鍵複製指令：請 AI 幫我建好整套書包資料夾！"; }, 2800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p).then(done).catch(done);
+      else done();
+    };
+
+    function renderMap() {
+      const CP = window.CourseProgress;
+      const sum = CP.getSummary();
+
+      // 進度條與徽章
+      const pct = sum.openCount ? Math.round((sum.checkedChallenges / sum.totalOpenChallenges) * 100) : 0;
+      document.getElementById("progFill").style.width = `${pct}%`;
+      document.getElementById("progLabel").textContent =
+        `已破關 ${sum.completedEps} / ${sum.openCount} 關・挑戰 ${sum.checkedChallenges}/${sum.totalOpenChallenges}`;
+
+      const speech = document.getElementById("heroSpeech");
+      if (sum.completedEps >= sum.openCount && sum.openCount > 0) {
+        speech.innerHTML = `太神啦！你已經把整張地圖 12 關滿星全破關！隨時可點下方任一關卡複習，或點右邊「🏠 課程首頁」挑戰進階版喔！🏆`;
+        if (rig) rig.setMood("celebrate");
+      } else if (sum.checkedChallenges > 0 || CP.isWatched(sum.nextEp.id)) {
+        speech.innerHTML = `歡迎回來！冒險進度已自動存檔～往下滑就能自由挑關，下一站推薦點「<strong>${sum.nextEp.code}：${sum.nextEp.shortTitle}</strong>」繼續探險！🫧`;
+      } else {
+        speech.innerHTML = `嗨囉！這張地圖藏著 4 座小島、12 關趣味冒險～往下點「<strong>EP01 開箱你的 AI 讀書基地</strong>」出發，完成挑戰就能點亮破關徽章喔！🫧`;
+      }
+
+      // 渲染 4 個島嶼區塊
+      const trail = document.getElementById("mapTrail");
+      trail.innerHTML = "";
+
+      window.COURSE_STAGES.forEach((stage, sIdx) => {
+        const sec = document.createElement("section");
+        sec.className = "stage-island";
+        sec.style.background = stage.bg;
+
+        const head = document.createElement("div");
+        head.className = "stage-head";
+        head.innerHTML = `
+          <div class="stage-title-wrap">
+            <span class="stage-pill" style="background:${stage.accent};">${stage.emoji} ${stage.badge}</span>
+            <h2 class="stage-name">${stage.name}</h2>
+          </div>
+          <span class="stage-tagline">${stage.tagline}</span>
+        `;
+        sec.appendChild(head);
+
+        const grid = document.createElement("div");
+        grid.className = "ep-grid";
+
+        const eps = window.COURSE_EPISODES.filter((e) => e.stage === stage.id);
+        eps.forEach((ep) => {
+          const status = CP.getEpStatus(ep.id);
+          const checks = CP.getChecks(ep.id, ep.challengeCount);
+          const doneCnt = checks.filter(Boolean).length;
+
+          const card = document.createElement(ep.href ? "a" : "div");
+          if (ep.href) {
+            card.href = ep.href;
+            card.className = "ep-card is-open" + (status === "done" ? " is-done" : "");
+          } else {
+            card.className = "ep-card is-locked";
+            card.onclick = () => openLockModal(ep);
+          }
+
+          let stBadge = `<span class="ep-status st-lock">🔒 敬請期待</span>`;
+          if (status === "done") stBadge = `<span class="ep-status st-done">🏆 已破關</span>`;
+          else if (status === "in_progress") stBadge = `<span class="ep-status st-prog">✨ 進行中 ${doneCnt}/${ep.challengeCount}</span>`;
+          else if (status === "ready") stBadge = `<span class="ep-status st-ready">▶ 可開始</span>`;
+
+          const dotsHtml = ep.href
+            ? `<div class="chk-dots" title="挑戰完成度 ${doneCnt}/${ep.challengeCount}">${checks
+                .map((ok) => `<span class="chk-dot${ok ? " on" : ""}"></span>`)
+                .join("")}<span>${doneCnt}/${ep.challengeCount}</span></div>`
+            : `<span>⏱ ${ep.duration}</span>`;
+
+          const goHtml = ep.href
+            ? `<span class="ep-go">${status === "done" ? "再看一次 ▶" : "出發去玩 ▶"}</span>`
+            : `<span style="color:#94a3b8;">點看下集預告 👀</span>`;
+
+          card.innerHTML = `
+            <div class="ep-top">
+              <span class="ep-num-badge">${ep.code}・${ep.duration}</span>
+              ${stBadge}
+            </div>
+            <div class="ep-title-row">
+              <div class="ep-icon">${ep.icon}</div>
+              <h3>${ep.title}</h3>
+            </div>
+            <p class="ep-desc">${ep.summary}</p>
+            <div class="ep-foot">
+              ${dotsHtml}
+              ${goHtml}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        trail.appendChild(sec);
+
+        if (sIdx < window.COURSE_STAGES.length - 1) {
+          const conn = document.createElement("div");
+          conn.className = "trail-connector";
+          conn.innerHTML = `<div class="trail-dots"><span></span><span></span><span></span></div>`;
+          trail.appendChild(conn);
+        }
+      });
+    }
+
+    // 聲音下拉連動
+    const voiceSel = document.getElementById("mapVoiceSelect");
+    voiceSel.value = window.CourseProgress.getVoice();
+    voiceSel.onchange = () => {
+      window.CourseProgress.setVoice(voiceSel.value);
+    };
+
+    document.getElementById("btnReset").onclick = () => {
+      if (confirm("確定要清空所有集數的破關進度與 Checkbox 勾選嗎？（偏好聲音會保留）")) {
+        window.CourseProgress.reset(true);
+        renderMap();
+      }
+    };
+
+    renderMap();
+    // 若從子頁面用瀏覽器上一頁返回，立即刷新最新進度
+    window.addEventListener("pageshow", renderMap);
+  </script>
+</body>
+</html>

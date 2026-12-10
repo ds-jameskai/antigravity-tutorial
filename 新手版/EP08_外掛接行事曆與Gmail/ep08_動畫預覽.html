@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP08｜幫 AI 裝「外掛」：建 Google 行事曆 ＋ 整理 Gmail</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .plugin-card {
+      background: #fff; border: 2px solid #d5eceb; border-radius: 0.9cqw;
+      padding: 0.72cqw 0.9cqw; display: flex; align-items: center; justify-content: space-between;
+    }
+    .p-badge-on { background: #dcfce7; color: #166534; font-size: 0.78cqw; font-weight: 800; padding: 0.16cqw 0.55cqw; border-radius: 999px; }
+    .cal-evt {
+      background: #eff6ff; border-left: 4px solid var(--blue); border-radius: 0.55cqw;
+      padding: 0.48cqw 0.72cqw; font-size: 0.86cqw; font-weight: 700; margin-bottom: 0.38cqw;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill">
+      <span class="tag">EP08</span>
+      <span>外掛接行事曆與 Gmail</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">通知單又塞進書包不見了？<span class="hl">幫 AI 裝「外掛」連上 Google！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😰 開學通知單的日常</h3>
+            <div class="step-row warn">📄 學校發了「第一次段考日程表」紙本，忘記抄進手機行事曆</div>
+            <div class="step-row warn">📧 Gmail 信箱積了一堆通知信，找不到哪天要交作業或穿便服</div>
+          </div>
+          <div class="card-box">
+            <h3>🧩 裝上「外掛（Plugins）」的 AI</h3>
+            <div class="step-row ok">📅 拍下段考通知單丟給 AI → <strong>一秒建好 Google 行事曆＋前晚提醒！</strong></div>
+            <div class="step-row ok">📬 請 AI 讀 Gmail 摘要班導通知信（<strong>只讀摘要、絕不亂寄信！</strong>）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：認識左側欄 🧩 外掛 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">第 1 步：<span class="hl">在左側欄點「🧩 外掛」</span>看連接了哪些小幫手！</h2>
+        <div class="agy-win" id="s2Win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">外掛管理中心</div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-side-item">🕒 自動化</div>
+              <div class="agy-side-item active" id="s2PlugBtn">🧩 外掛</div>
+              <div class="agy-settings-btn">⚙️ 設定</div>
+            </aside>
+            <div class="agy-center" style="align-items:stretch;justify-content:flex-start;gap:0.75cqw;">
+              <div style="font-weight:900;font-size:1.15cqw;color:var(--teal-dark);">已連接的 Google 工具外掛</div>
+              <div class="plugin-card">
+                <div><strong>📅 Google Calendar（`gcalendar`）</strong><div style="font-size:0.8cqw;color:var(--muted);">可查詢空檔、建立段考／作業提醒事件</div></div>
+                <span class="p-badge-on">● 已登入連接</span>
+              </div>
+              <div class="plugin-card">
+                <div><strong>📬 Gmail（`gmail`）</strong><div style="font-size:0.8cqw;color:var(--muted);">可搜尋老師來信並幫你整理重點摘要</div></div>
+                <span class="p-badge-on">● 已登入連接</span>
+              </div>
+              <div class="plugin-card">
+                <div><strong>📁 Google Drive（`gdrive`）</strong><div style="font-size:0.8cqw;color:var(--muted);">可搜尋或匯出雲端作業與講義</div></div>
+                <span class="p-badge-on">● 已登入連接</span>
+              </div>
+            </div>
+          </div>
+          <div class="spotlight" id="s2Spot"></div>
+          <div class="callout" id="s2Call"></div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：拍照段考表 -> 先列清單核對 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">第 2 步：<span class="hl">傳入《段考日程表》圖片，先列清單再寫入行事曆！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 排段考行事曆</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar"><div class="agy-new-btn"><span>＋ 新增對話</span></div><div class="agy-chat-row active">排段考行事曆</div></aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s3U" style="display:none;">📎 示範_第一次段考日程表.svg<br>請讀這張日程表，先幫我整理時間清單，確認無誤再幫我建進 Google 行事曆並加前晚 20:00 提醒！</div>
+                <div class="msg-ai" id="s3A" style="display:none;">
+                  📅 讀取完成！請確認這幾筆時間對不對：<br>
+                  • 12/17 (四) 08:20 國文、10:20 數學<br>
+                  • 12/18 (五) 08:20 英文、09:25 生物、10:30 地理<br>
+                  • 12/16 (三) 20:00 提醒準備 2B 鉛筆＆學生證 ✅
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-top-pills"><span class="ctx-pill" style="background:#fef3c7;border-color:#fbbf24;color:#92400e;">📎 示範_第一次段考日程表.svg</span></div>
+                <div class="composer-input-area ph">先讓 AI 列成清單對一次日期，準確又安全！</div>
+                <div class="composer-bottom"><div class="c-left"><span class="c-plus">＋</span></div><div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div></div>
+              </div>
+            </div>
+            <aside class="agy-right"><div class="overview-card"><div class="ov-title">總覽</div><div class="ov-item">🧩 外掛</div><div class="ov-file-pill">📅 gcalendar 已啟用</div></div></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：審閱確認寫入行事曆 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">第 3 步：<span class="hl">看懂審閱視窗日期時間 → 允許建立！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：左側「外掛」找到 Google 行事曆與 Gmail</span>
+            <video class="live-vid-player" src="../../assets/videos/ep08_plugins_mcp.mp4" poster="../../assets/videos/ep08_plugins_mcp_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🧩 看懂外掛＋審閱視窗才按允許！</h3>
+            <div class="step-row ok">① 點左側「外掛」就能看到 Google Calendar、Gmail、Drive、Docs 等官方小幫手。</div>
+            <div class="step-row">② 拍下《段考日程表》傳給 AI，請它「先列清單讓我核對日期時間，再寫入行事曆」。</div>
+            <div class="step-row warn">③ 跳出審閱視窗時，一定先核對時間與標題都沒錯，再按下允許建立！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：Gmail 摘要 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰②：<span class="hl">用 Gmail 外掛 3 句話摘要老師通知信！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 老師通知信摘要</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar"><div class="agy-new-btn"><span>＋ 新增對話</span></div><div class="agy-chat-row active">老師通知信摘要</div></aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">請幫我搜尋這週學校或老師寄來的 Gmail，只整理成 3 個重點：什麼事、何時截止、要帶什麼！（不要寄出任何信喔）</div>
+                <div class="msg-ai" id="s5Ai" style="display:none;">
+                  📬 <strong>本週校園通知 3 重點：</strong><br>
+                  1. <strong>週三戶外教學回條</strong>：週二前請家長簽名交回。<br>
+                  2. <strong>週五英文單字小考</strong>：範圍 Unit 1 全部單字。<br>
+                  3. <strong>安全承諾</strong>：我只讀取摘要，完全沒有寄出任何信件！🛡️
+                </div>
+              </div>
+              <div class="composer-card"><div class="composer-input-area ph">讀信摘要超安全，寄信一定要自己看過才送！</div><div class="composer-bottom"><div class="c-left"><span class="c-plus">＋</span></div><div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div></div></div>
+            </div>
+            <aside class="agy-right"><div class="overview-card"><div class="ov-title">總覽</div><div class="ov-file-pill">📬 gmail（只讀模式）</div></div></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟互動練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你來幫 AI 串聯時間管理！<span class="hl">4 步驟拿徽章</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 在 Antigravity 左側點「🧩 外掛」確認已連接<span class="chk-sub">查看 gcalendar / gmail 是否是登入連接狀態（若未登入請爸媽幫忙授權）</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 把《示範_第一次段考日程表.svg》加入對話<span class="chk-sub">左下 ＋ → 📎 檔案 → 選入 EP08 的示範日程表</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 複製右邊指令先讓 AI 列時間表核對，再建立一個測試提醒<span class="chk-sub">在 🔒 請求審閱核對日期時間沒錯再點允許！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 練習後檢查 Google 行事曆，並試試問一句 Gmail 摘要<span class="chk-sub">養成「寄信／改日程前一定要看清楚再允許」的超級好習慣！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「段考日程表轉行事曆」咒語：</h4>
+              <div class="prompt-copy-box" id="promptText">請讀取附件《示範_第一次段考日程表.svg》的考試科目與時間，先列成清單讓我檢查一次；等我確認或審查允許後，再幫我建立進 Google 行事曆，並在考前一天晚上 20:00 加上準備提醒！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分驗收標準：</strong><br>
+              ① AI 先列出 12/17（國/數）與 12/18（英/生/地）正確時段<br>
+              ② 跳出審閱確認後，行事曆成功出現對應事件＋12/16 20:00 提醒！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：EP09 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">報告美學！HTML 高顏值簡報 ＋ Word/PPT 範本</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP09</span>
+            <h3>兩招讓學校簡報跟學習單變全班最美！🎨✨</h3>
+            <p>下一集漢頓小老師要揭秘為什麼高手都「<strong>先用 HTML 做漂亮簡報再轉簡報/PDF</strong>」，還會教你怎麼把資料自動套進老師的空白 Word/PPT 範本！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🎨 先做 HTML 美化簡報</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✅ 每頁不超過 30 字<br>✅ 資訊圖卡＋配色超吸睛！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP07_GEMINI設定與第一個Skill/ep07_動畫預覽.html">◀ 回到 EP07：GEMINI.md 與 Skill</a>
+            <a class="ep-cta-btn primary" href="../EP09_高顏值簡報與範本套用/ep09_動畫預覽.html">立刻進入 EP09：高顏值簡報 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：裝上外掛後，AI 就能接上你的 Google 行事曆跟 Gmail！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第 8 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "學校發了一堆段考日程表、班導師又常寄信提醒帶東西，以前都要自己一格一格打進行事曆對不對？" },
+          { ms: 5000, text: "今天教你用 Antigravity 的「外掛」功能，拍張通知單就幫你排好行事曆跟提醒！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：點左側「🧩 外掛」就可以管理 Google 工具連線狀態！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "先認識畫面左邊的「外掛」按鈕！點進來可以看到我們連了哪些好幫手，例如 Google 日曆跟 Gmail。", fn: ({ spot }) => spot("#s2Win", "#s2PlugBtn", "#s2Spot", "#s2Call", "點左側欄「🧩 外掛」管理連線", "left:16cqw;top:8cqw;") },
+          { ms: 4800, text: "只要顯示綠色的已登入連接，AI 在你同意之下就可以幫你查信件跟排行程囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：先叫 AI 把日程表列成清單讓我們檢查，再排進行事曆！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "實戰第一招！把段考日程表圖片丟給 AI，先請它把科目跟日期列成一份清單給我們看。", fn: ({ later, $ }) => { $("s3U").style.display = "block"; later(() => { $("s3A").style.display = "block"; }, 700); } },
+          { ms: 4800, text: "先列清單對一次時間，就完全不怕圖片看錯字把考試排到別天啦！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：按允許前一定要看清楚「日期」跟「上午／下午」喔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "跳出請求審閱視窗時，記得核對三個重點：日期對不對、早上 8 點 20 沒寫成晚上、還有考前提醒時間！" },
+          { ms: 4800, text: "按下允許之後，Google 行事曆瞬間排得整整齊齊，考前一天晚上還會貼心提醒你收書包喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：用 Gmail 外掛只做「讀取摘要」，寄信還是要自己把關！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "實戰第二招！如果信箱一堆通知信看不完，可以請 AI 幫忙搜尋本週老師來信並整理成 3 個重點。", fn: ({ later, $ }) => { later(() => { $("s5Ai").style.display = "block"; }, 650); } },
+          { ms: 4800, text: "記得一個超級安全原則：我們只讓 AI 幫忙讀信整理重點，千萬不要沒看清楚就叫它隨便寄信給別人喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：用《示範_第一次段考日程表》練習一次安全審閱流程！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "輪到你試試看啦！照左邊 4 個步驟打開外掛檢查，再把示範段考日程表加進對話，複製右邊咒語測試。" },
+          { ms: 5000, text: "看懂審閱視窗並成功建立測試提醒後，記得把 4 個任務打勾收集破關徽章！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：下一集做出讓全班同學眼睛一亮的 HTML 高顏值簡報！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "下一集第 9 集超好看！漢頓小老師要教你怎麼先做漂亮的 HTML 簡報再轉 PDF，讓報告顏值瞬間翻倍！" },
+          { ms: 4600, text: "還會教你把整理好的重點直接填進老師給的 Word 空白範本喔，我們第 9 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep08",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 1) { $("s2Spot").classList.remove("show"); $("s2Call").classList.remove("show"); }
+        if (idx === 2) { $("s3U").style.display = "none"; $("s3A").style.display = "none"; }
+        if (idx === 4) { $("s5Ai").style.display = "none"; }
+      }
+    });
+  </script>
+</body>
+</html>

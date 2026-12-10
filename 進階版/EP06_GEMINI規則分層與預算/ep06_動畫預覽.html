@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP06｜規則分層實戰：GEMINI.md 全域守則 vs 專案契約</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP06</span><span>GEMINI.md 規則分層</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">第三階段！<span class="hl">為什麼 GEMINI.md 不該什麼都塞進去？</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>⚠️ 把規則檔寫成 30 KB 大雜燴的後果</h3>
+            <div class="step-row warn"><strong>硬性截斷上限</strong>：Antigravity 每個規則檔上限 <strong>24 KB（24,000 bytes）</strong>，全部常駐規則共享 <strong>20,000 tokens</strong> 預算！</div>
+            <div class="step-row warn">寫太長除了會被截斷或降級為指標外，還會每輪對話都白白消耗 Token 並稀釋重點！</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 Kitty 的分層極簡原則（Rule Layering）</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">① <strong>全域規則</strong>：所有專案通用的語系、資安紅線（放在 <code>~/.gemini/GEMINI.md</code>）</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">② <strong>專案契約</strong>：本專案專屬目錄、計算規定、驗收標準（控制在 <code>&lt; 2 KB</code>）</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">③ <strong>複雜 SOP 搬去 Skill</strong>：不要放在 Always-on 規則！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實操看懂：<span class="hl">專案 `GEMINI.md` 管轄範圍與向上繼承</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：進入設定檢視專案規則</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep06_rules_settings.mp4" poster="../../assets/videos/ep06_rules_settings_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🌳 規則怎麼合併載入？</h3>
+            <div class="op-step safe"><strong>1. 由內往外向上找</strong><br>自動讀取本專案與上層目錄的 <code>GEMINI.md</code> + 全域 <code>~/.gemini/GEMINI.md</code>。</div>
+            <div class="op-step"><strong>2. 相同路徑自動去重</strong><br>同一份規則絕不會重複注入浪費 Token。</div>
+            <div class="op-step"><strong>3. 全域 vs 專案分家</strong><br>資安紅線放全域；目錄架構放專案！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操驗證：每次點「<span class="hl">＋ 新增對話</span>」都會自動套用規則！</h2>
+        <div class="shot-layout">
+          <div class="shot-frame">
+            <div class="shot-canvas">
+              <img class="shot-img" src="../screenshots/01_home.png" alt="Antigravity 首頁新增對話自動載入規則" />
+              <div class="pin-box" style="left:0.8%;top:4.4%;width:15.8%;height:4.2%;">
+                <span class="pin-tag bottom">① 每次點這裡開新對話</span>
+              </div>
+              <div class="pin-box blue" style="left:41.0%;top:83.6%;width:10.5%;height:3.6%;">
+                <span class="pin-tag">② 確認專案名稱對了就自動載入規則</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>✅ 寫「可驗證契約」才有效</h3>
+            <div class="op-step warn">❌ <strong>模糊形容詞：</strong>「請專業一點、別算錯」</div>
+            <div class="op-step safe">✅ <strong>具體契約：</strong>「CSV 差異一律用 Python 計算；缺漏資訊標待確認；敏感寫入先審閱。」</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">何時該拆分出去：<span class="hl">Rules vs Skills 黃金分界線</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📌 留在 GEMINI.md（Always-On Rules）</h3>
+            <div class="step-row ok">「每輪對話都 100% 不能違反」的護欄與全域偏好，總字數保持清爽精簡（幾十行以內）。</div>
+          </div>
+          <div class="card-box">
+            <h3>📦 搬進 SKILL.md（On-Demand Skills）</h3>
+            <div class="step-row ok">超過 30 行的多步驟流程（如週報 SOP、HTML 課程製作法），只有用到時才載入，平常零浪費！（下集詳解！）</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰對照本集兩份範本：<span class="hl">全域資安 vs 專案契約</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🛡️ 範本_全域資安規則GEMINI.md</h3>
+            <div class="step-row">精簡 4 條鐵律：繁中真實數據、金鑰不入版控、SSH/K8s/DB 強制 Read-Only、實測通過才算完成。</div>
+          </div>
+          <div class="card-box">
+            <h3>📜 範本_團隊專案契約GEMINI.md</h3>
+            <div class="step-row ok">僅 10 行不到 1 KB：約定 README 真相來源、Diff 必用 Python、HTML 簡報→docx 公版流程與寫入前審閱。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP06 實作練習室：<span class="hl">用《兩份 GEMINI.md 範本》打造你的契約！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 對照本集的《範本_全域資安規則》與《範本_團隊專案契約》<span class="chk-sub">檢查兩份分別不到 2 KB，完全不浪費 20k tokens 預算</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊指令，讓 AI 檢查你目前規則有沒有冗長模糊敘述並幫你瘦身<span class="chk-sub">把長篇 SOP 建議標記出來準備下集搬進 Skill</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 在測試專案建立精簡版 <code>GEMINI.md</code> 並開一個「＋ 新增對話」實測<span class="chk-sub">驗證 AI 不需你重複交代就能自動遵守契約</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 確認測試通過，勾滿 4 格解鎖 EP06 徽章！<span class="chk-sub">準備好下集把重複流程進化成真正可攜式 Skill！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>📜 一鍵複製「規則瘦身與分層稽核」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請參考《範本_全域資安規則GEMINI.md》與《範本_團隊專案契約GEMINI.md》，幫我為目前的專案撰寫一份小於 2 KB 的精簡專案 GEMINI.md：明確寫出目錄真相位置、高精準運算規範與安全審閱紅線；如果裡面有任何超過 5 步驟的長流程，請建議拆分成下集的 SKILL.md！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP06 驗收標準對照：</strong><br>
+              ① 明確分出全域（共通資安/語系）與專案（特定目錄/術語）邊界。<br>
+              ② 檔案體積小巧（&lt; 2 KB，遠低於 24 KB 上限），每一條都可客觀驗證。<br>
+              ③ 新對話不附其他說明就能自動遵守該契約。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">使用 /learn 封裝標準化可攜技能 SKILL.md</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP07</span>
+            <h3>把最順手的工作流打包成可重複觸發的 Skill 技能模組 ⚡📦</h3>
+            <p>下一集 Kitty 要教你 <strong>Progressive Disclosure 漸進式揭露結構</strong>（<code>SKILL.md</code> ＋ <code>references/</code> ＋ <code>scripts/</code>），以及怎麼用 <strong><code>/learn</code></strong> 從成功對話直接提煉成新技能！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">⚡ SKILL.md 標準結構</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ Frontmatter name + description<br>✓ /learn 互動提案＋按需載入省 Token</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP05_HTML簡報與公版套版/ep05_動畫預覽.html">◀ 回到 EP05：HTML 簡報與公版套版</a>
+            <a class="ep-cta-btn primary" href="../EP07_SKILL技能封裝與learn/ep07_動畫預覽.html">立刻進入 EP07：SKILL.md 技能開發 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：每個規則檔上限 24 KB，精簡分層才能讓命中率最高！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "歡迎來到第三階段 EP06！我們要揭開 Antigravity 長期規矩的核心檔案：GEMINI.md 的分層與預算治理。" },
+          { ms: 5600, text: "因為所有常駐規則加總有 20,000 tokens 預算、單檔上限 24 KB，塞成大雜燴反而會讓重點被稀釋喔！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：Antigravity 會沿資料夾往上找並自動去重，全域放共通鐵律、專案放專屬脈絡。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "系統在開新對話時會由內往外沿著資料夾往上探索 GEMINI.md，並自動去除重複路徑。跨專案共通的資安守則放全域，特定目錄約定留在專案裡。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：寫成「可驗證的明確契約」，別寫空泛形容詞！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "寫規則也有技巧：與其寫「請專業一點」，不如直接寫死「金額差異一律用 Python 計算、無來源一律標待確認」，命中率高出非常多！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：每輪都要遵守的放 Rules，偶爾才執行的長流程請搬進 Skill！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "記住黃金分界：每輪不能違背的守則放 GEMINI.md；十幾步的複雜 SOP 則交給下集要學的 SKILL.md！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：本集提供全域資安與專案契約兩份精簡實戰範本，加起來不到 2 KB。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "你可以打開本集附贈的兩份 GEMINI.md 範本對照看看，每一行都很短、但是每一行都能立刻發揮約束力。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：幫目前專案寫一份不到 2 KB 的精簡規則，並在全新對話實測！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "現在複製右邊指令幫專案產出一份精簡契約，開一個新對話什麼都不多說直接測試看看，完成四步驟勾選拿徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集 EP07 要用 /learn 打造漸進式載入的標準 SKILL.md！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "學會控制規則預算後，下一集 EP07 Kitty 要帶你親手開發標準可攜式 SKILL.md，並用 /learn 把實戰經驗存下來！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep06", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

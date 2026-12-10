@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP01｜模型階層調度、雙池配額策略與本機權限邊界</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+  <style>
+    .tier-grid {
+      width: 94%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.05cqw; align-items: stretch;
+    }
+    .tier-card {
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 1.15cqw;
+      padding: 1.05cqw 1.1cqw; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.45cqw;
+    }
+    .tier-card.l1 { border-top: 5px solid #10b981; }
+    .tier-card.l2 { border-top: 5px solid #3b82f6; }
+    .tier-card.l3 { border-top: 5px solid #e11d48; }
+    .tier-badge {
+      display: inline-block; align-self: flex-start; font-size: 0.82cqw; font-weight: 900;
+      padding: 0.16cqw 0.6cqw; border-radius: 999px;
+    }
+    .l1 .tier-badge { background: #dcfce7; color: #166534; }
+    .l2 .tier-badge { background: #dbeafe; color: #1e40af; }
+    .l3 .tier-badge { background: #ffe4e6; color: #9f1239; }
+    .tier-card h3 { margin: 0; font-size: 1.12cqw; color: var(--ink); }
+    .tier-model {
+      background: #0f172a; color: #f8fafc; border-radius: 0.65cqw;
+      padding: 0.42cqw 0.65cqw; font-size: 0.82cqw; font-weight: 700; line-height: 1.45;
+    }
+
+    .quota-panel {
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 1.05cqw;
+      padding: 0.95cqw 1.15cqw; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.55cqw;
+    }
+    .quota-panel h3 { margin: 0; font-size: 1.14cqw; color: var(--ink); }
+    .q-meter { display: flex; flex-direction: column; gap: 0.22cqw; }
+    .q-meter-top { display: flex; justify-content: space-between; font-size: 0.86cqw; font-weight: 800; color: #334155; }
+    .q-track { height: 0.78cqw; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .q-fill { height: 100%; border-radius: 999px; transition: width 0.8s ease; }
+
+    .perm-grid { width: 94%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.05cqw; }
+    .perm-card {
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 1.15cqw;
+      padding: 1cqw 1.1cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.46cqw;
+    }
+    .perm-card.safe { border-color: #4ade80; background: #f8fffb; }
+    .perm-card.mid { border-color: #fbbf24; background: #fffdf5; }
+    .perm-card.danger { border-color: #fb7185; background: #fff6f8; }
+    .perm-card h3 { margin: 0; font-size: 1.15cqw; }
+
+    .kitty-fx { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">進階 EP01</span>
+      <span>模型分層與權限治理</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕：破題｜從聊天 AI 升級到桌面 Agent 工作台 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">歡迎來到進階版！<span class="hl">為什麼用桌面 Agent 要先懂「治理」？</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>💬 過去：網頁聊天 AI 的盲點</h3>
+            <div class="step-row">模型通常只有單一預設選項，不會直接動到你電腦裡的真實檔案與終端機。</div>
+            <div class="step-row warn"><strong>常見卡關</strong>：檔案貼到爆額度、寫到一半降智、或不敢交給 AI 批量處理真實專案。</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 Hello Kitty 的進階三軸心法</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">1️⃣ <strong>模型分層</strong>：輕任務不殺雞用牛刀，保住高階模型額度</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">2️⃣ <strong>雙池配額</strong>：看懂 5hr／每週限制與跨模型接力策略</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">3️⃣ <strong>權限邊界</strong>：善用沙盒與「請求審閱」，放手實作不翻車</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：真實 Antigravity 模型選單拆解 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實操定位：點輸入框左下角 <span class="hl">切換三大模型階層</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：模型分層切換</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep01_model_switch.mp4" poster="../../assets/videos/ep01_model_switch_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🎛️ 三層怎麼挑最快？</h3>
+            <div class="op-step safe"><strong>Step 1｜70% 日常選 Hydrogen</strong><br>整理資料夾、轉格式、讀檔摘要，速度快又極省配額。</div>
+            <div class="op-step"><strong>Step 2｜寫程式選 Carbon / Neon / Sonnet</strong><br>寫 Python Diff 腳本、做互動看板 HTML 的開發主力。</div>
+            <div class="op-step warn"><strong>Step 3｜大藍圖才用 Neon High / Opus</strong><br>先用 <code>/plan</code> 定架構，確定後就能切回 L1/L2 省額度！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：雙池配額（Quota）戰略 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操看用量：點「<span class="hl">查看用量</span>」檢查雙池剩餘額度</h2>
+        <div class="shot-layout">
+          <div class="shot-frame">
+            <div class="shot-canvas">
+              <img class="shot-img" src="../screenshots/02_models_quota.png" alt="Antigravity 查看用量雙配額池真實畫面" />
+              <div class="pin-box" style="left:35.5%;top:83.5%;width:20.6%;height:3.8%;">
+                <span class="pin-tag">① 點選查看用量</span>
+              </div>
+              <div class="pin-box blue" style="left:56.5%;top:75.2%;width:21.6%;height:22.4%;">
+                <span class="pin-tag">② 兩池完全獨立計費！</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>📊 看懂雙池續航策略</h3>
+            <div class="op-step safe"><strong>1. Gemini 池 vs Claude 池分開算</strong><br>右圖上方是 Gemini（5hr/週），下方是 Claude &amp; GPT，互不扣除！</div>
+            <div class="op-step"><strong>2. 5 小時快見底 → 立刻換池</strong><br>Gemini 5hr 用完不用乾等，切到 Claude Sonnet 繼續衝！</div>
+            <div class="op-step"><strong>3. 先摘要再深問</strong><br>別把幾千行原檔硬塞給高階模型，先用 Hydrogen 抽重點。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：本機權限三段式與沙盒邊界 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實操安全鎖：點輸入框右下角 <span class="hl">守住「🔒 請求審閱」</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：鎖定「請求審閱」</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep01_permissions.mp4" poster="../../assets/videos/ep01_permissions_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🛡️ 三級權限真實差別</h3>
+            <div class="op-step safe"><strong>🔒 請求審閱（95% 推薦）</strong><br>安全讀取可自動跑；刪檔、改外部系統前一定彈窗等你按允許。</div>
+            <div class="op-step"><strong>🛡️ Auto（有 Git 版控才用）</strong><br>常見讀寫直接放行，僅較高風險指令才會跳確認。</div>
+            <div class="op-step warn"><strong>⚡ Turbo（日常嚴禁長開）</strong><br>不受任何限制直接跑全部指令，僅適合隔離測試容器！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：職場情境快問快答（3 題實戰判斷） -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">情境判斷測驗：<span class="hl">遇到這 3 種工作場景該怎麼選？</span></h2>
+        <div class="quiz-grid">
+          <div class="q-row" id="q1">
+            <div>
+              <strong>Q1. 要把資料夾裡 80 份客戶問卷 `.txt` 彙整分類並建立目錄索引，最推薦先選哪個模型？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q1m">點選右側最適合的策略：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(1, true, '✅ 沒錯！檔案分類與索引屬於高頻輕任務，用 Hydrogen 速度最快又最省額度！')">⚡ Gemini 4 Hydrogen 中</button>
+              <button class="q-btn" onclick="checkQuiz(1, false, '💡 Orchestrator 屬於 L3 重裝模型，用來分類簡單檔案太耗每週配額囉！')">🧠 Orchestrator High</button>
+            </div>
+          </div>
+
+          <div class="q-row" id="q2">
+            <div>
+              <strong>Q2. 趕報告到一半發現「Gemini 5 小時限制」只剩 5%，但「Claude 池」還有 90%，怎麼做最快恢復產能？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q2m">點選右側最適合的策略：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(2, false, '💡 不用乾等 5 小時！兩個配額池是獨立計算的喔！')">⏳ 等 5 小時重置</button>
+              <button class="q-btn" onclick="checkQuiz(2, true, '✅ 聰明！兩池獨立計費，直接切換 Claude Sonnet 5.5 就能無縫接續！')">🔄 切換 Claude Sonnet 5.5</button>
+            </div>
+          </div>
+
+          <div class="q-row" id="q3">
+            <div>
+              <strong>Q3. 準備測試一組會寫入 Google Calendar 與批次更名本機檔案的新指令，權限模式應維持在哪一檔？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q3m">點選右側最適合的策略：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(3, true, '✅ 專業！涉及更名檔案或外部系統寫入，務必維持「🔒 請求審閱」先看明細再放行！')">🔒 請求審閱</button>
+              <button class="q-btn" onclick="checkQuiz(3, false, '⚠️ 開 Turbo 若 AI 路徑判錯會直接批次改掉不可逆的檔案，危險太高！')">⚡ Turbo 全開</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟進階實作練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP01 實作練習室：<span class="hl">用最小額度建立你的工作區決策矩陣！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 打開 Antigravity 模型選單，點擊「查看用量」確認雙池剩餘比例<span class="chk-sub">同時確認右下角本機權限預設停在「🔒 請求審閱」</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 將模型切換為輕快省額度的 <code>Gemini 4 Hydrogen 中</code><span class="chk-sub">體驗用 L1 模型做日常專案初始化與文件產出</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 複製右邊指令產出個人版《我的模型與權限規範.md》，並審閱放行<span class="chk-sub">也可參考本資料夾附贈的《範本_模型與權限決策矩陣.md》</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 完成上一幕的 3 題情境測驗，全部拿下綠燈！<span class="chk-sub">集滿 4 格立刻點亮進階 EP01 達標徽章！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>⚡ 一鍵複製「低耗能專案盤點與規範建檔」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請用最精簡的 Token 讀取我目前工作區的頂層結構，並參考《範本_模型與權限決策矩陣.md》，為我客製化一份適合本專案的《模型與權限工作規範.md》（明確寫出何時用 Hydrogen、何時才切換 Neon High / Claude，以及哪些資料夾禁止未經審閱覆寫）。</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP01 驗收標準對照：</strong><br>
+              ① 右下角權限確認為 <code>🔒 請求審閱</code>，模型為 <code>Gemini 4 Hydrogen 中</code>。<br>
+              ② 看得懂 Gemini / Claude 雙池各別的「5 小時限制」與「每週限制」。<br>
+              ③ 產出的 <code>.md</code> 清楚區分「規劃用重裝、整理用輕量」與寫入前審閱規範。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：下集預告 EP02 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">專案架構與 Context Engineering（上下文工程）</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP02</span>
+            <h3>讓 AI 一次讀懂業務脈絡，不爆 Token 也不失憶 🧠✨</h3>
+            <p>下一集 Hello Kitty 要帶你拆解「長期記憶邊界」：為什麼資料夾亂切會讓 AI 斷片、全部塞進去又會塞爆上下文？學會設計 <strong><code>00_Inbox → Specs → Data → Outputs</code></strong> 與精準索引架構！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🧠 高信噪比上下文設計</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ Progressive Disclosure 分層索引<br>✓ 什麼時候該用 /compact 與開新對話</div>
+          </div>
+          <div class="ep-cta-row" style="justify-content:flex-end;">
+            <a class="ep-cta-btn primary" href="../EP02_Context工程與專案架構/ep02_動畫預覽.html">立刻進入 EP02：Context 工程與架構 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock">
+      <div class="hangyodon-wrap">
+        <div id="hangyodonStage"></div>
+        <div class="talk-fx"><span>🎀</span><span>✨</span></div>
+      </div>
+    </div>
+
+    <div class="subtitle-wrap">
+      <div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div>
+      <div class="subtitle-bar" id="subtitleBar"></div>
+    </div>
+
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    function checkQuiz(qNum, isCorrect, feedback) {
+      const row = document.getElementById("q" + qNum);
+      const msg = document.getElementById("q" + qNum + "m");
+      row.classList.remove("right", "wrong");
+      row.classList.add(isCorrect ? "right" : "wrong");
+      msg.textContent = feedback;
+    }
+
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：歡迎來到進階版 EP01！今天先建立模型分層、配額與權限三大核心觀念。",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5000, text: "哈囉，歡迎來到 Antigravity 進階版第一集，我是你的專案領航助教 Hello Kitty！" },
+          { ms: 5800, text: "把工具用在真實職場與深度任務時，只會問問題還不夠，今天我們要一次搞懂「模型調度、雙池額度管理與本機權限邊界」！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：L1 Hydrogen 處理 70% 日常整理，L3 重裝模型留給架構規劃！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "打開模型選單可以看到三大戰力階層：L1 輕量主力 Gemini 4 Hydrogen 中，速度快又極省額度，最適合整理資料夾與日常對話。" },
+          { ms: 5800, text: "中階 L2 包括 Carbon、Neon 與 Claude Sonnet 5.5，適合寫程式腳本與生成互動報表；而高階 L3 Orchestrator 與 Claude Opus 則留給大型規劃！" },
+          { ms: 5200, text: "進階心法很簡單：用 L3 想清楚架構與藍圖，細節實作就可以切回 L1 或 L2 執行，產能翻倍又不會把額度瞬間燒光。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：Gemini 與 Claude 兩大配額池互不扣除，快見底時記得切換接力！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "接下來看真實的「查看用量」儀表板：Antigravity 把 Gemini Models 與 Claude and GPT Models 分成兩個完全獨立的配額池。" },
+          { ms: 5600, text: "每個池子都有「5 小時滑動限制」和「每週限制」。如果下午趕工把 Gemini 5 小時額度用得差不多了，直接切換到 Claude 就能立刻無縫接力！" },
+          { ms: 5000, text: "另外記得不要把動輒幾千行的原始大檔直接塞給重裝模型，先請 Hydrogen 濃縮重點，配額可以多撐好幾倍。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：日常請常駐「🔒 請求審閱」，非隔離環境別長期開 Turbo！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "第三個關鍵治理是本機權限。右下角的權限設定分成「請求審閱」、「Auto」與「Turbo」三種等級。" },
+          { ms: 5800, text: "正常情況務必保持在「請求審閱」：AI 可以安全讀取分析，但只要碰到刪除檔案、寫入系統或寄出真實郵件，一定會彈出視窗等你點頭！" },
+          { ms: 5200, text: "Turbo 模式會跳過所有詢問直接跑指令，只適合完全隔離的臨時沙盒，千萬別在存滿重要專案的資料夾長期開啟喔。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：點點看上面 3 題真實工作情境，測驗一下你的調度直覺！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "我們來做三題實戰小測驗！試著點擊每題右邊的策略按鈕，看看在檔案分類、配額快滿與批次更名時該怎麼抉擇。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：本資料夾附有《範本_模型與權限決策矩陣.md》，複製右邊咒語就能建立專屬規範！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "輪到你實際檢查工作區囉！照左邊四個步驟確認權限停在請求審閱、切換到 Hydrogen，再複製右邊指令建立你的工作規範。" },
+          { ms: 5200, text: "這集也附了一套標準的「模型與權限決策矩陣」範本，完成檢核後就能點亮進階版第一顆達標徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集進階 EP02 要帶你深入 Context Engineering 上下文工程！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5600, text: "恭喜完成進階版 EP01！下一集 EP02，Kitty 要帶你破解「為什麼對話越長 AI 越健忘」，教你設計高信噪比的專案架構與上下文工程。" },
+          { ms: 4600, text: "準備好了就繼續往前進吧，我們下集見！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep01",
+      mascot: "hellokitty",
+      assetsBase: "../../assets",
+      scenes: SCENES,
+    });
+  </script>
+</body>
+</html>

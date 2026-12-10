@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP02 動畫預覽｜10 秒整理書包資料夾（手把手完整教學版）</title>
+  <style>
+    :root {
+      --bg-aqua: #e8f8f7;
+      --teal: #2c9c97;
+      --teal-dark: #1d6f6b;
+      --teal-light: #b8ece9;
+      --coral: #ff8fa3;
+      --coral-deep: #f0627d;
+      --yellow: #ffd166;
+      --blue: #2563eb;
+      --ink: #243b4a;
+      --muted: #64748b;
+      --shadow: 0 14px 36px rgba(36, 59, 74, 0.12);
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #142732; color: var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .stage-shell {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(160deg, #e8f8f7 0%, #f5fcfb 52%, #fff8f3 100%);
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      container-type: inline-size;
+    }
+    .stage-shell::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(44, 156, 151, 0.15) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+    .bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .bubble {
+      position: absolute; bottom: -8%; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(143, 227, 222, 0.35));
+      border: 1.5px solid rgba(255,255,255,0.75); animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+      15% { opacity: 0.8; } 85% { opacity: 0.7; }
+      100% { transform: translateY(-115cqh) translateX(18px) scale(1.1); opacity: 0; }
+    }
+
+    .ep-pill {
+      position: absolute; top: 2.3%; left: 2.8%; z-index: 15;
+      display: flex; align-items: center; gap: 0.62cqw;
+      background: rgba(255, 255, 255, 0.94); border: 2px solid var(--teal-light);
+      padding: 0.44cqw 1.08cqw; border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(44, 156, 151, 0.12);
+      font-size: 1.24cqw; font-weight: 700; color: var(--teal-dark);
+    }
+    .ep-pill .tag {
+      background: var(--coral); color: #fff; padding: 0.16cqw 0.66cqw;
+      border-radius: 999px; font-size: 1.06cqw;
+    }
+
+    .scenes { position: absolute; inset: 0; }
+    .scene {
+      position: absolute; inset: 7.2% 3.4% 18.5%;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      animation: sceneIn 0.4s cubic-bezier(.22, 1, .36, 1);
+    }
+    .scene.active { display: flex; }
+    @keyframes sceneIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.988); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    h2.scene-title {
+      margin: 0 0 0.85cqw; font-size: 1.98cqw; font-weight: 800; color: var(--ink); text-align: center;
+    }
+    h2.scene-title .hl {
+      background: linear-gradient(transparent 58%, rgba(255, 209, 102, 0.78) 58%); padding: 0 0.4cqw;
+    }
+
+    /* ========== 通用 macOS Finder 卡片（第 1 幕 & 第 2 幕） ========== */
+    .finder-win {
+      width: 82%; background: #ffffff; border-radius: 1.25cqw; border: 2px solid #d7e8ea;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .win-top {
+      background: #f1f5f9; padding: 0.6cqw 1cqw; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0; font-size: 0.96cqw; font-weight: 700; color: var(--muted);
+    }
+    .win-dots { display: flex; gap: 0.42cqw; }
+    .win-dots span { width: 0.78cqw; height: 0.78cqw; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #ff5f56; } .dot-y { background: #ffbd2e; } .dot-g { background: #27c93f; }
+    .finder-path {
+      background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      padding: 0.42cqw 1.1cqw; font-size: 0.88cqw; color: #475569; font-weight: 600;
+      display: flex; align-items: center; gap: 0.4cqw;
+    }
+    .finder-path .cur { color: var(--teal-dark); font-weight: 800; }
+
+    .messy-grid {
+      padding: 1.25cqw 1.4cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85cqw;
+    }
+    .file-chip {
+      background: #f9fbfc; border: 2px solid #e2ecef; border-radius: 0.85cqw;
+      padding: 0.78cqw 0.72cqw; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.34cqw;
+      font-size: 0.88cqw; font-weight: 700; color: var(--ink);
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+    .file-chip .ic { font-size: 1.75cqw; }
+    .file-chip.weird { border-style: dashed; border-color: var(--coral); background: #fff6f8; }
+    .file-chip .sub { font-size: 0.75cqw; color: var(--coral-deep); font-weight: 700; }
+
+    /* 第 2 幕：Finder 複製示範（⌘D） */
+    .finder-copy-body {
+      padding: 1.35cqw 1.8cqw; min-height: 20cqw; position: relative;
+      display: flex; align-items: center; justify-content: space-around; gap: 1.8cqw;
+    }
+    .folder-tile {
+      width: 17.5cqw; background: #f8fafc; border: 2.5px solid #dbe7ea; border-radius: 1.15cqw;
+      padding: 1.1cqw; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.45cqw;
+      transition: all 0.38s cubic-bezier(.22,1,.36,1); position: relative;
+    }
+    .folder-tile.selected { border-color: var(--blue); background: #eff6ff; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16); }
+    .folder-tile.safe { border-color: #22c55e; background: #f0fdf4; box-shadow: 0 10px 24px rgba(34, 197, 94, 0.18); }
+    .folder-tile .f-ic { font-size: 3.4cqw; line-height: 1; }
+    .folder-tile .f-name { font-size: 1.05cqw; font-weight: 800; color: var(--ink); }
+    .folder-tile .f-sub { font-size: 0.82cqw; color: var(--muted); font-weight: 600; }
+    .lock-pill {
+      background: #e2e8f0; color: #334155; font-size: 0.78cqw; font-weight: 800;
+      padding: 0.18cqw 0.6cqw; border-radius: 999px;
+    }
+    .lock-pill.green { background: #dcfce7; color: #166534; }
+
+    .ctx-menu {
+      position: absolute; left: 26%; top: 24%; z-index: 12;
+      width: 14.5cqw; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border: 1.5px solid #cbd5e1; border-radius: 0.78cqw; padding: 0.35cqw;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+      opacity: 0; transform: scale(0.92); pointer-events: none; transition: all 0.28s ease;
+    }
+    .ctx-menu.show { opacity: 1; transform: scale(1); }
+    .ctx-row {
+      padding: 0.34cqw 0.6cqw; border-radius: 0.45cqw; font-size: 0.86cqw; font-weight: 600;
+      display: flex; justify-content: space-between; color: #334155;
+    }
+    .ctx-row.hl-blue { background: var(--blue); color: #fff; font-weight: 800; }
+
+    .copy-arrow {
+      font-size: 2.1cqw; color: var(--teal); font-weight: 900;
+      opacity: 0; transform: scale(0.8); transition: all 0.35s ease;
+    }
+    .copy-arrow.show { opacity: 1; transform: scale(1); }
+    .clone-tile { opacity: 0; transform: translateX(-16px) scale(0.92); }
+    .clone-tile.show { opacity: 1; transform: translateX(0) scale(1); }
+
+    .step-banner-row {
+      width: 82%; margin-top: 0.85cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85cqw;
+    }
+    .step-mini {
+      background: #fff; border: 2px solid #d8eeed; border-radius: 0.9cqw;
+      padding: 0.65cqw 0.9cqw; font-size: 0.92cqw; font-weight: 700; color: var(--ink);
+      display: flex; align-items: center; gap: 0.55cqw; transition: all 0.28s ease;
+    }
+    .step-mini.lit { border-color: var(--yellow); background: #fffbeb; box-shadow: 0 6px 16px rgba(251, 191, 36, 0.18); }
+    .step-badge {
+      width: 1.55cqw; height: 1.55cqw; border-radius: 50%; background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 0.85cqw; font-weight: 900; flex-shrink: 0;
+    }
+
+    /* ========== 1:1 真實 Antigravity 知識工作介面 ========== */
+    .agy-win {
+      width: 93%; height: 30.8cqw; background: #ffffff;
+      border-radius: 1.15cqw; border: 2px solid #cfdce0;
+      box-shadow: 0 18px 46px rgba(20, 39, 50, 0.15);
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
+    }
+    .agy-win.tall { height: 28.5cqw; }
+    .agy-topbar {
+      height: 2.55cqw; background: #ffffff; border-bottom: 1px solid #eceff2;
+      display: flex; align-items: center; padding: 0 0.85cqw; gap: 0.65cqw; flex-shrink: 0;
+    }
+    .mac-dots { display: flex; gap: 0.36cqw; }
+    .mac-dots span { width: 0.68cqw; height: 0.68cqw; border-radius: 50%; }
+    .nav-icons { color: #64748b; font-size: 0.95cqw; letter-spacing: 0.25cqw; margin-right: 0.65cqw; }
+    .top-ctx-title {
+      font-size: 0.96cqw; font-weight: 700; color: #1e293b;
+      padding: 0.2cqw 0.55cqw; border-radius: 0.45cqw;
+    }
+    .top-ctx-title span { color: #64748b; font-weight: 500; }
+    .agy-top-right { margin-left: auto; color: #64748b; font-size: 0.98cqw; letter-spacing: 0.28cqw; }
+
+    .agy-body { flex: 1; display: flex; min-height: 0; position: relative; }
+    .agy-sidebar {
+      width: 14.5cqw; background: #f7f7f8; border-right: 1px solid #eceeef;
+      padding: 0.65cqw 0.55cqw; display: flex; flex-direction: column; gap: 0.28cqw; flex-shrink: 0;
+    }
+    .agy-new-btn {
+      background: #e9eaed; border-radius: 0.55cqw; padding: 0.44cqw 0.65cqw;
+      font-size: 0.94cqw; font-weight: 700; color: #1e293b;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .agy-side-item {
+      padding: 0.35cqw 0.65cqw; border-radius: 0.5cqw; font-size: 0.92cqw; color: #475569;
+      display: flex; align-items: center; gap: 0.45cqw;
+    }
+    .agy-side-sec { margin-top: 0.42cqw; padding: 0 0.45cqw; font-size: 0.78cqw; color: #94a3b8; font-weight: 700; }
+    .agy-chat-row {
+      padding: 0.38cqw 0.6cqw; border-radius: 0.48cqw; font-size: 0.86cqw; color: #334155;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .agy-chat-row.active { background: #e8e9ec; font-weight: 700; color: #0f172a; }
+    .agy-settings-btn {
+      margin-top: auto; padding: 0.4cqw 0.65cqw; font-size: 0.92cqw; font-weight: 700; color: #334155;
+    }
+
+    .agy-center {
+      flex: 1; background: #ffffff; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; padding: 1.0cqw 1.4cqw 0.95cqw;
+      position: relative; min-width: 0;
+    }
+    .empty-hero {
+      margin: auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.65cqw;
+    }
+    .arch-logo { width: 2.9cqw; height: 2.9cqw; opacity: 0.28; }
+    .empty-hero h3 { margin: 0; font-size: 1.38cqw; font-weight: 700; color: #1e293b; }
+
+    .composer-card {
+      width: 92%; background: #ffffff; border: 1.5px solid #dbe4ea;
+      border-top: 3px solid #dbeafe; border-radius: 1.05cqw;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      padding: 0.48cqw 0.85cqw 0.56cqw; position: relative; z-index: 4;
+    }
+    .composer-top-pills {
+      display: flex; align-items: center; gap: 0.65cqw; padding-bottom: 0.38cqw;
+      margin-bottom: 0.35cqw; border-bottom: 1px solid #f1f5f9; font-size: 0.88cqw; color: #475569; font-weight: 600;
+    }
+    .ctx-pill {
+      display: inline-flex; align-items: center; gap: 0.3cqw;
+      padding: 0.16cqw 0.52cqw; border-radius: 0.45cqw; background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .ctx-pill.hl-pill { background: #eef6ff; border-color: var(--blue); color: var(--blue); font-weight: 800; }
+    .composer-input-area { font-size: 0.96cqw; color: #1e293b; min-height: 2.2cqw; line-height: 1.42; }
+    .composer-input-area.ph { color: #94a3b8; }
+    .composer-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 0.3cqw; }
+    .c-left, .c-right { display: flex; align-items: center; gap: 0.55cqw; font-size: 0.86cqw; color: #475569; }
+    .c-plus {
+      width: 1.65cqw; height: 1.65cqw; border-radius: 50%; background: #f1f5f9; border: 1px solid #cbd5e1;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.05cqw; font-weight: 800;
+    }
+    .c-plus.hl-plus { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .c-perm {
+      display: inline-flex; align-items: center; gap: 0.25cqw;
+      padding: 0.16cqw 0.55cqw; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0;
+      font-weight: 600; color: #334155;
+    }
+    .c-perm.safe-hl { background: #f0fdf4; border-color: #22c55e; color: #166534; font-weight: 800; }
+    .c-send {
+      width: 1.75cqw; height: 1.75cqw; border-radius: 50%; background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 0.92cqw; font-weight: 800; border: none;
+      transition: transform 0.15s;
+    }
+    .c-send.pressed { transform: scale(0.86); background: var(--coral-deep); }
+
+    .agy-right {
+      width: 14.5cqw; padding: 0.7cqw 0.75cqw; background: #ffffff; flex-shrink: 0;
+      border-left: 1px solid #f1f5f9;
+    }
+    .overview-card {
+      background: #fafafa; border: 1px solid #eceef0; border-radius: 0.9cqw;
+      padding: 0.75cqw; display: flex; flex-direction: column; gap: 0.5cqw;
+    }
+    .ov-title { font-size: 0.86cqw; color: #94a3b8; font-weight: 700; }
+    .ov-item { display: flex; align-items: center; gap: 0.45cqw; font-size: 0.92cqw; color: #334155; font-weight: 600; }
+    .ov-sub { font-size: 0.8cqw; color: #64748b; }
+    .ov-file-pill {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 0.45cqw;
+      padding: 0.26cqw 0.48cqw; font-size: 0.8cqw; color: #475569;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* 彈窗：專案選擇、＋ 新增內容（還原截圖）、本機權限 */
+    .popover {
+      position: absolute; background: #ffffff; border: 1.5px solid #dce5ea;
+      border-radius: 0.95cqw; box-shadow: 0 16px 38px rgba(15, 23, 42, 0.2);
+      padding: 0.65cqw; z-index: 16; opacity: 0; transform: translateY(8px) scale(0.95);
+      pointer-events: none; transition: all 0.3s cubic-bezier(.22,1,.36,1);
+    }
+    .popover.show { opacity: 1; transform: translateY(0) scale(1); }
+    .pop-head { font-size: 0.82cqw; color: #94a3b8; font-weight: 700; padding: 0.15cqw 0.45cqw 0.3cqw; }
+    .pop-row {
+      display: flex; align-items: center; gap: 0.48cqw;
+      padding: 0.34cqw 0.5cqw; border-radius: 0.48cqw; font-size: 0.86cqw; color: #1e293b; font-weight: 600;
+    }
+    .pop-row.hl-row { background: #eef6ff; color: var(--blue); font-weight: 800; }
+    .pop-row.hl-teal { background: #e8f8f7; color: var(--teal-dark); font-weight: 800; border: 1.5px solid var(--teal-light); }
+    .pop-sep { height: 1px; background: #f1f5f9; margin: 0.28cqw 0; }
+
+    .proj-pop { left: 32cqw; bottom: 8.6cqw; width: 17cqw; }
+    .plus-pop { left: 19cqw; bottom: 4.5cqw; width: 12.8cqw; }
+    .perm-pop { right: 4cqw; bottom: 4.8cqw; width: 20.5cqw; }
+    .perm-opt { padding: 0.38cqw 0.52cqw; border-radius: 0.52cqw; margin-bottom: 0.2cqw; border: 1.5px solid transparent; }
+    .perm-opt.picked { background: #f0fdf4; border-color: #22c55e; }
+    .perm-opt .pt { font-size: 0.88cqw; font-weight: 800; color: #1e293b; display: flex; justify-content: space-between; }
+    .perm-opt .pd { font-size: 0.76cqw; color: #64748b; margin-top: 0.08cqw; }
+
+    .spotlight {
+      position: absolute; border: 3px solid var(--coral-deep); border-radius: 0.8cqw;
+      box-shadow: 0 0 0 9999px rgba(20, 39, 50, 0.22), 0 0 18px rgba(240, 98, 125, 0.62);
+      pointer-events: none; transition: all 0.42s cubic-bezier(.22,1,.36,1);
+      opacity: 0; z-index: 12;
+    }
+    .spotlight.show { opacity: 1; }
+    .callout {
+      position: absolute; z-index: 20; background: var(--yellow); color: var(--ink);
+      padding: 0.48cqw 0.9cqw; border-radius: 0.82cqw; font-size: 0.98cqw; font-weight: 800;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.16); border: 2px solid #fff;
+      transition: all 0.35s cubic-bezier(.22,1,.36,1); opacity: 0; pointer-events: none;
+    }
+    .callout.show { opacity: 1; }
+
+    /* 第 3 幕底部對比條 */
+    .compare-bar {
+      width: 93%; margin-top: 0.7cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 0.85cqw;
+    }
+    .cmp-pill {
+      background: #fff; border: 2px solid #d5eceb; border-radius: 0.85cqw;
+      padding: 0.55cqw 0.9cqw; font-size: 0.92cqw; font-weight: 700;
+      display: flex; align-items: center; gap: 0.55cqw; transition: all 0.25s;
+    }
+    .cmp-pill.active-a { border-color: var(--teal); background: #eafaf9; }
+    .cmp-pill.active-b { border-color: var(--blue); background: #eff6ff; }
+
+    /* 第 4 幕：左右雙欄（左：安全確認；右：咒語拆解卡） */
+    .s4-split { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.15cqw; width: 95%; align-items: stretch; }
+    .s4-split .agy-win { width: 100%; height: 30.2cqw; }
+    .recipe-card {
+      background: #fffdf7; border: 2.5px solid var(--yellow); border-radius: 1.25cqw;
+      padding: 1.25cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.72cqw;
+      justify-content: center;
+    }
+    .recipe-card h3 { margin: 0; font-size: 1.28cqw; color: var(--teal-dark); }
+    .recipe-step {
+      background: #fff; border: 1.5px solid #e6f2f3; border-radius: 0.8cqw;
+      padding: 0.65cqw 0.85cqw; font-size: 0.96cqw; line-height: 1.48; font-weight: 600;
+    }
+    .recipe-step strong { color: var(--coral-deep); }
+
+    /* 第 5 幕：實戰示範（請求審閱彈窗 + 分類成果） */
+    .stage-main { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+    .user-bubble {
+      align-self: flex-end; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 1cqw;
+      padding: 0.62cqw 0.95cqw; font-size: 0.96cqw; font-weight: 700; max-width: 88%; line-height: 1.46;
+      opacity: 0; transform: translateY(8px); transition: all 0.35s ease;
+    }
+    .user-bubble.show { opacity: 1; transform: translateY(0); }
+
+    .review-modal {
+      position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%) scale(0.92);
+      width: 34cqw; background: #fff; border-radius: 1.1cqw;
+      border: 3px solid var(--yellow); box-shadow: 0 20px 50px rgba(20, 39, 50, 0.28);
+      padding: 1.15cqw 1.35cqw; z-index: 18; opacity: 0; pointer-events: none;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .review-modal.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .review-modal h4 { margin: 0 0 0.5cqw; font-size: 1.18cqw; color: #b45309; }
+    .review-list {
+      background: #fffbeb; border-radius: 0.72cqw; padding: 0.65cqw 0.85cqw;
+      font-size: 0.92cqw; line-height: 1.56; margin-bottom: 0.65cqw;
+    }
+    .review-checks {
+      display: flex; gap: 0.4cqw; flex-wrap: wrap; margin-bottom: 0.72cqw;
+    }
+    .rev-chk {
+      background: #dcfce7; color: #166534; font-size: 0.78cqw; font-weight: 800;
+      padding: 0.18cqw 0.52cqw; border-radius: 999px;
+    }
+    .review-actions { display: flex; justify-content: flex-end; gap: 0.6cqw; }
+    .btn-deny { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 0.32cqw 0.85cqw; border-radius: 0.52cqw; font-size: 0.92cqw; }
+    .btn-allow {
+      background: #16a34a; color: #fff; border: none; padding: 0.36cqw 1.05cqw;
+      border-radius: 0.52cqw; font-size: 0.95cqw; font-weight: 800; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+    .btn-allow.pulse { animation: allowPulse 0.7s ease infinite; }
+    @keyframes allowPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+    .sorted-stage {
+      display: none; grid-template-columns: 1.35fr 1fr; gap: 0.85cqw; height: 100%; align-items: stretch;
+    }
+    .sorted-stage.show { display: grid; animation: sceneIn 0.4s ease; }
+    .folders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.52cqw; align-content: start; }
+    .subj-folder {
+      background: #fff; border: 2px solid #d7ecee; border-radius: 0.8cqw; padding: 0.5cqw;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04); transform: scale(0.86); opacity: 0;
+      transition: all 0.38s cubic-bezier(.34,1.56,.64,1);
+    }
+    .subj-folder.in { transform: scale(1); opacity: 1; }
+    .subj-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.92cqw; font-weight: 800; margin-bottom: 0.25cqw; }
+    .cnt-pill { background: var(--teal); color: #fff; border-radius: 999px; padding: 0.06cqw 0.42cqw; font-size: 0.78cqw; }
+    .mini-file { font-size: 0.74cqw; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0.08cqw 0; }
+
+    .md-preview {
+      background: #fffdf7; border: 2px solid var(--teal-light); border-radius: 0.82cqw; padding: 0.72cqw 0.85cqw;
+      font-size: 0.84cqw; line-height: 1.46; overflow: hidden; opacity: 0; transform: translateX(14px); transition: all 0.45s ease;
+    }
+    .md-preview.in { opacity: 1; transform: translateX(0); }
+    .md-preview .md-name { font-weight: 800; color: var(--teal-dark); margin-bottom: 0.28cqw; font-size: 0.92cqw; }
+
+    /* ========== 第 6 幕：100 分標準答案對照 ========== */
+    .ans-split {
+      width: 94%; display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25cqw; align-items: stretch;
+    }
+    .ans-card {
+      background: #ffffff; border: 2.5px solid var(--teal-light); border-radius: 1.35cqw;
+      padding: 1.2cqw 1.4cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.65cqw;
+    }
+    .ans-card h3 { margin: 0; font-size: 1.25cqw; color: var(--teal-dark); }
+    .tree-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55cqw; }
+    .tree-box {
+      background: #f5fbfb; border: 1.5px solid #d5eceb; border-radius: 0.75cqw; padding: 0.52cqw 0.72cqw;
+    }
+    .tree-box .tb-h { font-size: 0.92cqw; font-weight: 800; color: var(--ink); margin-bottom: 0.2cqw; }
+    .tree-box .tb-f { font-size: 0.8cqw; color: var(--muted); line-height: 1.4; }
+    .tree-root-md {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 0.75cqw;
+      padding: 0.5cqw 0.75cqw; font-size: 0.88cqw; font-weight: 800; color: #92400e;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .rubric-list { display: flex; flex-direction: column; gap: 0.55cqw; }
+    .rubric-item {
+      background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 0.8cqw;
+      padding: 0.58cqw 0.8cqw; font-size: 0.92cqw; font-weight: 700; color: #166534;
+    }
+    .sample-md-box {
+      background: #fffdf7; border: 2px dashed var(--yellow); border-radius: 0.85cqw;
+      padding: 0.72cqw 0.92cqw; font-size: 0.82cqw; line-height: 1.5; color: var(--ink); flex: 1;
+    }
+
+    /* ========== 第 7 幕：互動實戰工作台（4 步驟＋複製咒語＋標準答案開關） ========== */
+    .lab-split {
+      width: 95%; display: grid; grid-template-columns: 1.22fr 1fr; gap: 1.25cqw; align-items: stretch; max-height: 31.8cqw;
+    }
+    .challenge-card {
+      background: #fffdf7; border-radius: 1.35cqw; padding: 1.08cqw 1.25cqw;
+      border: 3px solid var(--yellow); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.5cqw; justify-content: flex-start;
+      max-height: 31.8cqw; overflow-y: auto;
+    }
+    .challenge-card h3 { margin: 0; font-size: 1.22cqw; color: var(--teal-dark); }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 0.7cqw;
+      background: #fff; border: 2px solid #e6f2f3; border-radius: 0.85cqw;
+      padding: 0.58cqw 0.85cqw; font-size: 0.92cqw; font-weight: 700; cursor: pointer; line-height: 1.42;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .chk-item.done { border-color: var(--teal); background: #eefcfb; }
+    .chk-box {
+      width: 1.48cqw; height: 1.48cqw; border-radius: 0.42cqw; border: 2px solid var(--teal);
+      display: flex; align-items: center; justify-content: center; font-size: 0.95cqw; color: #fff; flex-shrink: 0; margin-top: 0.1cqw;
+    }
+    .chk-item.done .chk-box { background: var(--teal); }
+    .chk-sub { font-size: 0.8cqw; font-weight: 600; color: var(--muted); display: block; margin-top: 0.12cqw; }
+
+    .helper-bench {
+      background: #ffffff; border: 2.5px solid var(--teal-light); border-radius: 1.35cqw;
+      padding: 1.05cqw 1.2cqw; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.6cqw; justify-content: flex-start;
+      max-height: 31.8cqw; overflow-y: auto;
+    }
+    .helper-bench h4 { margin: 0; font-size: 1.08cqw; color: var(--teal-dark); }
+    .prompt-copy-box {
+      background: #f0fbfa; border: 1.5px solid var(--teal-light); border-radius: 0.82cqw;
+      padding: 0.6cqw 0.8cqw; font-size: 0.86cqw; line-height: 1.48; color: var(--ink);
+      user-select: text; font-weight: 600;
+    }
+    .bench-btn-row { display: flex; gap: 0.5cqw; flex-wrap: wrap; align-items: center; }
+    .bench-btn {
+      border: none; border-radius: 999px; padding: 0.44cqw 0.9cqw;
+      font-size: 0.85cqw; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; transition: transform 0.12s;
+    }
+    .bench-btn:active { transform: scale(0.96); }
+    .bench-btn.teal { background: var(--teal); color: #fff; }
+    .bench-btn.coral { background: var(--coral-deep); color: #fff; }
+    .bench-btn.soft { background: #eef9f8; color: var(--teal-dark); border: 1.5px solid var(--teal-light); }
+
+    .ans-drawer {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 0.85cqw;
+      padding: 0.58cqw 0.8cqw; font-size: 0.79cqw; line-height: 1.46; color: var(--ink);
+      display: none; max-height: 9.5cqw; overflow-y: auto;
+    }
+    .ans-drawer.open { display: block; animation: sceneIn 0.25s ease; }
+
+    /* ========== 第 8 幕：EP03 預告 ========== */
+    .teaser-card {
+      width: 78%; background: linear-gradient(135deg, #ffffff 0%, #eafaf9 100%);
+      border-radius: 1.8cqw; padding: 1.7cqw 2.2cqw 1.5cqw;
+      border: 3.5px solid var(--teal); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 2cqw; row-gap: 1.15cqw; align-items: center;
+    }
+    .teaser-pill {
+      display: inline-block; background: var(--coral); color: #fff;
+      padding: 0.28cqw 0.92cqw; border-radius: 999px; font-size: 1.05cqw; font-weight: 800; margin-bottom: 0.65cqw;
+    }
+    .teaser-card h3 { margin: 0 0 0.6cqw; font-size: 1.98cqw; color: var(--ink); }
+    .teaser-card p { margin: 0; font-size: 1.18cqw; color: var(--muted); line-height: 1.58; }
+    .game-mockup {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.3cqw;
+      padding: 1.15cqw; text-align: center; box-shadow: 0 10px 24px rgba(44,156,151,0.14);
+    }
+    .word-card {
+      background: var(--yellow); border-radius: 0.9cqw; padding: 0.85cqw; font-size: 1.55cqw; font-weight: 900;
+      margin-bottom: 0.72cqw; color: var(--ink);
+    }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45cqw; }
+    .choice-pill {
+      background: #f0fbfa; border: 1.5px solid var(--teal-light); border-radius: 0.65cqw;
+      padding: 0.42cqw; font-size: 0.98cqw; font-weight: 700;
+    }
+    .choice-pill.hit { background: #bbf7d0; border-color: #22c55e; }
+
+    /* 底部安全區：Live2D 風多層動態醜魚漢頓 ＋ 字幕條 */
+    .mascot-dock {
+      position: absolute; left: 1.5%; bottom: 0.8%; z-index: 25;
+      display: flex; flex-direction: column; align-items: center; pointer-events: none;
+    }
+    .hangyodon-wrap {
+      position: relative; height: 12.2cqw; aspect-ratio: 840 / 940;
+      display: flex; align-items: flex-end; justify-content: center;
+      filter: drop-shadow(0 8px 14px rgba(36, 59, 74, 0.22));
+    }
+    #hangyodonStage { width: 100%; height: 100%; }
+    .talk-fx {
+      position: absolute; right: -0.9cqw; top: 0.2cqw;
+      display: flex; flex-direction: column; gap: 0.2cqw;
+      font-size: 1.25cqw; opacity: 0; transition: opacity 0.2s;
+    }
+    .mascot-dock.talking .talk-fx,
+    .mascot-dock.waving .talk-fx,
+    .mascot-dock.celebrate .talk-fx { opacity: 1; }
+    .talk-fx span { display: inline-block; animation: fxFloat 1.2s ease-in-out infinite; }
+    .talk-fx span:nth-child(2) { animation-delay: 0.45s; font-size: 1.05cqw; }
+    @keyframes fxFloat {
+      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.7; }
+      50% { transform: translateY(-0.6cqw) scale(1.15); opacity: 1; }
+    }
+
+    .subtitle-wrap {
+      position: absolute; left: 12.2cqw; right: 2.8%; bottom: 2%; z-index: 24;
+      display: flex; flex-direction: column; gap: 0.36cqw;
+    }
+    .mascot-tag {
+      align-self: flex-start; background: #ffffff; border: 2px solid var(--teal); color: var(--teal-dark);
+      padding: 0.22cqw 0.85cqw; border-radius: 999px; font-size: 0.96cqw; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(44,156,151,0.14);
+    }
+    .subtitle-bar {
+      background: rgba(24, 48, 59, 0.92); color: #fff;
+      padding: 0.76cqw 1.22cqw; border-radius: 1cqw;
+      border: 2px solid rgba(184, 236, 233, 0.6); box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      font-size: 1.22cqw; line-height: 1.46; min-height: 3.7cqw; display: flex; align-items: center;
+    }
+
+    /* 頂部右上角控制列＋圓形開關 */
+    .top-hud {
+      position: absolute; top: 2.0%; right: 2.8%; z-index: 60;
+      display: flex; align-items: center; gap: 0.5cqw; pointer-events: none;
+    }
+    .controls {
+      position: static; transform: none; pointer-events: auto;
+      display: flex; align-items: center; gap: 0.34cqw; flex-wrap: nowrap;
+      background: rgba(20, 39, 50, 0.90); backdrop-filter: blur(8px);
+      padding: 0.32cqw 0.6cqw; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; font-size: 0.84cqw; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      transition: opacity 0.22s, transform 0.22s;
+    }
+    .controls.hidden { opacity: 0; pointer-events: none; transform: translateX(0.8cqw) scale(0.96); }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: none;
+      padding: 0.3cqw 0.62cqw; border-radius: 999px; cursor: pointer; font-size: 0.84cqw; font-weight: 600; white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+    .ctrl-btn.primary { background: var(--teal); }
+    .ctrl-btn.on { background: var(--coral-deep); }
+    .ctrl-select {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25cqw 0.5cqw; border-radius: 999px; font-size: 0.82cqw; font-weight: 600; cursor: pointer; outline: none;
+    }
+    .ctrl-select option { color: #1e293b; background: #fff; }
+    .dots { display: flex; gap: 0.2cqw; margin: 0 0.14cqw; }
+    .s-dot {
+      width: 1.54cqw; height: 1.54cqw; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; font-size: 0.78cqw; font-weight: 700; cursor: pointer;
+    }
+    .s-dot.active { background: var(--yellow); color: var(--ink); }
+    .hud-fab {
+      position: static; pointer-events: auto; flex-shrink: 0;
+      width: 2.45cqw; height: 2.45cqw; min-width: 28px; min-height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(20, 39, 50, 0.88); backdrop-filter: blur(8px);
+      color: #fff; font-size: 1cqw; font-weight: 700; line-height: 1;
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      cursor: pointer; opacity: 0.85; transition: transform 0.18s, background 0.18s, opacity 0.2s;
+    }
+    .hud-fab:hover { opacity: 1; background: var(--teal); transform: scale(1.06); }
+    .hud-fab.is-hidden { opacity: 0.65; }
+    .hud-fab.is-hidden:hover { opacity: 1; }
+  
+    /* 本機真實操作錄影（EP01/EP02 獨立樣式） */
+    .live-vid-layout {
+      width: 95%; display: grid; grid-template-columns: 1.48fr 1fr; gap: 1.1cqw;
+      align-items: stretch; max-height: 31.6cqw;
+    }
+    .live-vid-frame {
+      position: relative; background: #0f172a; border: 2.5px solid var(--teal-light);
+      border-radius: 1.05cqw; padding: 0.42cqw; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0;
+    }
+    .live-vid-player {
+      display: block; width: 100%; max-height: 30.2cqw; height: auto;
+      border-radius: 0.65cqw; background: #0f172a; object-fit: contain;
+    }
+    .live-rec-badge {
+      position: absolute; top: 0.85cqw; left: 0.95cqw; z-index: 6;
+      display: inline-flex; align-items: center; gap: 0.35cqw;
+      background: rgba(15, 23, 42, 0.86); color: #fff; font-size: 0.78cqw; font-weight: 800;
+      padding: 0.24cqw 0.72cqw; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24);
+      pointer-events: none;
+    }
+    .live-rec-dot {
+      width: 0.52cqw; height: 0.52cqw; border-radius: 50%; background: #fb7185;
+      box-shadow: 0 0 8px #fb7185;
+    }
+    .beg-side-card {
+      background: #ffffff; border: 2.5px solid var(--teal-light); border-radius: 1.15cqw;
+      padding: 1.0cqw 1.15cqw; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.55cqw; max-height: 31.4cqw; overflow-y: auto;
+    }
+    .beg-side-card h3 { margin: 0; font-size: 1.15cqw; color: var(--teal-dark); }
+    .beg-tip {
+      background: #f5fbfb; border: 1.5px solid #d5eceb; border-radius: 0.78cqw;
+      padding: 0.52cqw 0.76cqw; font-size: 0.88cqw; line-height: 1.46; font-weight: 600; color: var(--ink);
+    }
+    .beg-tip.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .beg-tip.warn { background: #fff6f8; border-color: #fbcfe8; color: #9d174d; }
+
+  </style>
+</head>
+<body>
+
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP02</span>
+      <span>10 秒整理書包</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕：認識今天的 8 個雜亂檔案 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">今天的挑戰：<span class="hl">把 8 個亂七八糟的書包檔案收乾淨！</span></h2>
+        <div class="finder-win">
+          <div class="win-top">
+            <div class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <span>📁 示範_雜亂書包（裡面有 8 個檔案）</span>
+            <span>我的電腦</span>
+          </div>
+          <div class="finder-path">
+            <span>💻 下載項目</span><span>▸</span><span>Antigravity教學</span><span>▸</span><span>EP02_10秒整理書包資料夾</span><span>▸</span><span class="cur">示範_雜亂書包</span>
+          </div>
+          <div class="messy-grid">
+            <div class="file-chip"><span class="ic">🗺️</span><span>台灣地形重點.txt</span></div>
+            <div class="file-chip"><span class="ic">🌿</span><span>生物_細胞講義.md</span></div>
+            <div class="file-chip"><span class="ic">✏️</span><span>地理筆記_草稿.txt</span></div>
+            <div class="file-chip"><span class="ic">📐</span><span>數學一元一次方程式練習.md</span></div>
+            <div class="file-chip weird"><span class="ic">❓</span><span>未命名_國文注釋.svg</span><span class="sub">看得出是國文！</span></div>
+            <div class="file-chip"><span class="ic">🧬</span><span>生物考卷訂正.txt</span></div>
+            <div class="file-chip"><span class="ic">🔤</span><span>英文U1單字.txt</span></div>
+            <div class="file-chip"><span class="ic">📘</span><span>英文文法筆記.md</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：Step 1 先在 Finder 複製一份練習檔 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">第 1 步：<span class="hl">先複製一份練習資料夾</span>，保護原檔不弄壞！</h2>
+        <div class="finder-win">
+          <div class="win-top">
+            <div class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <span>Finder・EP02_10秒整理書包資料夾</span>
+            <span>保護原檔好習慣 🛡️</span>
+          </div>
+          <div class="finder-path">
+            <span>💻 下載項目</span><span>▸</span><span>Antigravity教學</span><span>▸</span><span class="cur">EP02_10秒整理書包資料夾</span>
+          </div>
+          <div class="finder-copy-body">
+            <div class="folder-tile" id="s2Orig">
+              <span class="f-ic">📁</span>
+              <span class="f-name">示範_雜亂書包</span>
+              <span class="f-sub">8 個雜亂檔案（母檔）</span>
+              <span class="lock-pill">📌 保留當範本</span>
+            </div>
+
+            <div class="ctx-menu" id="s2Menu">
+              <div class="ctx-row"><span>打開</span><span>⌘O</span></div>
+              <div class="ctx-sep"></div>
+              <div class="ctx-row hl-blue"><span>📋 複製</span><span>⌘D</span></div>
+              <div class="ctx-row"><span>重新命名</span><span>⏎</span></div>
+            </div>
+
+            <div class="copy-arrow" id="s2Arrow">➜ 改名叫 ➜</div>
+
+            <div class="folder-tile clone-tile" id="s2Clone">
+              <span class="f-ic">🎒</span>
+              <span class="f-name">我的書包練習</span>
+              <span class="f-sub">這份放心交給 AI 整理！</span>
+              <span class="lock-pill green">🛡️ 放心練習版</span>
+            </div>
+          </div>
+        </div>
+        <div class="step-banner-row">
+          <div class="step-mini" id="s2B1"><span class="step-badge">1</span><span>點選 <code>示範_雜亂書包</code></span></div>
+          <div class="step-mini" id="s2B2"><span class="step-badge">2</span><span>右鍵選「複製」或按 <strong>⌘D</strong></span></div>
+          <div class="step-mini" id="s2B3"><span class="step-badge">3</span><span>按 Enter 改名為 <strong>我的書包練習</strong></span></div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：Step 2 建立專案 vs 點「＋」加入資料夾 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">第 2 步：<span class="hl">怎麼把資料夾放進 AI？</span>「專案」跟「＋」兩種方法！</h2>
+        <div class="agy-win tall" id="s3Win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn" id="s3New"><span>＋ 新增對話</span><span style="font-size:0.78cqw;color:#94a3b8;">⌘N</span></div>
+              <div class="agy-side-item">🕒 自動化</div>
+              <div class="agy-side-item">🧩 外掛</div>
+              <div class="agy-side-sec">對話清單</div>
+              <div class="agy-chat-row active">認識 Antigravity</div>
+              <div class="agy-settings-btn">⚙️ 設定</div>
+            </aside>
+            <div class="agy-center">
+              <div class="empty-hero">
+                <svg class="arch-logo" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 52C20 34 25 12 32 12C39 12 44 34 52 52C44 48 39 42 32 42C25 42 20 48 12 52Z" fill="#94a3b8"/>
+                </svg>
+                <h3>嗨！要整理哪個資料夾呢？</h3>
+              </div>
+              <div class="composer-card">
+                <div class="composer-top-pills">
+                  <span class="ctx-pill">🖥️ 這台電腦 ⌄</span>
+                  <span class="ctx-pill" id="s3ProjPill">📁 選擇專案 ⌄</span>
+                </div>
+                <div class="composer-input-area ph">Ask anything, @ to mention, / for actions</div>
+                <div class="composer-bottom">
+                  <div class="c-left">
+                    <span class="c-plus" id="s3PlusBtn">＋</span>
+                    <span>Orchestrator Gemini 4 Hydrogen ⌄</span>
+                  </div>
+                  <div class="c-right">
+                    <span class="c-perm safe-hl">🔒 請求審閱 ⌄</span>
+                    <span>🎤</span>
+                    <span class="c-send">➔</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方法 A 彈窗：上方建立「專案」 -->
+          <div class="popover proj-pop" id="s3ProjPop">
+            <div class="pop-head">選擇或新增專案</div>
+            <div class="pop-row hl-teal"><span>＋ 建立新專案…</span></div>
+            <div class="pop-sep"></div>
+            <div class="pop-row hl-row"><span>🎒 我的書包練習</span><span style="margin-left:auto;">✓</span></div>
+            <div class="pop-row"><span>📁 數學筆記</span></div>
+          </div>
+
+          <!-- 方法 B 彈窗：左下角「＋ 新增內容」還原真實選單 -->
+          <div class="popover plus-pop" id="s3PlusPop">
+            <div class="pop-head">新增內容</div>
+            <div class="pop-row hl-row"><span>📎</span><span>檔案</span></div>
+            <div class="pop-row hl-teal"><span>📁</span><span>資料夾（選這裡！）</span></div>
+            <div class="pop-row"><span>@</span><span>提及</span></div>
+            <div class="pop-row"><span>📝</span><span>操作</span></div>
+            <div class="pop-row"><span>🌐</span><span>瀏覽器</span></div>
+            <div class="pop-row"><span>🔺</span><span>Drive</span></div>
+          </div>
+
+          <div class="spotlight" id="s3Spot"></div>
+          <div class="callout" id="s3Call"></div>
+        </div>
+        <div class="compare-bar">
+          <div class="cmp-pill" id="s3CmpA"><span>🏠</span><span><strong>建立「專案」</strong>：每天要開來讀書的資料夾（AI 會一直記住）</span></div>
+          <div class="cmp-pill" id="s3CmpB"><span>📎</span><span><strong>點「＋ → 資料夾／檔案」</strong>：臨時想丟進來整理或拍張考卷！</span></div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：Step 3 安全檢查 ＋ 整理咒語三要素 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">第 3 步：<span class="hl">動手前 2 秒檢查</span> ＋ 寫好「整理魔法指令」</h2>
+        <div class="s4-split">
+          <div class="agy-win" id="s4Win">
+            <div class="agy-topbar">
+              <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+              <div class="nav-icons">◧ ← → ⌕</div>
+              <div class="top-ctx-title" id="s4Title">我的書包練習 <span>/ 整理雜亂書包</span></div>
+              <div class="agy-top-right">⋮ ◫</div>
+            </div>
+            <div class="agy-body">
+              <aside class="agy-sidebar">
+                <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+                <div class="agy-side-item">🕒 自動化</div>
+                <div class="agy-side-item">🧩 外掛</div>
+                <div class="agy-side-sec">執行中</div>
+                <div class="agy-chat-row active">整理雜亂書包</div>
+                <div class="agy-settings-btn">⚙️ 設定</div>
+              </aside>
+              <div class="agy-center">
+                <div style="margin:auto 0;text-align:center;color:var(--muted);font-size:1.05cqw;line-height:1.7;">
+                  <div style="font-size:2.4cqw;">🎒✨</div>
+                  <strong>已連線資料夾：我的書包練習（8 個檔案）</strong><br>
+                  確認上方名稱對了、右下角盾牌開著，就超安全！
+                </div>
+                <div class="composer-card">
+                  <div class="composer-input-area ph">準備貼上右邊的整理魔法指令…</div>
+                  <div class="composer-bottom">
+                    <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                    <div class="c-right"><span class="c-perm safe-hl" id="s4Perm">🔒 請求審閱 ⌄</span><span>🎤</span><span class="c-send">➔</span></div>
+                  </div>
+                </div>
+              </div>
+              <aside class="agy-right">
+                <div class="overview-card">
+                  <div class="ov-title">總覽</div>
+                  <div class="ov-item">📄 檔案 <span style="margin-left:auto;color:#94a3b8;">0</span></div>
+                  <div class="ov-item">🧩 外掛</div>
+                </div>
+              </aside>
+            </div>
+            <div class="popover perm-pop" id="s4PermPop">
+              <div class="pop-head">本機權限</div>
+              <div class="perm-opt picked"><div class="pt"><span>🔒 請求審閱</span><span>✓</span></div><div class="pd">改動或搬移檔案前，一定先彈出視窗問你</div></div>
+              <div class="perm-opt"><div class="pt"><span>🛡️ Auto</span></div><div class="pd">自動判斷是否執行</div></div>
+              <div class="perm-opt"><div class="pt"><span>⚡ Turbo</span></div><div class="pd">不問直接執行（新手先不用）</div></div>
+            </div>
+            <div class="spotlight" id="s4Spot"></div>
+            <div class="callout" id="s4Call"></div>
+          </div>
+
+          <div class="recipe-card">
+            <h3>🪄 只要用白話講清楚這 3 件事：</h3>
+            <div class="recipe-step">① <strong>建好 5 個科目資料夾</strong><br>國文、英文、數學、生物、地理</div>
+            <div class="recipe-step">② <strong>把 8 個檔案自動分類搬進去</strong><br>連寫「未命名」的也會讀內容判斷喔！</div>
+            <div class="recipe-step">③ <strong>寫一份《書包總目錄.md》</strong><br>列出每個資料夾裡裝了哪些檔案，以後一看就找到！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：Step 4 實戰演示！送出 → 審閱 → 10 秒歸位 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">第 4 步：<span class="hl">送出咒語 → 看懂確認視窗 → 10 秒整齊歸位！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的書包練習 <span>/ 整理雜亂書包</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-side-item">🕒 自動化</div>
+              <div class="agy-side-item">🧩 外掛</div>
+              <div class="agy-side-sec">執行中</div>
+              <div class="agy-chat-row active">整理雜亂書包</div>
+              <div class="agy-settings-btn">⚙️ 設定</div>
+            </aside>
+            <div class="agy-center">
+              <div class="stage-main">
+                <div class="user-bubble" id="s5Bubble">
+                  「請幫我把資料夾裡的檔案，依『國文、英文、數學、生物、地理』建好 5 個資料夾並分類放進去，再寫一份《書包總目錄.md》！」
+                </div>
+                <div class="sorted-stage" id="s5Sorted">
+                  <div class="folders-grid">
+                    <div class="subj-folder" id="fChi"><div class="subj-head"><span>📖 國文</span><span class="cnt-pill">1</span></div><div class="mini-file">未命名_國文注釋.svg</div></div>
+                    <div class="subj-folder" id="fEng"><div class="subj-head"><span>🔤 英文</span><span class="cnt-pill">2</span></div><div class="mini-file">英文U1單字.txt</div><div class="mini-file">英文文法筆記.md</div></div>
+                    <div class="subj-folder" id="fMath"><div class="subj-head"><span>📐 數學</span><span class="cnt-pill">1</span></div><div class="mini-file">數學一元一次方程式練習.md</div></div>
+                    <div class="subj-folder" id="fBio"><div class="subj-head"><span>🌿 生物</span><span class="cnt-pill">2</span></div><div class="mini-file">生物_細胞講義.md</div><div class="mini-file">生物考卷訂正.txt</div></div>
+                    <div class="subj-folder" id="fGeo"><div class="subj-head"><span>🗺️ 地理</span><span class="cnt-pill">2</span></div><div class="mini-file">台灣地形重點.txt</div><div class="mini-file">地理筆記_草稿.txt</div></div>
+                  </div>
+                  <div class="md-preview" id="s5Md">
+                    <div class="md-name">📄 書包總目錄.md（已生成）</div>
+                    <div><strong># 🎒 我的個人數位書包</strong></div>
+                    <div>- 📖 <strong>國文</strong>：未命名_國文注釋.svg（AI 已讀內容歸類！）</div>
+                    <div>- 🔤 <strong>英文</strong>：U1 單字、文法筆記</div>
+                    <div>- 📐 <strong>數學</strong>：一元一次方程式練習</div>
+                    <div>- 🌿 <strong>生物</strong>：細胞講義、考卷訂正</div>
+                    <div>- 🗺️ <strong>地理</strong>：台灣地形重點、筆記草稿</div>
+                  </div>
+                </div>
+                <div class="composer-card" style="width:100%;">
+                  <div class="composer-input-area" id="s5Typed" style="min-height:1.9cqw;"></div>
+                  <div class="composer-bottom">
+                    <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                    <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱 ⌄</span><span>🎤</span><span class="c-send" id="s5Send">➔</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-item">📄 檔案</div>
+                <div class="ov-sub" id="s5OvSub">準備中…</div>
+                <div class="ov-file-pill" id="s5OvMd" style="display:none;">書包總目錄.md</div>
+                <div class="ov-item">🧩 外掛</div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="review-modal" id="s5Modal">
+            <h4>🔒 請求審閱｜AI 想執行這幾個動作</h4>
+            <div class="review-list">
+              📂 目標位置：<code>我的書包練習/</code><br>
+              📁 建立 5 個資料夾：<code>國文、英文、數學、生物、地理</code><br>
+              📦 搬移 8 個檔案至對應科目資料夾<br>
+              ✅ 新增檔案：<code>書包總目錄.md</code>
+            </div>
+            <div class="review-checks">
+              <span class="rev-chk">✓ 路徑是我的書包練習</span>
+              <span class="rev-chk">✓ 只有建立與搬移</span>
+              <span class="rev-chk">✓ 沒有任何刪除檔案！</span>
+            </div>
+            <div class="review-actions">
+              <button class="btn-deny">拒絕</button>
+              <button class="btn-allow" id="s5Allow">✓ 允許執行</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：100 分標準答案對照 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">第 5 步：<span class="hl">怎麼知道自己做對了？</span>100 分標準答案在這裡！</h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：＋夾入資料夾＋送出書包整理咒語</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep02_organize_prompt.mp4" poster="../../assets/videos/beg_ep02_organize_prompt_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="beg-side-card">
+            <h3>💯 看懂實拍步驟與 100 分標準答案</h3>
+            <div class="beg-tip ok">① 點輸入框左下角「＋ → 資料夾」把複製好的書包練習資料夾放進來。</div>
+            <div class="beg-tip">② 貼上整理咒語，記得加上「先列清單讓我審閱再搬移」，超安全！</div>
+            <div class="beg-tip ok">③ 檢查 4 個新資料夾（作業／考卷／英文／圖片）歸位＋產生《書包整理報告.md》就是 100 分！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：手把手 4 步驟互動練習室（附一鍵複製＋標準答案） -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">輪到你動手試試看！<span class="hl">跟著這 4 步做，一定一次成功</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務（點一下打勾）</h3>
+            <div class="chk-item">
+              <div class="chk-box">✓</div>
+              <div>1. 在 Finder 複製練習資料夾<span class="chk-sub">找到 示範_雜亂書包 → 按 ⌘D 複製 → 改名「我的書包練習」</span></div>
+            </div>
+            <div class="chk-item">
+              <div class="chk-box">✓</div>
+              <div>2. 把「我的書包練習」連上 Antigravity<span class="chk-sub">開新對話 → 點上方「📁 專案 → 新增專案」（或左下 ＋ → 📁 資料夾），確定開著 🔒 請求審閱</span></div>
+            </div>
+            <div class="chk-item">
+              <div class="chk-box">✓</div>
+              <div>3. 複製右邊咒語送出，看懂視窗再允許<span class="chk-sub">檢查路徑是 我的書包練習、沒有刪除檔案 → 點「✓ 允許執行」</span></div>
+            </div>
+            <div class="chk-item">
+              <div class="chk-box">✓</div>
+              <div>4. 打開 Finder 對照標準答案！<span class="chk-sub">確認 5 科資料夾＋8 個檔案＋《書包總目錄.md》都齊了，就大功告成！</span></div>
+            </div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 懶得打字？直接複製這句魔法指令！</h4>
+              <div class="prompt-copy-box" id="promptText">請幫我把資料夾裡的檔案，依「國文、英文、數學、生物、地理」建好 5 個資料夾並分類放進去，再寫一份《書包總目錄.md》說明每個科目有哪些檔案！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 標準答案小抄（做完打開 Finder 核對）：</strong><br>
+              📁 <strong>國文</strong>：未命名_國文注釋.svg<br>
+              📁 <strong>英文</strong>：英文U1單字.txt、英文文法筆記.md<br>
+              📁 <strong>數學</strong>：數學一元一次方程式練習.md<br>
+              📁 <strong>生物</strong>：生物_細胞講義.md、生物考卷訂正.txt<br>
+              📁 <strong>地理</strong>：台灣地形重點.txt、地理筆記_草稿.txt<br>
+              📄 最外層多出一份 <strong>書包總目錄.md</strong>（總共 8 檔沒少就 100 分！）
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 幕：EP03 預告 -->
+      <section class="scene" data-scene="7">
+        <h2 class="scene-title">下集預告：<span class="hl">會自己發音的英文單字遊戲</span>！</h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP03</span>
+            <h3>把英文單字變成互動小遊戲 🎮🔊</h3>
+            <p>恭喜破關！下一集漢頓小老師要教你「跟 AI 溝通的魔法公式」，丟進課本 Unit 1 單字，AI 就會做出一個會自己唸英文發音、還能翻牌闖關的小網頁！</p>
+          </div>
+          <div class="game-mockup">
+            <div style="font-size:1cqw;color:var(--teal-dark);font-weight:800;margin-bottom:0.45cqw;">🔊 點擊聽發音・第 1 題</div>
+            <div class="word-card">aquarium 🐠</div>
+            <div class="choice-row">
+              <div class="choice-pill hit">A. 水族館 ✓</div>
+              <div class="choice-pill">B. 圖書館</div>
+              <div class="choice-pill">C. 游泳池</div>
+              <div class="choice-pill">D. 博物館</div>
+            </div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP01_開箱Antigravity介面/ep01_動畫預覽.html">◀ 回到 EP01：開箱 Antigravity 介面</a>
+            <a class="ep-cta-btn primary" href="../EP03_英文單字發音遊戲/ep03_動畫預覽.html">立刻進入 EP03：英文發音小遊戲 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部安全區：Live2D 風多層動態醜魚漢頓 ＋ 旁白字幕條 -->
+    <div class="mascot-dock" id="mascotDock">
+      <div class="hangyodon-wrap">
+        <div id="hangyodonStage"></div>
+        <div class="talk-fx"><span>🫧</span><span>✨</span></div>
+      </div>
+    </div>
+
+    <div class="subtitle-wrap">
+      <div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div>
+      <div class="subtitle-bar" id="subtitleBar"></div>
+    </div>
+
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：今天要把 8 個亂糟糟的檔案分科收好！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4600, text: "嗨囉！歡迎來到新手 AI 學習小助手第 2 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "你看下載項目裡的「示範_雜亂書包」，裡面有 8 個檔案：國文、英文、數學、生物、地理全部擠在一起！" },
+          { ms: 5000, text: "就算檔名只寫「未命名_國文注釋」，AI 也能自己看內容幫你歸位，今天就手把手帶你做一遍！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：第 1 步先按 ⌘D 複製一份，才不會動到原檔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "第 1 步超重要：先別急著開 AI！我們先在 Mac 的 Finder 裡找到「示範_雜亂書包」。", fn: () => runS2Step1() },
+          { ms: 5400, text: "點一下它，按右鍵選「複製」，或是按鍵盤 Command 加 D，就會多出一份複製品。", fn: () => runS2Step2() },
+          { ms: 5000, text: "把它改名叫「我的書包練習」，這樣原來的示範檔案永遠完好如初，怎麼練習都超安心！", fn: () => runS2Step3() }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：天天讀書建「專案」，臨時丟東西點「＋」！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 4800, text: "第 2 步要讓 AI 看見「我的書包練習」資料夾，Antigravity 裡面有兩種最常用的做法喔！", fn: () => resetS3() },
+          { ms: 5800, text: "方法一，建立專案：點左上「新增對話」，再點輸入框上面「選擇專案」，選新增專案並挑「我的書包練習」。", fn: () => showS3Proj() },
+          { ms: 5800, text: "方法二，點左下角的「加號」按鈕：會跳出新增內容選單，可以臨時選「資料夾」或單張「檔案」丟給 AI。", fn: () => showS3Plus() },
+          { ms: 5200, text: "記住小口訣：每天要用的功課資料夾就建「專案」，臨時整理一次或傳照片就點左下角的「加號」！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：確認上方專案名字對了、盾牌在「請求審閱」！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "第 3 步，動手前花 2 秒鐘確認！看最上方中間是不是寫著「我的書包練習」，確定沒有跑去別的資料夾。", fn: () => spot("#s4Win", "#s4Title", "#s4Spot", "#s4Call", "① 確認上方寫著「我的書包練習」", "left:19cqw;top:3.8cqw;") },
+          { ms: 5400, text: "再確認右下角保護盾牌選在「請求審閱」，這樣等一下 AI 要移動檔案前一定會先問過你！", fn: () => showS4Perm() },
+          { ms: 5200, text: "接著只要用白話講清楚三件事：建好 5 個科目資料夾、搬進 8 個檔案，再寫一份《書包總目錄》！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：看清楚「沒有刪除檔案」再點允許喔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "第 4 步，看我示範一次！把剛才那句白話整理指令貼進輸入框，按下藍色送出鍵。", fn: () => runS5Step1() },
+          { ms: 5800, text: "注意看，安全視窗跳出來了！確認路徑在「我的書包練習」、只有建立跟搬移、完全沒有刪除檔案，再點「允許執行」。", fn: () => runS5Step2() },
+          { ms: 5800, text: "咻咻咻！不到 10 秒鐘，8 個檔案全部自動飛進 5 個科目資料夾，連《書包總目錄》都寫好了！", fn: () => runS5Step3() }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：8 個檔案都在、外層變乾淨就是 100 分！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "第 5 步，整理完怎麼知道自己做對了？打開 Finder 裡的「我的書包練習」，對照這個標準答案就對了！" },
+          { ms: 5600, text: "國文 1 個、英文 2 個、數學 1 個、生物 2 個、地理 2 個，最外層多出一份《書包總目錄》，總共 8 個檔案一個都沒少！" },
+          { ms: 5000, text: "只要分類合理、沒有漏掉檔案就是 100 分，就算 AI 幫資料夾加上可愛的 Emoji 也完全沒問題喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：現在換你照著右邊步驟實戰，每完成一項就打勾！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "現在輪到你打開電腦實作囉！照著左邊 4 個步驟做完，每完成一步就點一下打勾存檔。" },
+          { ms: 5200, text: "懶得打字可以直接點右邊「一鍵複製指令」，做完還能點「看標準答案」對照，集滿 4 個勾勾就有破關徽章！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：恭喜學會整理數位書包，我們第 3 集見，掰掰咕嚕！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "整理書包已經難不倒你囉！下一集第 3 集，漢頓小老師要教你把課本英文單字變成會發音的互動小遊戲！" },
+          { ms: 4400, text: "點下面的按鈕就能回學習地圖看徽章，我們下一集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    let curScene = 0;
+    let playing = false;
+    let timers = [];
+    let runToken = 0;
+    let activeAudio = null;
+
+    const $ = (id) => document.getElementById(id);
+    const sceneEls = [...document.querySelectorAll(".scene")];
+    const rig = window.createHangyodonRig($("hangyodonStage"), "../../assets");
+    const courseBar = window.initEpisodeCourseBar ? window.initEpisodeCourseBar("ep02", rig) : null;
+
+    (function makeBubbles() {
+      const box = $("bubbles");
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const size = 1.1 + (i % 5) * 0.65;
+        b.style.cssText = `width:${size}cqw;height:${size}cqw;left:${(i * 6.9 + 3) % 95}%;animation-duration:${7 + (i % 6) * 2}s;animation-delay:${-(i * 1.1)}s;`;
+        box.appendChild(b);
+      }
+    })();
+
+    const dotsBox = $("dots");
+    SCENES.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.className = "s-dot" + (idx === 0 ? " active" : "");
+      b.textContent = idx + 1;
+      b.onclick = () => goScene(idx, playing, true);
+      dotsBox.appendChild(b);
+    });
+
+    function stopAudio() {
+      $("mascotDock").classList.remove("talking");
+      if (rig) rig.detachAudio();
+      if (activeAudio) {
+        activeAudio.onplay = null;
+        activeAudio.onended = null;
+        activeAudio.onerror = null;
+        activeAudio.pause();
+        activeAudio.src = "";
+        activeAudio = null;
+      }
+    }
+
+    function clearRun() {
+      runToken++;
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+      stopAudio();
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function spot(winSel, elSel, spotId, callId, label, posCss) {
+      const win = document.querySelector(winSel), el = document.querySelector(elSel);
+      const sp = $(spotId.slice(1)), callout = $(callId.slice(1));
+      if (!win || !el || !sp) return;
+      const wr = win.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      sp.style.left = ((er.left - wr.left) / wr.width * 100 - 0.6) + "%";
+      sp.style.top = ((er.top - wr.top) / wr.height * 100 - 1.2) + "%";
+      sp.style.width = (er.width / wr.width * 100 + 1.2) + "%";
+      sp.style.height = (er.height / wr.height * 100 + 2.4) + "%";
+      sp.classList.add("show");
+      if (callout) {
+        callout.textContent = label;
+        callout.setAttribute("style", posCss);
+        callout.classList.add("show");
+      }
+    }
+
+    /* Scene 2: Finder Copy */
+    function resetS2() {
+      $("s2Orig").classList.remove("selected");
+      $("s2Menu").classList.remove("show");
+      $("s2Arrow").classList.remove("show");
+      $("s2Clone").classList.remove("show", "safe");
+      ["s2B1", "s2B2", "s2B3"].forEach((id) => $(id).classList.remove("lit"));
+    }
+    function runS2Step1() {
+      resetS2();
+      $("s2Orig").classList.add("selected");
+      $("s2B1").classList.add("lit");
+    }
+    function runS2Step2() {
+      $("s2Orig").classList.add("selected");
+      $("s2Menu").classList.add("show");
+      $("s2B1").classList.remove("lit");
+      $("s2B2").classList.add("lit");
+    }
+    function runS2Step3() {
+      $("s2Menu").classList.remove("show");
+      $("s2Arrow").classList.add("show");
+      $("s2Clone").classList.add("show", "safe");
+      $("s2B2").classList.remove("lit");
+      $("s2B3").classList.add("lit");
+    }
+
+    /* Scene 3: Project vs + Menu */
+    function resetS3() {
+      $("s3ProjPop").classList.remove("show");
+      $("s3PlusPop").classList.remove("show");
+      $("s3ProjPill").classList.remove("hl-pill");
+      $("s3PlusBtn").classList.remove("hl-plus");
+      $("s3Spot").classList.remove("show");
+      $("s3Call").classList.remove("show");
+      $("s3CmpA").classList.remove("active-a");
+      $("s3CmpB").classList.remove("active-b");
+    }
+    function showS3Proj() {
+      resetS3();
+      $("s3ProjPill").classList.add("hl-pill");
+      $("s3ProjPop").classList.add("show");
+      $("s3CmpA").classList.add("active-a");
+      spot("#s3Win", "#s3ProjPill", "#s3Spot", "#s3Call", "方法①：按上方「選擇專案」→ 建立「我的書包練習」專案", "left:22cqw;top:5cqw;");
+    }
+    function showS3Plus() {
+      resetS3();
+      $("s3PlusBtn").classList.add("hl-plus");
+      $("s3PlusPop").classList.add("show");
+      $("s3CmpB").classList.add("active-b");
+      spot("#s3Win", "#s3PlusBtn", "#s3Spot", "#s3Call", "方法②：按左下「＋」→ 選「📁 資料夾」或「📎 檔案」", "left:33cqw;bottom:6.5cqw;");
+    }
+
+    /* Scene 4: Safety & Recipe */
+    function resetS4() {
+      $("s4PermPop").classList.remove("show");
+      $("s4Spot").classList.remove("show");
+      $("s4Call").classList.remove("show");
+    }
+    function showS4Perm() {
+      resetS4();
+      $("s4PermPop").classList.add("show");
+      spot("#s4Win", "#s4Perm", "#s4Spot", "#s4Call", "② 確認選在「🔒 請求審閱」才按送出！", "left:15cqw;top:6.5cqw;");
+    }
+
+    /* Scene 5: Live Sort Demo */
+    function resetS5() {
+      $("s5Typed").textContent = "";
+      $("s5Send").classList.remove("pressed");
+      $("s5Bubble").classList.remove("show");
+      $("s5Modal").classList.remove("show");
+      $("s5Allow").classList.remove("pulse");
+      $("s5Sorted").classList.remove("show");
+      ["fChi", "fEng", "fMath", "fBio", "fGeo"].forEach((id) => $(id).classList.remove("in"));
+      $("s5Md").classList.remove("in");
+      $("s5OvSub").textContent = "準備中…";
+      $("s5OvMd").style.display = "none";
+      $("mascotDock").classList.remove("celebrate");
+      if (rig) rig.setMood("idle");
+    }
+    function runS5Step1() {
+      resetS5();
+      const prompt = "請幫我把資料夾裡的檔案，依「國文、英文、數學、生物、地理」建好 5 個資料夾並分類放進去，再寫一份《書包總目錄.md》！";
+      let i = 0;
+      const tokenAtStart = runToken;
+      const step = () => {
+        if (tokenAtStart !== runToken || curScene !== 4) return;
+        $("s5Typed").textContent = prompt.slice(0, i);
+        i += 3;
+        if (i <= prompt.length + 2) later(step, 34);
+        else {
+          $("s5Send").classList.add("pressed");
+          later(() => {
+            if (tokenAtStart !== runToken) return;
+            $("s5Typed").textContent = "";
+            $("s5Send").classList.remove("pressed");
+            $("s5Bubble").classList.add("show");
+            $("s5OvSub").textContent = "規劃分類中…";
+          }, 300);
+        }
+      };
+      step();
+    }
+    function runS5Step2() {
+      $("s5Bubble").classList.add("show");
+      $("s5Modal").classList.add("show");
+      $("s5Allow").classList.add("pulse");
+      $("s5OvSub").textContent = "等待你確認…";
+    }
+    function runS5Step3() {
+      $("s5Modal").classList.remove("show");
+      $("s5Allow").classList.remove("pulse");
+      $("s5Sorted").classList.add("show");
+      $("mascotDock").classList.add("celebrate");
+      if (rig) rig.setMood("celebrate");
+      $("s5OvSub").textContent = "已新增檔案 1";
+      $("s5OvMd").style.display = "block";
+      ["fChi", "fEng", "fMath", "fBio", "fGeo"].forEach((id, idx) => {
+        later(() => $(id).classList.add("in"), idx * 200);
+      });
+      later(() => $("s5Md").classList.add("in"), 1100);
+    }
+
+    function resetSceneUI(idx) {
+      if (idx === 1) resetS2();
+      if (idx === 2) resetS3();
+      if (idx === 3) resetS4();
+      if (idx === 4) resetS5();
+    }
+
+    function runBeat(sceneIdx, beatIdx, token, autoContinue, allowSound) {
+      if (token !== runToken) return;
+      const sc = SCENES[sceneIdx];
+      const beat = sc.beats[beatIdx];
+      if (!beat) return;
+
+      $("subtitleBar").textContent = beat.text;
+      if (beat.fn) beat.fn();
+
+      const advance = () => {
+        if (token !== runToken) return;
+        if (beatIdx + 1 < sc.beats.length) {
+          runBeat(sceneIdx, beatIdx + 1, token, autoContinue, allowSound);
+        } else if (autoContinue && playing) {
+          if (sceneIdx + 1 < SCENES.length) {
+            later(() => goScene(sceneIdx + 1, true, allowSound), 400);
+          } else {
+            togglePlay(false);
+          }
+        }
+      };
+
+      const voiceId = $("voiceSelect").value;
+      if (allowSound && voiceId !== "mute") {
+        stopAudio();
+        const audio = new Audio(`audio/${voiceId}/s${sceneIdx}_b${beatIdx}.mp3`);
+        activeAudio = audio;
+        let done = false;
+        const finishOnce = (pauseMs) => {
+          if (done || token !== runToken) return;
+          done = true;
+          stopAudio();
+          if (autoContinue || beatIdx + 1 < sc.beats.length) {
+            later(advance, pauseMs);
+          }
+        };
+        audio.onplay = () => {
+          if (token === runToken) {
+            $("mascotDock").classList.add("talking");
+            if (rig) rig.attachAudio(audio, `${voiceId}/s${sceneIdx}_b${beatIdx}`);
+          }
+        };
+        audio.onended = () => finishOnce(beatIdx + 1 < sc.beats.length ? 550 : 850);
+        audio.onerror = () => {
+          if (token !== runToken) return;
+          $("mascotDock").classList.remove("talking");
+          if (rig) rig.detachAudio();
+          if (autoContinue || beatIdx + 1 < sc.beats.length) later(advance, beat.ms);
+        };
+        audio.play().catch(() => {
+          if (token !== runToken) return;
+          $("mascotDock").classList.remove("talking");
+          if (rig) rig.detachAudio();
+          $("mascotTip").textContent = "🔊 瀏覽器暫時靜音，點畫面任意處立刻開啟語音！";
+          unlockAudioOnce();
+          if (autoContinue || beatIdx + 1 < sc.beats.length) later(advance, beat.ms);
+        });
+      } else {
+        if (autoContinue || beatIdx + 1 < sc.beats.length) {
+          later(advance, beat.ms);
+        }
+      }
+    }
+
+    function goScene(idx, autoContinue = false, allowSound = true) {
+      clearRun();
+      curScene = (idx + SCENES.length) % SCENES.length;
+      sceneEls.forEach((s, i) => s.classList.toggle("active", i === curScene));
+      [...dotsBox.children].forEach((d, i) => d.classList.toggle("active", i === curScene));
+      resetSceneUI(curScene);
+
+      const sc = SCENES[curScene];
+      const dock = $("mascotDock");
+      dock.classList.toggle("waving", !!sc.waving);
+      dock.classList.toggle("celebrate", !!sc.celebrate);
+      if (rig) rig.setMood(sc.celebrate ? "celebrate" : sc.waving ? "waving" : "idle");
+      $("mascotTip").textContent = sc.tip;
+      if (courseBar && curScene === SCENES.length - 1) courseBar.markWatched();
+
+      runBeat(curScene, 0, runToken, autoContinue, allowSound);
+    }
+
+    function togglePlay(force) {
+      playing = typeof force === "boolean" ? force : !playing;
+      $("btnPlay").textContent = playing ? "⏸ 暫停播放" : "▶ 自動播放";
+      $("btnPlay").classList.toggle("on", playing);
+      if (playing) goScene(curScene, true, true);
+      else clearRun();
+    }
+
+    /* Scene 7 Interactive Lab Helpers: Copy Prompt + Toggle Standard Answer */
+    $("btnCopyPrompt").onclick = () => {
+      const txt = $("promptText").textContent.trim();
+      const doneUI = () => {
+        const btn = $("btnCopyPrompt");
+        btn.textContent = "✅ 已複製！去 Antigravity 按 ⌘V 貼上";
+        setTimeout(() => { btn.textContent = "📋 一鍵複製指令"; }, 2600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(doneUI).catch(() => fallbackCopy(txt, doneUI));
+      } else {
+        fallbackCopy(txt, doneUI);
+      }
+    };
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    $("btnToggleAns").onclick = () => {
+      const open = $("ansDrawer").classList.toggle("open");
+      $("btnToggleAns").textContent = open ? "🙈 先收起標準答案" : "🔍 點我看「標準答案」對照";
+    };
+
+    let unlockAttached = false;
+    function unlockAudioOnce() {
+      if (unlockAttached) return;
+      unlockAttached = true;
+      const cleanup = () => {
+        document.removeEventListener("pointerdown", onUnlock, true);
+        document.removeEventListener("keydown", onUnlock, true);
+        unlockAttached = false;
+      };
+      const onUnlock = (e) => {
+        cleanup();
+        if (e && e.target && e.target.closest && e.target.closest("#btnPlay, #voiceSelect, .s-dot, .ctrl-nav-link")) return;
+        if (e && e.type === "keydown" && (e.code === "Space" || e.code === "ArrowLeft" || e.code === "ArrowRight")) return;
+        if (playing) goScene(curScene, true, true);
+      };
+      document.addEventListener("pointerdown", onUnlock, true);
+      document.addEventListener("keydown", onUnlock, true);
+    }
+
+    if ($("btnPrev")) $("btnPrev").onclick = () => goScene(curScene - 1, playing, true);
+    if ($("btnNext")) $("btnNext").onclick = () => goScene(curScene + 1, playing, true);
+    $("btnPlay").onclick = () => togglePlay();
+    $("voiceSelect").onchange = () => {
+      if ($("voiceSelect").value === "mute") stopAudio();
+      else goScene(curScene, playing, true);
+    };
+    const toggleHud = () => {
+      const hidden = $("controls").classList.toggle("hidden");
+      const btn = $("hudToggle");
+      btn.classList.toggle("is-hidden", hidden);
+      btn.textContent = hidden ? "⚙" : "✕";
+      btn.title = hidden ? "顯示控制列 (H)" : "隱藏控制列 (H)";
+    };
+    $("hudToggle").onclick = toggleHud;
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      else if (e.code === "ArrowRight") goScene(curScene + 1, playing, true);
+      else if (e.code === "ArrowLeft") goScene(curScene - 1, playing, true);
+      else if (e.key === "h" || e.key === "H") toggleHud();
+    });
+
+    togglePlay(true);
+  </script>
+</body>
+</html>

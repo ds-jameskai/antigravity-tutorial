@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP10｜進階彩蛋「影分身之術」：子代理與背景任務複習三科</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .clone-grid { width: 93%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; margin-bottom: 0.7cqw; }
+    .clone-card {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.15cqw; padding: 0.95cqw;
+      box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; gap: 0.35cqw;
+    }
+    .clone-card.done { border-color: #22c55e; background: #f0fdf4; }
+    .clone-badge { align-self: center; background: #e8f8f7; color: var(--teal-dark); font-size: 0.78cqw; font-weight: 800; padding: 0.16cqw 0.55cqw; border-radius: 999px; }
+    .sub-row {
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.78cqw;
+      padding: 0.25cqw 0.42cqw; border-radius: 0.42cqw; background: #fff; border: 1px solid #e2e8f0;
+    }
+    .sub-row.run { border-color: #60a5fa; background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+    .sub-row.fin { border-color: #4ade80; background: #f0fdf4; color: #166534; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill">
+      <span class="tag">EP10</span>
+      <span>影分身子代理複習</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">最後一站！<span class="hl">段考前一次要複習國、英、生物三科，怎麼辦？</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>🐢 一個一個慢慢問好花時間…</h3>
+            <div class="step-row warn">📖 先等它整理完國文，再等英文，最後再換生物，總共要等 3 倍時間！</div>
+          </div>
+          <div class="card-box">
+            <h3>🐟 施展進階彩蛋「影分身之術」！</h3>
+            <div class="step-row ok">⚡ 只要一句指令，讓主老師<strong>同時派出 3 隻「子代理（Subagents）」分身</strong>平行讀 3 科筆記，最後合體成總衝刺包！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：什麼是子代理與背景任務 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">圖解「影分身」：<span class="hl">3 個子代理平行分工 ＋ 合體回報！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：輸入 /plan 與 /teamwork 呼叫影分身小隊</span>
+            <video class="live-vid-player" src="../../assets/videos/ep09_plan_teamwork.mp4" poster="../../assets/videos/ep09_plan_teamwork_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🥷 圖解影分身：三個小幫手平行分工！</h3>
+            <div class="step-row ok">① 輸入 <code>/plan</code> 先讓 AI 畫好分工藍圖，或用 <code>/teamwork</code> 派出多個子代理。</div>
+            <div class="step-row">② 分身 A 負責國文重點、分身 B 整理英文單字、分身 C 統整生物圖表，同時平行開工！</div>
+            <div class="step-row ok">③ 最後主代理把三科精華合體成一份《段考三科總衝刺包.md》，省下三倍時間！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：實拍右側面板看子代理與背景任務 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">畫面哪裡看進度？<span class="hl">右側「總覽」出現子代理與背景任務狀態！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：右側「總覽」查看子代理與背景任務進度</span>
+            <video class="live-vid-player" src="../../assets/videos/stage4_subagents_overview.mp4" poster="../../assets/videos/stage4_subagents_overview_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🐟 右側「總覽」一眼看穿影分身！</h3>
+            <div class="step-row ok">① 點右上「▤ 總覽」就能看到正在並行工作的<strong>子代理</strong>清單（國文／英文／生物小助手）。</div>
+            <div class="step-row">② 底下同步列出 <strong>背景任務</strong> 數量與狀態，每隻分身各讀一科完全不塞車！</div>
+            <div class="step-row ok">③ 不必一直催進度，分身一完成就會自動打勾並把精華回傳主對話！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：實拍三科合體成果出爐 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">三科合體成果：<span class="hl">一份《段考三科總衝刺包.md》搞定三科必考點！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：三科重點整理與小考即時生成《段考三科總衝刺包.md》</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep10_sprint_preview.mp4" poster="../../assets/videos/beg_ep10_sprint_preview_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🏆 兩分鐘收齊三科精華＋小考！</h3>
+            <div class="step-row ok">• 📖 <strong>國文</strong>：譬喻 3 招（明喻像／暗喻是／借喻藏起來）＋ 五言絕句第 2、4 句押韻</div>
+            <div class="step-row ok">• 🔤 <strong>英文</strong>：Be 動詞 <code>am / is / are</code> ＋ 所有格單數 <code>'s</code>、複數只加 <code>'</code></div>
+            <div class="step-row ok">• 🌿 <strong>生物</strong>：擴散高往低不耗能 ＋ 紅血球放清水破裂、放濃鹽水萎縮！</div>
+            <div class="step-row">📂 完整範例可打開本集資料夾裡的 <code>示範_段考三科筆記/範例成品_段考三科總衝刺包.md</code> 按 Preview 檢視！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：重要心法 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">大師心法：<span class="hl">小幫手負責整理，主角還是你自己的大腦！</span></h2>
+        <div class="split-2">
+          <div class="card-box ok">
+            <h3>✅ 正確的分工合作態度</h3>
+            <div class="step-row ok">1️⃣ 像當一位「總隊長」，請子代理把三科重點跟小考先整理好。</div>
+            <div class="step-row ok">2️⃣ 總衝刺包出來後，<strong>一定要自己打開從頭讀一次、寫完裡面的小考</strong>，把重點真正記進腦袋裡！</div>
+          </div>
+          <div class="card-box warm">
+            <h3>💡 什麼時候適合叫子代理？</h3>
+            <div class="step-row">• 同時要比較 2～3 份以上不同科目的筆記檔案</div>
+            <div class="step-row">• 一邊寫網頁遊戲，同時另一邊要請它整理英文單字表（不用乾等！）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟互動練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你派出影分身小隊啦！<span class="hl">跟著 4 步拿徽章</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 找到《示範_段考三科筆記》資料夾（國文/英文/生物）<span class="chk-sub">在 EP10_影分身子代理複習三科 / 示範_段考三科筆記</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 把整個資料夾連進 Antigravity，複製右邊影分身指令送出<span class="chk-sub">體驗一次請 AI 同時派 3 位子代理分工整理</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 觀察畫面或回覆裡出現的「國/英/生物」平行分工回報<span class="chk-sub">允許建立《段考三科總衝刺包.md》</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 打開《段考三科總衝刺包.md》，自己讀完並寫出最後的綜合測驗！<span class="chk-sub">點右邊標準答案確認三科重點都有收進來</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🐟 一鍵複製「影分身三科並行複習」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請同時派出 3 個子代理小助手，分別讀取《示範_段考三科筆記》裡的國文、英文、生物三份筆記各自整理必考重點與 2 題小考，全部完成後由你彙整成一份《段考三科總衝刺包.md》！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分驗收標準：</strong><br>
+              ① 成功產出《段考三科總衝刺包.md》<br>
+              ② 裡面同時包含國文修辭/絕句、英文 Be動詞/所有格、生物擴散/紅血球 3 大重點＋測驗題！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：最終回 EP11 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集最終回：<span class="hl">自動複習小秘書 ＋ 4 個 AI 安全守則 ＋ 畢業頒獎！</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP11</span>
+            <h3>領取你的「AI 小大師畢業證書」！🎓✨</h3>
+            <p>最後一集第 11 集要教你設定「每週五自動複習排程」，還要一起玩 <strong>AI 安全公約趣味是非題</strong>，全對就能把滿星畢業證書帶回家！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🎓 最終關卡解鎖預告</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">🕒 每週五自動複習清單<br>🛡️ 4 大新手 AI 安全守則</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP09_高顏值簡報與範本套用/ep09_動畫預覽.html">◀ 回到 EP09：高顏值簡報</a>
+            <a class="ep-cta-btn primary" href="../EP11_自動化秘書與AI安全守則/ep11_動畫預覽.html">立刻進入 EP11：自動化與安全守則 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：第 10 集彩蛋來囉！一起學超酷的「影分身之術」！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到最後一站大師星空海第 10 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "明天就要段考了，同時想複習國文、英文跟生物三科筆記，一科一科問是不是要等好久？" },
+          { ms: 5000, text: "今天教你 Antigravity 進階隱藏大招：子代理影分身之術，一次派出三個小幫手同時開工！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：3 隻小魚分身同時讀不同科目，互不打架速度直接三倍！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "什麼是子代理跟背景任務？就像一個總隊長同時叫出三隻小魚分身，一隻看國文、一隻看英文、一隻看生物！" },
+          { ms: 4800, text: "它們在背景平行同時整理，全部完成後再一起交回來給主老師合體成一份總衝刺包！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：看到右欄出現「子代理 3」，就表示分身們正在全力衝刺中！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "當你下達同時分工的指令之後，注意看右邊總覽面板，就會跳出正在並行運作的子代理跟背景任務狀態！" },
+          { ms: 4800, text: "看它們一格一格從整理中變成打勾完成，就像看到三個小幫手幫你趕作業一樣超療癒！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：三科必考重點＋小測驗合體成《段考三科總衝刺包.md》！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "全部完成後，主老師就會把國文修辭絕句、英文 Be 動詞所有格、跟生物細胞運輸合體在一份總衝刺包裡！" },
+          { ms: 4600, text: "本來要問三次、等十分鐘的工作，現在兩分鐘就整理得乾乾淨淨！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：AI 幫你整理完，一定要自己讀過跟寫完小考才算數喔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "不過漢頓小老師要提醒你一個最重要的心法：小分身可以幫你整理資料，但考場上只能靠你自己喔！" },
+          { ms: 5000, text: "所以總衝刺包生成之後，一定要自己打開從頭看一遍、把裡面的題目寫完，才算真正放進自己腦袋！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：用《示範_段考三科筆記》召喚 3 隻分身拿徽章吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "現在輪到你當總隊長啦！找到 EP10 的示範_段考三科筆記資料夾，複製右邊影分身指令送出。" },
+          { ms: 5000, text: "等三科總衝刺包合體完成並自己讀過一遍，把 4 個任務打勾就可以迎接最終回囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：最後一集要學會「自動化小秘書」跟「AI 安全公約」拿畢業證書！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "終於來到最後一關第 11 集囉！要教你設定每週五自動複習小秘書，還要挑戰 4 大 AI 安全守則測驗！" },
+          { ms: 4600, text: "我們一起去領「AI 小大師畢業證書」吧！第 11 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep10",
+      scenes: SCENES
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP12｜終極綜合實戰：上網搜題・三件套・隨機抽考・圖解教學・週日排程</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .pipe-5 {
+      width: 96%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.78cqw;
+      align-items: stretch;
+    }
+    .pipe-card {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.15cqw;
+      padding: 0.95cqw 0.85cqw; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.42cqw; position: relative;
+    }
+    .pipe-card.hl { border-color: var(--coral); background: #fff8fa; }
+    .pipe-num {
+      display: inline-block; align-self: flex-start;
+      background: var(--teal); color: #fff; font-size: 0.78cqw; font-weight: 900;
+      padding: 0.16cqw 0.56cqw; border-radius: 999px;
+    }
+    .pipe-card.hl .pipe-num { background: var(--coral-deep); }
+    .pipe-card .p-ic { font-size: 2.1cqw; line-height: 1.1; }
+    .pipe-card h3 { margin: 0; font-size: 1.02cqw; color: var(--teal-dark); }
+    .pipe-card p { margin: 0; font-size: 0.82cqw; color: var(--muted); line-height: 1.46; }
+    .loop-banner {
+      width: 96%; margin-top: 0.95cqw;
+      background: #fffdf7; border: 2.5px solid var(--yellow); border-radius: 1cqw;
+      padding: 0.68cqw 1.15cqw; font-size: 0.9cqw; font-weight: 700; color: #78350f;
+      display: flex; align-items: center; justify-content: space-between; gap: 1cqw;
+    }
+
+    .prompt-tabs { display: flex; gap: 0.34cqw; flex-wrap: wrap; margin-bottom: 0.45cqw; }
+    .ptab {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      border-radius: 999px; padding: 0.24cqw 0.62cqw; font-size: 0.76cqw; font-weight: 800; cursor: pointer;
+    }
+    .ptab.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP12</span>
+      <span>終極實戰・搜題組卷圖解排程</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕：5 步驟自動複習大循環藍圖 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">完整案例全收錄：<span class="hl">5 步打造「自動出題＋圖解＋週日抽考」</span>神器！</h2>
+        <div class="pipe-5">
+          <div class="pipe-card">
+            <span class="pipe-num">STEP 1</span>
+            <div class="p-ic">🌐</div>
+            <h3>上網搜各科重點</h3>
+            <p>請 AI 依 108 課綱抓七年級國／英／數／生物核心考點與易錯題庫。</p>
+          </div>
+          <div class="pipe-card">
+            <span class="pipe-num">STEP 2</span>
+            <div class="p-ic">📚</div>
+            <h3>拆分 3 份檔案</h3>
+            <p>嚴格分成《教學文檔》、《純試題測驗卷》、《完整詳解》，防止先看到答案！</p>
+          </div>
+          <div class="pipe-card hl">
+            <span class="pipe-num">STEP 3</span>
+            <div class="p-ic">🎲</div>
+            <h3>隨機出題抽考</h3>
+            <p>從題庫跨科隨機抽題考你，答完送出才批改，不暴雷！</p>
+          </div>
+          <div class="pipe-card hl">
+            <span class="pipe-num">STEP 4</span>
+            <div class="p-ic">🎨</div>
+            <h3>不會就圖解教</h3>
+            <p>卡關直接說「用視覺比喻或做圖解 HTML 教會我」，一眼破除盲點！</p>
+          </div>
+          <div class="pipe-card">
+            <span class="pipe-num">STEP 5</span>
+            <div class="p-ic">🕒</div>
+            <h3>每週日自動出 5 題</h3>
+            <p>用「自動化」設每週日 09:00，每科隨機挑 5 題考你！</p>
+          </div>
+        </div>
+        <div class="loop-banner">
+          <span>🎬 <strong>接下來 5 幕全部都是真實操作 Antigravity 的現場錄影！</strong> 示範題庫與互動圖解成品已放進 <code>EP12</code> 資料夾可直接複製使用。</span>
+          <span style="background:#fef3c7;padding:0.2cqw 0.65cqw;border-radius:999px;white-space:nowrap;">5 步驟完整實戰</span>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：Step 1 實拍 — 上網搜尋七年級各科重點並先列大綱 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">Step 1 實拍：<span class="hl">請 AI 上網整理七年級各科核心重點與大綱</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：搜尋七年級四科必考重點</span>
+            <video class="live-vid-player" src="../../assets/videos/sp01_step1_search_docs.mp4" poster="../../assets/videos/sp01_step1_search_docs_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🌐 第 1 步這樣下指令最精準！</h3>
+            <div class="step-row ok"><strong>1. 指定年級＋科目＋課綱</strong><br>清楚寫出：<code>七年級（108 課綱）國文、英文、數學、生物</code> 最常考觀念與經典陷阱題。</div>
+            <div class="step-row"><strong>2. 要求先規劃「3 份結構大綱」</strong><br>先請 AI 列出教學、測驗卷、詳解的章節設計給你確認，不要一次盲寫幾百頁。</div>
+            <div class="step-row warn"><strong>3. 保持輕量模型＋🔒 請求審閱</strong><br>用 <code>Carbon</code> 或 <code>Hydrogen</code> 速度飛快，寫檔前還會彈窗等你點允許！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：Step 2 實拍 — 整理成教學・試題・詳解三件套 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">Step 2 實拍：<span class="hl">拆成「教學文檔、純試題卷、完整詳解」三件套</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：生成表格教學＋純考卷＋詳解</span>
+            <video class="live-vid-player" src="../../assets/videos/sp01_step2_three_docs_preview.mp4" poster="../../assets/videos/sp01_step2_three_docs_preview_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>📁 為什麼一定要拆成 3 份 <code>.md</code> 檔？</h3>
+            <div class="step-row ok"><strong>① <code>01_各科重點教學文檔.md</code></strong><br>先看重點與比較表（例如修辭對照、細胞壁有無）複習觀念。</div>
+            <div class="step-row warn"><strong>② <code>02_各科重點測驗卷.md</code>（嚴禁附答案！）</strong><br>把答案徹底移走，考試時才不會眼神不小心瞄到正解！</div>
+            <div class="step-row"><strong>③ <code>03_完整解析與詳解.md</code> ＋ 右側 Preview</strong><br>寫完考卷再開右側「<code>⇧⌘B → Open File</code>」點 <code>Preview</code> 對答案；兩檔還能按 <code>＋</code> 分頁對照！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：Step 3 實拍 — 隨機出題抽考＋即時批改 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">Step 3 實拍：<span class="hl">請 AI 隨機出題考你 ＋ 答題後才逐題批改</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：AI 跨科隨機抽考與互動批改</span>
+            <video class="live-vid-player" src="../../assets/videos/sp01_step3_random_quiz.mp4" poster="../../assets/videos/sp01_step3_random_quiz_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🎲 隨機抽考的 3 條鐵則</h3>
+            <div class="step-row ok"><strong>1. 指定「＋ 夾入題庫＋跨科隨機」</strong><br>用 <code>@</code> 指定題庫檔，請它「每次隨機挑 5 題、題目順序要打亂」。</div>
+            <div class="step-row warn"><strong>2. 明確下令「嚴禁先暴雷答案」</strong><br>規定 AI 出完題就停住，等你回覆像 <code>1.C 2.不會</code> 才開始批改。</div>
+            <div class="step-row"><strong>3. 看影片裡的超神講解</strong><br>左邊實跑 AI 直接把頻率副詞畫成「保鑣與 VIP」、把負數不等式畫成「零下鏡子世界」！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：Step 4 實拍 — 不會的請 AI 圖解教學 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">Step 4 實拍：<span class="hl">寫錯或完全不會？叫 AI 做「互動圖解教學」！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>真實成品實錄：互動式方程式與細胞圖解</span>
+            <video class="live-vid-player" src="../../assets/videos/sp01_step4_visual_tutor.mp4" poster="../../assets/videos/sp01_step4_visual_tutor_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🎨 文字看不懂 → 升級成視覺圖解！</h3>
+            <div class="step-row ok"><strong>招式 A｜對話框快速圖解</strong><br>直接回它：「這題文字我看霧煞煞，請用圖片／方塊流程圖＋生活比喻 step-by-step 教我！」</div>
+            <div class="step-row ok"><strong>招式 B｜做成單檔互動圖解網頁（最狂！）</strong><br>遇到大魔王題（像分配律 <code>3(x-2)</code> 或細胞比較），請它做互動 SVG HTML，用 Chrome 打開點步驟拆解！</div>
+            <a class="bench-btn coral" href="範例成品_一元一次方程式圖解教學.html" target="_blank" style="justify-content:center;padding:0.55cqw 1cqw;font-size:0.9cqw;margin-top:auto;">🎨 開啟真實「互動圖解教學成品」試玩</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：Step 5 實拍 — 設定每週日自動挑選每科 5 題考我 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">Step 5 實拍：<span class="hl">設定每週日排程，每科隨機挑 5 題考我！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：左側「自動化」建立週日出題排程</span>
+            <video class="live-vid-player" src="../../assets/videos/sp01_step5_sunday_schedule.mp4" poster="../../assets/videos/sp01_step5_sunday_schedule_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🕒 每週日 09:00 準時發考卷！</h3>
+            <div class="step-row ok"><strong>1. 點左側欄「🕒 自動化 → 使用提示建立」</strong><br>直接用白話告訴它：<code>每週日早上 09:00（Cron: 0 9 * * 0）</code> 執行一次！</div>
+            <div class="step-row ok"><strong>2. 明確規定「每科抽 5 題＋先不附答案」</strong><br>請它從你的題庫資料夾每科隨機選 5 題，產出《本週日小考.md》，等你作答再批改＋圖解不會的題目。</div>
+            <div class="step-row warn"><strong>3. 記得選「這台電腦」＋隨時可暫停</strong><br>本機排程要 Mac 開機才會跑；考完想休息隨時回這頁一鍵暫停！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：5 步驟全流程練習室（5 個步驟＋5 鍵複製指令台） -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">輪到你親自走一遍！<span class="hl">5 步完成整套「自動出題＋週日排程」</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 5 步驟實作挑戰</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 請 AI 上網整理七年級各科重點，先列出「三件套大綱」<span class="chk-sub">確認科目（國／英／數／生）與版本正確再存檔</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 建立或打開《示範_自動搜題學習庫》3 份 .md 檔<span class="chk-sub">用右上 ⇧⌘B → Preview 確認測驗卷沒附答案！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 請 AI 從測驗卷隨機抽 3～5 題考你（禁先暴雷）<span class="chk-sub">親自打答案送出，讓 AI 逐題批改</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 挑一題不會的題目，要求 AI 用「圖解教學」教會你<span class="chk-sub">試試步驟比喻，或叫它生成互動圖解 HTML 用瀏覽器開！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>5. 在左側「🕒 自動化」預覽設定週日 09:00 每科挑 5 題排程<span class="chk-sub">記住 Cron 0 9 * * 0，不用時隨時都能關閉！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 5 步驟黃金咒語（點按鈕切換並複製）：</h4>
+              <div class="prompt-tabs" id="spPromptTabs">
+                <button class="ptab active" onclick="selectPromptTab(0)">① 搜題規劃</button>
+                <button class="ptab" onclick="selectPromptTab(1)">② 產三件套</button>
+                <button class="ptab" onclick="selectPromptTab(2)">③ 隨機抽考</button>
+                <button class="ptab" onclick="selectPromptTab(3)">④ 圖解教學</button>
+                <button class="ptab" onclick="selectPromptTab(4)">⑤ 週日排程</button>
+              </div>
+              <div class="prompt-copy-box" id="spPromptText"></div>
+              <div class="bench-btn-row" style="margin-top:0.5cqw;">
+                <button class="bench-btn coral" id="btnCopySpPrompt">📋 複製目前咒語</button>
+                <a class="bench-btn teal" href="範例成品_一元一次方程式圖解教學.html" target="_blank">🎨 看圖解範例成品</a>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 100 分驗收標準</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分通關標準：</strong><br>
+              ① 三份檔案分開（教學／純測驗卷／詳解），寫題目時不會偷看到答案<br>
+              ② AI 隨機出題不暴雷，不會的題目能用比喻或互動 SVG 圖解拆給你看<br>
+              ③ 週日 09:00 排程寫明「每科抽 5 題、先不附答案」且設定在本機執行
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 幕：新手入門館 12 集全破關 → 進階實戰坊 -->
+      <section class="scene" data-scene="7">
+        <h2 class="scene-title">🏆 新手入門館 12 集全破關！<span class="hl">準備好挑戰進階實戰坊了嗎？</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT TRACK・Hello Kitty 進階實戰坊</span>
+            <h3>恭喜打通搜題、組卷、圖解與週日自動複習全部招式！🎉</h3>
+            <p>你已經把 <strong>Antigravity 新手入門館 12 集</strong> 的知識工作法全部掌握囉！如果想進一步學會<strong>模型配額調度、Excel/BI 看板、公版套版與多子代理協作</strong>，歡迎點右下角繼續挑戰 Hello Kitty 進階實戰坊！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🧠 EP12 終極實戰核心收穫</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 搜題 → 三件套分檔（防暴雷）<br>✓ 隨機抽考 → 圖解拆題 HTML<br>✓ 每週日 09:00 每科抽 5 題！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP11_自動化秘書與AI安全守則/ep11_動畫預覽.html">◀ 回到 EP11：自動化與安全守則</a>
+            <a class="ep-cta-btn secondary" href="../index.html">🗺️ 回到新手學習地圖</a>
+            <a class="ep-cta-btn primary" href="../../進階版/index.html">🚀 前往進階學習地圖 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：EP12 終極實戰把 搜題→組卷→抽考→圖解→週日排程 一次串起來！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5800, text: "嗨囉！歡迎來到第四站大師星空海壓軸第 12 集終極實戰！今天醜魚漢頓要帶你親眼看一套超級實用的真人案例！" },
+          { ms: 6000, text: "沒有現成考卷也沒關係，只要這 5 個步驟：請 AI 上網整理各科重點、拆成教學與測驗卷、隨機抽考、不會就畫圖講解，最後再設成每週日自動考你！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：第 1 步先上網搜考點並請它列三件套大綱確認，不要一次盲寫！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "看左邊真實操作影片！第 1 步我們直接叫 AI 上網查台灣 108 課綱七年級國、英、數、生四科最常考的核心重點。" },
+          { ms: 5600, text: "記得多加一句「先列清單大綱讓我確認，還不要建立檔案」，這樣你可以先檢查科目跟難度對不對，再放行做下一步！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：測驗卷絕對不能附答案！分成 3 份 .md 才不會不小心偷看到正解！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "第 2 步大綱確認沒問題後，請 AI 嚴格分開產出三份檔案：重點教學文檔、純試題測驗卷，還有獨立的完整詳解！" },
+          { ms: 5400, text: "寫題目最怕眼神瞄到旁邊的答案，把測驗卷跟詳解拆開，之後用右上側邊面板 Preview 打開看，超像真的模擬考卷！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：叫 AI 隨機抽題時，一定要加上「嚴禁先暴雷答案」＋不會直接要求圖解！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "第 3 步點這段實跑影片看！我們請 AI 從剛剛的題庫隨機挑出兩題不同科目考我，而且規定它絕對不能先講答案。" },
+          { ms: 5800, text: "你看等我回答第 1 題、第 2 題說不會時，AI 馬上用「保鑣跟 VIP」還有「零下鏡子世界」的視覺圖示幫我批改跟講解！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：文字看不懂就請 AI 做成互動圖解 HTML！左邊影片點步驟還能體驗原檔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "第 4 步最精彩！如果對話框裡的文字還是看不太懂，直接對 AI 說「幫這題做一個會畫雙箭頭拆解的互動圖解網頁」！", },
+          { ms: 5800, text: "就像左邊實錄的成品一樣，步驟零到步驟三點下去直接看分配律雙箭頭跟天平移項變號，還能按右邊按鈕開啟真實成品親自點點看！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：左側「🕒 自動化」→ 使用提示建立 → 設定每週日 09:00 每科抽 5 題！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "最後第 5 步！點 Antigravity 左側欄的「自動化」，再按「使用提示建立」，把每週日自動出題的咒語貼進去。" },
+          { ms: 6000, text: "只要設定每週日早上九點，Cron 0 9 * * 0，從你的題庫裡每科隨機挑五題考你且先不附答案，每個週末都有專屬小家教準時報到囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：右邊幫你準備好全部 5 個步驟的一鍵複製咒語，照順序玩一次就能拿滿 5 勾徽章！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "輪到你動手試試看這套全自動學習循環啦！EP12 資料夾裡已經放好示範的四科學習庫三件套跟互動圖解範例。" },
+          { ms: 5600, text: "點右邊上方 1 到 5 號按鈕就能切換並複製每一步的黃金咒語，完成五個步驟勾選就能拿下終極實戰破關徽章囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：恭喜新手入門館 12 集全破關！歡迎繼續挑戰 Hello Kitty 進階實戰坊！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5600, text: "太神啦！恭喜你完成第 12 集終極綜合實戰，整座醜魚漢頓新手入門館 12 集全部破關！" },
+          { ms: 5800, text: "你現在已經能駕馭搜題、組卷、圖解與自動化排程，隨時可以點擊按鈕繼續挑戰 Hello Kitty 進階實戰坊，我們下個旅程見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep12",
+      scenes: SCENES
+    });
+
+    const SP_PROMPTS = [
+      "請上網搜尋台灣 108 課綱七年級「國文、英文、數學、生物」四科最常考的核心重點與易錯陷阱，幫我規劃成《01_重點教學文檔.md》、《02_重點測驗卷.md》、《03_完整詳解.md》三份檔案的大綱，先列清單讓我確認，暫不建立檔案。",
+      "請依剛才確認的大綱，在目前資料夾建立 3 份獨立檔案：①《01_各科重點教學文檔.md》（表格＋口訣）、②《02_各科重點測驗卷.md》（每科 3 題選擇題，嚴禁附任何答案或提示）、③《03_完整解析與詳解.md》（另存完整解答與錯因分析）。",
+      "請讀取《02_各科重點測驗卷.md》，每次從不同科目隨機抽 3 題考我！規則：嚴禁提前暴雷答案，出完題就停住等我回覆選項；若我有答錯或說不會的題目，先給小提示或等我要求再看詳解。",
+      "上面第 X 題我還是看不太懂，請不要只用純文字解釋！請幫我畫出「步驟拆解圖解 ＋ 生活視覺比喻」，並做成一個可愛水藍風的單檔互動圖解 HTML（讓按鈕可以點 Step 1、Step 2、Step 3 動態看懂變化＋驗算）！",
+      "請幫我在這台電腦設定自動化排程（時間：每週日早上 09:00，Cron 0 9 * * 0）：讀取《示範_自動搜題學習庫/02_各科重點測驗卷.md》，從國文、英文、數學、生物每科隨機挑選 5 題，產出《本週日隨機小考.md》（先不附答案），等我作答後再批改並對不會的題目做圖解教學！"
+    ];
+
+    let curPromptIdx = 0;
+    function selectPromptTab(idx) {
+      curPromptIdx = idx;
+      const tabs = document.querySelectorAll("#spPromptTabs .ptab");
+      tabs.forEach((b, i) => b.classList.toggle("active", i === idx));
+      const box = document.getElementById("spPromptText");
+      if (box) box.textContent = SP_PROMPTS[idx];
+    }
+    selectPromptTab(0);
+
+    const copySpBtn = document.getElementById("btnCopySpPrompt");
+    if (copySpBtn) {
+      copySpBtn.onclick = () => {
+        const txt = SP_PROMPTS[curPromptIdx];
+        const done = () => {
+          copySpBtn.textContent = "✅ 已複製第 " + (curPromptIdx + 1) + " 步咒語！";
+          setTimeout(() => { copySpBtn.textContent = "📋 複製目前咒語"; }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else done();
+      };
+    }
+  </script>
+</body>
+</html>

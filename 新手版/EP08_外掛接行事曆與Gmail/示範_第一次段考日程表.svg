@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <rect width="800" height="520" fill="#f8fafc"/>
+  <rect x="30" y="24" width="740" height="472" rx="22" fill="#ffffff" stroke="#2c9c97" stroke-width="4"/>
+  <rect x="30" y="24" width="740" height="76" rx="22" fill="#2c9c97"/>
+  <text x="64" y="72" font-family="PingFang TC, sans-serif" font-size="28" font-weight="900" fill="#ffffff">📅 國一上學期｜第一次段考日程表（練習範例）</text>
+
+  <g font-family="PingFang TC, sans-serif" font-size="20" fill="#1e293b">
+    <rect x="58" y="128" width="684" height="68" rx="14" fill="#eefcfb" stroke="#b8ece9" stroke-width="2"/>
+    <text x="82" y="169" font-weight="800" fill="#1d6f6b">Day 1｜2026/12/17 (四)</text>
+    <text x="330" y="169" font-weight="700">08:20–09:10 國文　｜　10:20–11:10 數學</text>
+
+    <rect x="58" y="214" width="684" height="68" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+    <text x="82" y="255" font-weight="800" fill="#b45309">Day 2｜2026/12/18 (五)</text>
+    <text x="330" y="255" font-weight="700">08:20–09:10 英文　｜　09:25–10:15 生物　｜　10:30–11:20 地理</text>
+
+    <rect x="58" y="308" width="684" height="76" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="82" y="342" font-weight="800" fill="#be123c">⚠️ 老師提醒事項：</text>
+    <text x="82" y="370" font-size="17" fill="#334155">1. 請前一天晚上 20:00 設定提醒檢查 2B 鉛筆跟學生證　2. 考前一天整理錯題本！</text>
+  </g>
+  <text x="58" y="446" font-family="PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#64748b">💡 練習時建議請 AI 先建立在「測試日曆」或先列出預覽清單，看懂後再按允許喔！</text>
+</svg>

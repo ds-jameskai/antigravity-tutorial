@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP11｜最終回：自動複習小秘書 ＋ 聰明用 AI 的 4 個安全守則</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .rule-card {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.25cqw;
+      padding: 1.1cqw 1.25cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.48cqw;
+    }
+    .rule-card h3 { margin: 0; font-size: 1.24cqw; color: var(--teal-dark); }
+    .rule-num {
+      display: inline-block; background: var(--coral-deep); color: #fff;
+      font-size: 0.85cqw; font-weight: 800; padding: 0.16cqw 0.62cqw; border-radius: 999px; align-self: flex-start;
+    }
+    .quiz-grid { width: 93%; display: flex; flex-direction: column; gap: 0.68cqw; }
+    .q-row {
+      background: #fff; border: 2px solid #d5eceb; border-radius: 1cqw;
+      padding: 0.72cqw 1cqw; display: flex; align-items: center; justify-content: space-between; gap: 1cqw;
+    }
+    .q-row.right { border-color: #22c55e; background: #f0fdf4; }
+    .q-row.wrong { border-color: #f43f5e; background: #fff1f2; }
+    .q-btns { display: flex; gap: 0.45cqw; flex-shrink: 0; }
+    .q-btn {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 999px;
+      padding: 0.34cqw 0.88cqw; font-size: 0.86cqw; font-weight: 800; cursor: pointer;
+    }
+    .q-btn:hover { background: #e2e8f0; }
+
+    .cert-card {
+      width: 78%; background: linear-gradient(135deg, #fffdf7 0%, #e8faf9 100%);
+      border: 4px solid var(--yellow); border-radius: 1.8cqw; padding: 1.8cqw 2.4cqw;
+      box-shadow: 0 20px 50px rgba(36, 59, 74, 0.16); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.72cqw;
+    }
+    .cert-seal {
+      background: var(--coral-deep); color: #fff; font-size: 0.96cqw; font-weight: 900;
+      padding: 0.28cqw 1.05cqw; border-radius: 999px;
+    }
+    .cert-card h3 { margin: 0; font-size: 2.05cqw; color: var(--teal-dark); }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill">
+      <span class="tag">EP11</span>
+      <span>自動化與安全守則</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">最終回！<span class="hl">自動化小秘書 ＋ 新手必背 4 個 AI 安全守則</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🕒 本機自動化小秘書</h3>
+            <div class="step-row ok">設定好時間後，每週五晚上 7 點自動幫你把這週錯題整理成《週末複習清單.md》！</div>
+            <div class="step-row">💡 只在你自己的電腦上執行（開著電腦才會跑，開關隨時自己掌控！）</div>
+          </div>
+          <div class="card-box warm">
+            <h3>🛡️ 聰明用 AI 的 4 大安全公約</h3>
+            <div class="step-row ok">學會這 4 條守則，就能又強、又誠實、又安全地成為 AI 小大師！🎓</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：實拍左側欄 自動化＋每週五錯題排程 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">認識左側欄「<span class="hl">🕒 自動化</span>」：每週五準時幫你整理錯題！</h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：左側「🕒 自動化」→ 使用提示建立週五 19:00 排程</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep11_friday_auto.mp4" poster="../../assets/videos/beg_ep11_friday_auto_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🕒 我的學習小秘書這樣設！</h3>
+            <div class="step-row ok">① 點左側欄 <strong>「🕒 自動化 → 使用提示建立」</strong>，用白話輸入「每週五 19:00 整理錯題成《週末複習清單.md》」。</div>
+            <div class="step-row">② 也能在對話中直接輸入 <code>/schedule</code>，用自然語言設定排程時間。</div>
+            <div class="step-row ok">③ 💻 <strong>溫馨提醒：</strong>自動化只跑在你的電腦本機上，電腦休眠時不會偷跑，不想跑隨時能一鍵切換開關！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：安全守則 1 & 2 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">安全守則 ①＆②：<span class="hl">會查證防幻覺 ＋ 當教練不當槍手！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：鎖定「🔒 請求審閱」守住安全底線</span>
+            <video class="live-vid-player" src="../../assets/videos/ep01_permissions.mp4" poster="../../assets/videos/ep01_permissions_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🛡️ 新手必背前 2 條 AI 安全守則</h3>
+            <div class="step-row ok">① 會查證防幻覺：數學用驗算、歷史地理核對課本，不盲信 AI 每一句話。</div>
+            <div class="step-row ok">② 當教練不當槍手：請 AI 引導思考與檢查盲點，作業與大腦的主角永遠是自己！</div>
+            <div class="step-row warn">③ 看左邊實拍：日常永遠保持「🔒 請求審閱」，敏感動作先經過你同意才放行！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：安全守則 3 & 4 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">安全守則 ③＆④：<span class="hl">保護隱私 ＋ 看懂權限再按允許！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：點左側「🕒 自動化」建立每週複習排程</span>
+            <video class="live-vid-player" src="../../assets/videos/ep10_automation.mp4" poster="../../assets/videos/ep10_automation_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🕒 自動化小秘書 ＋ 安全守則 ③＆④</h3>
+            <div class="step-row ok">③ 保護個人隱私：電話、住址、身分證、帳密絕不貼進對話框！</div>
+            <div class="step-row ok">④ 點左側「🕒 自動化 → 使用提示建立」，就能設定「每週五 17:00 自動整理本週錯題」。</div>
+            <div class="step-row">💡 排程跑在你的電腦上，隨時都能在這頁一鍵開關或暫停！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：互動小測驗（直接點擊判斷對錯！） -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">隨堂小測驗：<span class="hl">點擊判斷下面做法是 ⭕ 正確 還是 ❌ 危險！</span></h2>
+        <div class="quiz-grid">
+          <div class="q-row" id="q1">
+            <div><strong>Q1. AI 幫我查好「清代台灣建省年份」，我懶得對課本直接抄進報告交出去！</strong><div style="font-size:0.8cqw;color:var(--muted);" id="q1m">選選看對不對？</div></div>
+            <div class="q-btns"><button class="q-btn" onclick="checkQuiz(1, false)">⭕ 可以啦</button><button class="q-btn" onclick="checkQuiz(1, true)">❌ 不對，要翻課本查證！</button></div>
+          </div>
+          <div class="q-row" id="q2">
+            <div><strong>Q2. 跳出「🔒 請求審閱」顯示要刪除整個桌面資料夾，我先按拒絕再問清楚！</strong><div style="font-size:0.8cqw;color:var(--muted);" id="q2m">選選看對不對？</div></div>
+            <div class="q-btns"><button class="q-btn" onclick="checkQuiz(2, true)">⭕ 超聰明，先拒絕檢查！</button><button class="q-btn" onclick="checkQuiz(2, false)">❌ 沒關係直接按允許</button></div>
+          </div>
+          <div class="q-row" id="q3">
+            <div><strong>Q3. 請 AI 給我作文三段大綱與比喻靈感，再用我自己的話寫成週記！</strong><div style="font-size:0.8cqw;color:var(--muted);" id="q3m">選選看對不對？</div></div>
+            <div class="q-btns"><button class="q-btn" onclick="checkQuiz(3, true)">⭕ 對！把 AI 當教練！</button><button class="q-btn" onclick="checkQuiz(3, false)">❌ 叫它直接整篇寫完</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟畢業實作任務 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">最後一關實作任務！<span class="hl">完成這 4 步領取畢業證書</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟畢業任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 在 Antigravity 左側點「🕒 自動化」看看怎麼開關排程<span class="chk-sub">知道「本機執行、可隨時關掉開關」就很棒！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊指令試設一次「每週五整理週末複習清單」（或練習查看）<span class="chk-sub">搭配 EP11 的 範本_週末複習自動化指令.txt</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 完成上一幕的 3 題 AI 安全公約隨堂測驗，全部拿到綠燈！<span class="chk-sub">檢查守則①查證 ②教練 ③隱私 ④審閱</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 在心裡跟漢頓小老師擊掌，準備好迎接 EP12 終極綜合實戰！<span class="chk-sub">勾完 4 格就能到下一幕領安全認證，再前進 EP12 終極綜合實戰！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🕒 一鍵複製「週末自動複習小秘書」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請幫我建立一個每週五 19:00 執行的自動化小秘書：讀取本週《錯題本》與新增筆記，整理出 3 項我最容易粗心的提醒 ＋ 3 題小測驗，存成《週末複習清單.md》！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 畢業檢核標準答案：</strong><br>
+              ① 會看左側「🕒 自動化」排程開關（ON/OFF）<br>
+              ② 記熟 4 個安全守則：防幻覺查證、當教練不代寫、不給個資、看懂審閱視窗再按允許！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：安全認證頒發 ＋ 銜接 EP12 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">🎓 恭喜通過 EP11 安全認證！<span class="hl">頒發「AI 安全小大師認證」</span></h2>
+        <div class="cert-card">
+          <span class="cert-seal">🏆 SAFETY MASTER・4 大安全守則全過關！</span>
+          <h3>🐟 醜魚漢頓 AI 讀書學院｜安全認證</h3>
+          <p style="margin:0;font-size:1.12cqw;color:var(--ink);line-height:1.65;">
+            茲證明你已學會用 <strong>Antigravity</strong> 整理十科書包、製作發音小遊戲、<br>
+            拍照轉筆記、養專屬錯題本、排 Google 行事曆，並精通 <strong>4 大 AI 安全守則</strong>！<br>
+            現在就帶著安全認證前進最後一關 <strong>EP12：搜題組卷圖解排程終極實戰</strong>！🫧✨
+          </p>
+          <div class="ep-cta-row" style="margin-top:0.9cqw;">
+            <a class="ep-cta-btn secondary" href="../EP10_影分身子代理複習三科/ep10_動畫預覽.html">◀ 回到 EP10：影分身子代理</a>
+            <a class="ep-cta-btn primary" href="../EP12_終極實戰_搜題組卷圖解排程/ep12_動畫預覽.html">立刻進入 EP12：終極綜合實戰 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    function checkQuiz(qNum, isCorrect) {
+      const row = document.getElementById("q" + qNum);
+      const msg = document.getElementById("q" + qNum + "m");
+      row.classList.remove("right", "wrong");
+      if (isCorrect) {
+        row.classList.add("right");
+        msg.textContent = "✅ 答對了！你完全具備 AI 小大師的安全判斷力！";
+      } else {
+        row.classList.add("wrong");
+        msg.textContent = "💡 差一點點喔～再想一想 4 個安全守則，換個選項看看！";
+      }
+    }
+
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：歡迎來到最終回第 11 集，學會自動化＋安全守則就能畢業啦！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到新手 AI 學習小助手最後一集第 11 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "今天要教你設定每週自動提醒複習的小秘書，還要跟你約定聰明使用 AI 的四個安全守則！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：點左側「🕒 自動化」可以管理排程，電腦開著就會準時幫你整理！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "打開左側欄的自動化，就可以請 AI 每週五晚上七點自動幫你整理本週錯題，寫好週末複習清單！" },
+          { ms: 4800, text: "記得喔，它是跑在你自己電腦上面的，不想跑時隨時把開關關掉就好，完全由你做主！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：守則① 要查證課本防幻覺，守則② 把 AI 當教練不當槍手！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "接著來背新手四個安全守則！第一條，會查證防幻覺，課本名詞跟歷史年份一定要再翻課本對一次！" },
+          { ms: 5200, text: "第二條，把 AI 當教練不當槍手！作文跟心得可以問它大綱靈感，但一定要自己寫出來才學得會！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：守則③ 不輸入住址電話密碼，守則④ 看懂請求審閱才按允許！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "第三條保護隱私，自己的真名、家裡住址、電話、密碼絕對不能打進任何 AI 對話裡！" },
+          { ms: 5200, text: "第四條也是最重要的，請求審閱永遠保持開啟，要刪檔案或寄信前看清楚再按允許！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：動手點點看下面 3 題安全隨堂小測驗，看看能不能全對！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "來考考你記住了沒！畫面上有三題生活情境小測驗，直接點選正確的按鈕拿三個大綠燈吧！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：完成最後 4 個任務打勾，就準備參加畢業典禮囉！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "這是我們最後一次 4 步驟任務囉！逛逛自動化頁面、完成三題測驗，並把四個勾勾全部點起來！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：畢業快樂！！祝你AI 學習之旅開心又順順利利，掰掰咕嚕！",
+        waving: true, celebrate: true,
+        beats: [
+          { ms: 5400, text: "太棒啦！恭喜你拿到醜魚漢頓 AI 安全小大師認證！4 大安全守則全部過關囉！" },
+          { ms: 5200, text: "接下來就帶著滿滿功力，前往最後一集第 12 集終極綜合實戰吧！我們下集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep11",
+      scenes: SCENES
+    });
+  </script>
+</body>
+</html>

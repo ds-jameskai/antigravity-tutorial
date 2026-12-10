@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP09｜報告與簡報美學：HTML 美化簡報 ＋ 套用真實 Word 範本</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .slide-ugly {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 0.75cqw; padding: 0.85cqw;
+      font-size: 0.84cqw; line-height: 1.6; color: #334155;
+    }
+    .slide-pretty {
+      background: linear-gradient(145deg, #e8faf9 0%, #fffdf7 100%);
+      border: 2.5px solid var(--teal); border-radius: 0.95cqw; padding: 0.9cqw 1.05cqw;
+      box-shadow: 0 10px 24px rgba(44, 156, 151, 0.16);
+    }
+    .sp-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5cqw; margin-top: 0.5cqw; }
+    .sp-kpi { background: #fff; border: 1.5px solid var(--teal-light); border-radius: 0.6cqw; padding: 0.42cqw; text-align: center; }
+    .sp-kpi strong { display: block; font-size: 1.12cqw; color: var(--coral-deep); }
+    .sp-kpi span { font-size: 0.72cqw; color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill">
+      <span class="tag">EP09</span>
+      <span>高顏值簡報與 Word 範本</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">上台報告字擠滿滿好難看？<span class="hl">兩招讓簡報與學習單顏值翻倍！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😴 為什麼大家做的簡報常常很陽春？</h3>
+            <div class="step-row warn">📄 一頁塞滿幾百個字，台下同學根本看不清楚</div>
+            <div class="step-row warn">😐 直接請 AI 吐 `.pptx` 檔案，排版常常只是白底黑字條列</div>
+          </div>
+          <div class="card-box">
+            <h3>✨ 高手都在用的兩大美學秘密！</h3>
+            <div class="step-row ok">🎨 <strong>秘密① 先做 HTML 簡報再用瀏覽器打開存 PDF</strong>：版面圖卡、數字配色都美翻天！</div>
+            <div class="step-row ok">📋 <strong>秘密② 資料自動套進老師的 Word 空白範本</strong>：我們直接附了一份真實 <code>.docx</code> 範本讓你練！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：為什麼先做 HTML 再轉簡報 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">秘密①：<span class="hl">白底純字 vs「先做 HTML 簡報再用瀏覽器打開」！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>真實成品實錄：5 頁台灣水資源高顏值簡報翻頁</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep09_water_slides.mp4" poster="../../assets/videos/beg_ep09_water_slides_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🌟 HTML 簡報怎麼比白底純字好看 10 倍？</h3>
+            <div class="step-row warn">🥱 一般文字簡報字擠滿滿、沒圖表，同學看到一半就想睡覺…</div>
+            <div class="step-row ok">✨ 先請 AI 做成「互動 HTML 簡報」，用瀏覽器點兩下打開就長左邊影片這樣！</div>
+            <div class="step-row ok">🖨️ 確認每頁都超美後，按 <code>⌘P</code> 選「儲存為 PDF」，直接帶去學校上台報告！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：實戰做 HTML 簡報＆怎麼打開看 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實戰①：<span class="hl">生出 HTML 簡報後，記得用「瀏覽器」打開再存 PDF！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 台灣地理上台簡報</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar"><div class="agy-new-btn"><span>＋ 新增對話</span></div><div class="agy-chat-row active">台灣地理上台簡報</div></aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">📎 示範_台灣地理報告素材.md<br>請做成 5 頁 HTML 簡報，每頁不超過 30 字、大字數字卡片，<strong>做好直接幫我用預設瀏覽器打開！</strong></div>
+                <div class="msg-ai" id="s3Ai" style="display:none;">🎨 做好並幫你在瀏覽器打開 <code>taiwan_water_slides.html</code> 囉！（別看右邊原始碼喔！）在瀏覽器按左右鍵就能翻頁，按 <strong>⌘P → 儲存為 PDF</strong> 就能帶去學校投影！</div>
+              </div>
+              <div class="composer-card"><div class="composer-input-area ph">記得：HTML 簡報要用瀏覽器打開（或 Finder 點兩下），不要看右邊原始碼！</div><div class="composer-bottom"><div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div><div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div></div></div>
+            </div>
+            <aside class="agy-right"><div class="overview-card"><div class="ov-title">總覽</div><div class="ov-file-pill">示範_台灣地理報告素材.md</div><div class="ov-file-pill" id="s3Out" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">🎨 taiwan_water_slides.html</div></div></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：秘密② 套入真實準備好的 Word 範本 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">秘密②：<span class="hl">把報告資料自動填入《示範_地理報告空白學習單範本.docx》！</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📋 EP09 資料夾已幫你放好真實 Word 範本！</h3>
+            <div class="step-row">檔名：<strong><code>示範_地理報告空白學習單範本.docx</code></strong>（裡面有 5 格老師設計好的藍色表格欄位）</div>
+            <div class="step-row ok">✅ 把<strong>素材筆記 `.md`</strong> 跟這份<strong>空白 `.docx`</strong> 兩個檔案一起夾進 Antigravity，請 AI 自動填進對應表格欄位！</div>
+          </div>
+          <div class="card-box warm">
+            <h3>🛡️ 兩個超重要的小細節：</h3>
+            <div class="step-row ok">1️⃣ 一定要說：<strong>「保留原本所有表格線條與格式，並另存新檔為《地理學習單_完成版.docx》」</strong>，才不會蓋壞原範本！</div>
+            <div class="step-row warn">2️⃣ 填好後用 Word / Pages 打開檢查，把最後一格「個人心得」改成你自己平常講話的口吻！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：審閱另存新檔 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰②：<span class="hl">確認審閱視窗「另存新檔」→ 10 秒填完 Word 表格！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 套用地理 Word 範本</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar"><div class="agy-new-btn"><span>＋ 新增對話</span></div><div class="agy-chat-row active">套用地理 Word 範本</div></aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">請把《示範_台灣地理報告素材.md》填入《示範_地理報告空白學習單範本.docx》表格，另存成 <code>地理學習單_完成版.docx</code>！</div>
+                <div class="msg-ai" id="s5Ai" style="display:none;">📄 已保留原本藍色表格格式，幫你填好並另存為 <code>地理學習單_完成版.docx</code>！快去 Finder 點兩下打開，把最後一句心得改成你自己的話吧！✨</div>
+              </div>
+              <div class="composer-card"><div class="composer-input-area ph">Word 檔做好後去 Finder 點兩下就能用 Word 或 Mac 內建 Pages 打開看囉！</div><div class="composer-bottom"><div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div><div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div></div></div>
+            </div>
+            <aside class="agy-right"><div class="overview-card"><div class="ov-title">總覽</div><div class="ov-file-pill" id="s5Out" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">📄 地理學習單_完成版.docx</div></div></aside>
+          </div>
+          <div class="review-modal" id="s5Modal">
+            <h4>🔒 請求審閱｜確認另存新檔</h4>
+            <div class="review-list">✅ 新增檔案：<code>地理學習單_完成版.docx</code><br>🛡️ 原本空白範本完全沒被改寫！</div>
+            <div class="review-actions"><button class="btn-deny">拒絕</button><button class="btn-allow" id="s5Allow">✓ 允許執行</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟互動練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你來做簡報＋填 Word 範本！<span class="hl">真實範本都在 EP09 裡</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 確認 EP09 資料夾裡的素材與空白 Word 範本<span class="chk-sub">有《示範_台灣地理報告素材.md》與《示範_地理報告空白學習單範本.docx》！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製第 1 句指令做出 5 頁 HTML 簡報並在瀏覽器打開<span class="chk-sub">用左右方向鍵翻頁，並試按 ⌘P 看看存成 PDF 的預覽</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 把素材 .md 跟空白 .docx 一起交給 AI，複製第 2 句填表<span class="chk-sub">確認另存成《地理學習單_完成版.docx》，沒蓋掉空白檔</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 在 Finder 點兩下打開完成版 Word，把心得改成自己的話！<span class="chk-sub">點右邊可看 5 頁範例簡報與標準答案對照</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🎨 第 1 句：製作 HTML 簡報＋自動開瀏覽器</h4>
+              <div class="prompt-copy-box" id="pHtml">請根據《示範_台灣地理報告素材.md》設計 5 頁 HTML 高顏值簡報《taiwan_water_slides.html》，每頁不超過 30 字、用大數字卡片、水藍配鵝黃色，支援左右鍵翻頁與 ⌘P 列印 PDF，做好請直接幫我用預設瀏覽器打開！</div>
+              <div class="bench-btn-row" style="margin-top:0.32cqw;">
+                <button class="bench-btn coral" data-copy-target="pHtml">📋 複製第 1 句（簡報）</button>
+                <a class="bench-btn soft" href="範例成品_台灣水資源簡報.html" target="_blank">🎨 看範例簡報</a>
+              </div>
+              <h4 style="margin-top:0.48cqw;">📋 第 2 句：自動填入真實 Word 空白學習單</h4>
+              <div class="prompt-copy-box" id="pDocx">請讀取《示範_台灣地理報告素材.md》，保留《示範_地理報告空白學習單範本.docx》原本所有表格格式，將內容填入對應欄位，並另存新檔為《地理學習單_完成版.docx》，不要覆蓋原範本！</div>
+              <div class="bench-btn-row" style="margin-top:0.32cqw;">
+                <button class="bench-btn teal" data-copy-target="pDocx">📋 複製第 2 句（填 Word）</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分驗收標準：</strong><br>
+              ① 瀏覽器打開 HTML 簡報有 5 頁大字圖卡，按方向鍵可換頁<br>
+              ② 資料夾多出 <code>地理學習單_完成版.docx</code>，原本空白範本還在，表格五格都填對！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：EP10 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">進階最終站！影分身子代理一次複習三科</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">STAGE 4・EP10</span>
+            <h3>派出 3 隻漢頓小分身同時整理國、英、生物！🐟✨</h3>
+            <p>恭喜破完第三站「超能力珊瑚礁」！最後一站「大師星空海」第 10 集要帶你見識 Antigravity 超酷的 <strong>子代理與背景任務</strong>「影分身之術」！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🐟 子代理並行分工</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">分身① 國文　｜　分身② 英文<br>分身③ 生物 → 合體總衝刺包！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP08_外掛接行事曆與Gmail/ep08_動畫預覽.html">◀ 回到 EP08：外掛接行事曆與 Gmail</a>
+            <a class="ep-cta-btn primary" href="../EP10_影分身子代理複習三科/ep10_動畫預覽.html">立刻進入 EP10：影分身子代理 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：報告不想做成無聊黑字？學這兩招直接變全班第一！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第 9 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "學校要交上台報告或填寫老師給的學習單時，直接請 AI 吐文字常會整頁密密麻麻好素！" },
+          { ms: 5200, text: "今天教你兩招：先做 HTML 高顏值簡報再用瀏覽器打開，還有把資料自動填進我們幫你準備好的真實 Word 空白範本！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：點右邊「看 5 頁完整範例簡報」就能直接用方向鍵翻頁體驗！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "看左右對比！直接吐文字通常只是白底條列；但如果先叫 AI 做成 HTML 網頁簡報，就能設計大數字資訊卡片跟配色！" },
+          { ms: 5200, text: "你可以現在點一下右邊的「看 5 頁完整範例簡報」按鈕，用左右方向鍵翻頁看看有多漂亮！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：HTML 簡報記得叫 AI「用預設瀏覽器打開」，再按 ⌘P 存成 PDF！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "跟第 3 集做小遊戲一樣喔！HTML 簡報做好後不要點右邊總覽看原始碼，直接請 AI 用預設瀏覽器幫你打開！", fn: ({ later, $ }) => { later(() => { $("s3Ai").style.display = "block"; $("s3Out").style.display = "block"; }, 750); } },
+          { ms: 5000, text: "在瀏覽器看到漂亮畫面後，按鍵盤 Command 加 P 選「儲存為 PDF」，帶去學校任何電腦投影都不會跑版！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：EP09 資料夾裡已經放好真實的《示範_地理報告空白學習單範本.docx》囉！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "第二招更省時間！我們已經在 EP09 資料夾放好一份真實的《示範_地理報告空白學習單範本.docx》讓你直接練習。" },
+          { ms: 5200, text: "把素材筆記跟這份空白 Word 檔一起夾進對話，要求保留原本表格格式，並另存新檔就搞定！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：一定要要求「另存新檔」，最後去 Finder 點兩下打開改成自己的話！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "在審閱視窗確認它是另存成《地理學習單_完成版.docx》、沒有蓋掉原本空白範本，就可以放心點允許執行。", fn: ({ later, $ }) => { $("s5Modal").classList.add("show"); $("s5Allow").classList.add("pulse"); later(() => { $("s5Modal").classList.remove("show"); $("s5Ai").style.display = "block"; $("s5Out").style.display = "block"; }, 2100); } },
+          { ms: 5000, text: "接著去 Finder 點兩下用 Word 或 Mac 內建的 Pages 打開，把最後一格心得改成你自己的口語講法就滿分囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：簡報跟真實 Word 學習單兩招都試試看，完成 4 步拿徽章！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "輪到你當小小設計師啦！EP09 資料夾裡素材跟空白 Word 範本都準備齊全了，右邊兩句指令都能一鍵複製。" },
+          { ms: 5000, text: "做出漂亮 HTML 簡報跟填好的 Word 完成版後，把左邊 4 個任務打勾拿走徽章！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：下一集進入最終站！看 3 隻漢頓分身同時整理三科筆記！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "第三站超能力珊瑚礁破關成功！最後一站大師星空海，第 10 集要教你像火影忍者一樣施展影分身之術！" },
+          { ms: 4600, text: "讓 AI 同時派出 3 個子代理分頭整理國文、英文跟生物筆記，我們第 10 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep09",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 2) { $("s3Ai").style.display = "none"; $("s3Out").style.display = "none"; }
+        if (idx === 4) { $("s5Modal").classList.remove("show"); $("s5Allow").classList.remove("pulse"); $("s5Ai").style.display = "none"; $("s5Out").style.display = "none"; }
+      }
+    });
+  </script>
+</body>
+</html>

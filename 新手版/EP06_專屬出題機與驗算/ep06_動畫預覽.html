@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP06｜打造專屬出題機：不超綱小考、變形題與驗算</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .grid-4 { width: 94%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95cqw; }
+    .q-type-card {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.2cqw;
+      padding: 1.05cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.45cqw;
+    }
+    .q-type-card .qt-ic { font-size: 2.1cqw; }
+    .q-type-card h3 { margin: 0; font-size: 1.08cqw; color: var(--teal-dark); }
+    .q-type-card p { margin: 0; font-size: 0.86cqw; color: var(--muted); line-height: 1.48; }
+    .quiz-card-demo {
+      background: #fffdf7; border: 2px solid var(--yellow); border-radius: 0.95cqw; padding: 0.85cqw 1cqw;
+      font-size: 0.9cqw; line-height: 1.5; text-align: left;
+    }
+    .py-badge {
+      display: inline-flex; align-items: center; gap: 0.4cqw; background: #1e293b; color: #fde68a;
+      padding: 0.35cqw 0.85cqw; border-radius: 999px; font-size: 0.88cqw; font-weight: 800; align-self: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP06</span>
+      <span>專屬出題機與驗算</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">題目寫不夠？<span class="hl">把 AI 變成照課本範圍的專屬出題老師！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😬 自己上網找題目的困擾</h3>
+            <div class="pill-list">
+              <div class="step-row warn">🤯 常常混到國二、國三才教的「超綱題」，寫完信心大受打擊</div>
+              <div class="step-row warn">📄 錯過的題目想再練一次，但課本只有那一題</div>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>🎯 交給 Antigravity 出題超精準！</h3>
+            <div class="pill-list">
+              <div class="step-row ok">📎 把《範圍筆記》或《錯題本》丟進去，指定「只能考這裡面！」</div>
+              <div class="step-row ok">🔄 先隱藏答案讓你作答，答完立刻批改＋針對錯題再出變形題！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：4 種出題模式 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">日常超實用的 <span class="hl">4 種 AI 出題絕招</span>！</h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：＋夾入筆記檔並下達不超綱出題指令</span>
+            <video class="live-vid-player" src="../../assets/videos/ep03_multimodal_prompt.mp4" poster="../../assets/videos/ep03_multimodal_prompt_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>📝 日常超實用的 4 種 AI 出題絕招</h3>
+            <div class="step-row ok">① 夾入自己的筆記／課本重點檔，限定「只能從這份檔案出題，絕不超綱」。</div>
+            <div class="step-row">② 指定題型比例：選擇 3 題＋填空 2 題＋1 題陷阱判斷題。</div>
+            <div class="step-row warn">③ 出數學／理化計算題時，記得加一句「先用 Python 驗算答案無誤再出給我」！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：數學防雷神技「先用 Python 驗算！」 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">防雷秘技：<span class="hl">出數學題時，一定要叫 AI「先用 Python 驗算」！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>⚠️ 只靠 AI 心算偶爾會算錯！</h3>
+            <div class="step-row warn">文字聊天模型就像靠心算，遇到複雜分數或應用題時，有時會「一臉正經寫錯選項」！</div>
+            <div class="step-row">👉 這在網頁 AI 上特別容易發生，寫到錯的題目超浪費時間！</div>
+          </div>
+          <div class="card-box">
+            <span class="py-badge">🐍 Antigravity 獨門優勢：會寫並執行小程式</span>
+            <h3>✅ 多加這句：「先用 Python 驗算再出題」</h3>
+            <div class="step-row ok">只要加上這 10 個字，Antigravity 會自己先在背景算好正確解答、反覆確認四個選項沒重複才出題，準確率 100%！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：夾入範圍筆記＋送出指令 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">第 1～2 步：<span class="hl">夾入生物筆記檔 → 叫 AI 出 3 題不超綱小考</span></h2>
+        <div class="agy-win" id="s4Win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 生物考前小測驗</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">生物考前小測驗</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s4U1" style="display:none;">📎 示範_生物範圍筆記.md<br>請嚴格只用這份筆記出 3 題選擇題，<strong>先不要公佈答案</strong>，等我回傳作答再批改！</div>
+                <div class="quiz-card-demo" id="s4Q" style="display:none;">
+                  <strong>📝 生物 Ch.2 不超綱小考（請作答，先不暴雷！）</strong><br>
+                  Q1. 用複式顯微鏡觀察「b」字，視野裡看到的圖形是？ (A) b (B) d (C) p (D) q<br>
+                  Q2. 下列哪個構造在動物細胞看不到？ (A) 細胞核 (B) 粒線體 (C) 葉綠體 (D) 細胞質<br>
+                  Q3. 洋蔥表皮細胞在顯微鏡下會有葉綠體嗎？ (A) 有 (B) 沒有
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-top-pills">
+                  <span class="ctx-pill hl-pill">📁 我的學習基地 ⌄</span>
+                  <span class="ctx-pill" id="s4Attach" style="background:#fef3c7;border-color:#fbbf24;color:#92400e;">📎 示範_生物範圍筆記.md</span>
+                </div>
+                <div class="composer-input-area ph">打入你的作答：例如「1.D  2.C  3.A」送出！</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill">示範_生物範圍筆記.md</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：批改＋針對錯題再出變形題 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">第 3 步：<span class="hl">回傳答案立刻批改 ＋ 針對錯題再出變形題！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 生物考前小測驗</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">生物考前小測驗</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">我的答案：1. D　2. C　3. A</div>
+                <div class="msg-ai" id="s5A1" style="display:none;">
+                  📊 批改結果：對了 2 題（Q1、Q2 超強 ✓）！<br>
+                  💡 <strong>Q3 小陷阱提醒</strong>：筆記有寫洋蔥長在地下沒有照光，所以表皮細胞<strong>沒有葉綠體</strong>喔（答案是 B）！
+                </div>
+                <div class="msg-ai" id="s5A2" style="display:none;background:#fffbeb;border-color:var(--yellow);">
+                  🔀 <strong>加碼變形題馬上練一題</strong>：請問「綠色葉肉細胞」跟「洋蔥表皮細胞」誰有葉綠體、誰有細胞壁？試著回答看一看！
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area ph">針對錯掉的那題再出變形題，考前死角全部補齊！</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card"><div class="ov-title">總覽</div><div class="ov-file-pill">示範_生物範圍筆記.md</div></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟實作練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你來開專屬小考！<span class="hl">跟著 4 步拿徽章</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 找到生物範圍筆記示範檔<span class="chk-sub">EP06_專屬出題機與驗算 / 示範_生物範圍筆記.md</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 點左下「＋ → 📎 檔案」夾入筆記並複製出題指令<span class="chk-sub">送出後確認 AI 沒有提前公佈答案！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 在對話框輸入你的答案送出批改<span class="chk-sub">看看自己拿幾分，並請 AI 對錯題出 1 題變形題</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 進階挑戰：試一句數學出題加「先用 Python 驗算」！<span class="chk-sub">確認數學題選項跟正解 100% 吻合</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「不超綱小考」咒語：</h4>
+              <div class="prompt-copy-box" id="promptText">請當生物小老師，嚴格只根據附件《示範_生物範圍筆記.md》出 5 題單選題小考（包含 1 題生活情境素養題）。注意：先不要給我答案！等我回覆答案後再逐題批改，並針對我錯的題目多出 1 題變形題！（如果是數學題，請先用 Python 驗算好答案再出題）</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分驗收標準：</strong><br>
+              ① 5 題全部來自《示範_生物範圍筆記.md》（沒考到國二國三內容）<br>
+              ② AI 第一輪沒暴雷解答，等你作答完才批改並附變形題<br>
+              ③ 出數學題時加上「先用 Python 驗算」就零出錯！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：EP07 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">進階第三站！設定 GEMINI.md 與第一個 Skill</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">STAGE 3・EP07</span>
+            <h3>不用每次重複交代！打造最懂你的常駐 AI 家教 🧠✨</h3>
+            <p>恭喜破完第二站「課業實戰灣」！下一站「超能力珊瑚礁」第 7 集要教你寫專屬家教備忘錄 <strong>GEMINI.md</strong>，跟一鍵觸發的 <strong>Skill 技能卡</strong>！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🧠 GEMINI.md 常駐規定</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">1. 我是新手，用台灣繁體中文<br>2. 數學先給提示不暴雷<br>3. 多用珍奶或動漫舉例 🧋</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP05_AI家教與錯題本/ep05_動畫預覽.html">◀ 回到 EP05：AI 家教與錯題本</a>
+            <a class="ep-cta-btn primary" href="../EP07_GEMINI設定與第一個Skill/ep07_動畫預覽.html">立刻進入 EP07：GEMINI.md 與 Skill ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：把筆記放進專屬出題機，每一題都精準打中段考範圍！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第二站最後一關第 6 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "考前刷題最怕上網抓到國二、國三才教的超綱難題，寫了半天又考不到！" },
+          { ms: 5000, text: "今天教你把課本重點筆記放進 Antigravity，一秒變出最貼合你進度的專屬出題老師！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：不超綱小考、變形題、聽寫跟素養題，4 種模式隨你點菜！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "AI 出題超好用的一共有四招：第一是照課本筆記出的不超綱小考；第二是錯題換數字重出一次的變形題。" },
+          { ms: 5200, text: "第三是可以幫你對答的國英聽寫，第四是把課本知識編成生活故事的會考素養題！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：出數學題一定要多加一句「先用 Python 驗算答案」！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "如果是出數學題，今天一定要記住這個超級防雷神技：叫 AI 先用 Python 驗算好答案再出題！" },
+          { ms: 5200, text: "因為一般的聊天 AI 像靠心算有時會算錯選項，但 Antigravity 會跑程式驗算，題目保證百分之百正確！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：跟 AI 說「先不要公佈答案」，等自己作答再批改！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "來試試看生物出題！把我們準備的《示範_生物範圍筆記》夾進對話，下指令說先不公佈答案。", fn: ({ later, $ }) => { $("s4U1").style.display = "block"; later(() => { $("s4Q").style.display = "block"; }, 700); } },
+          { ms: 4800, text: "你看它立刻生出三題完全在筆記範圍內的小考，而且乖乖把正解先藏起來等你作答！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：錯一題沒關係，馬上再練一題變形題把死角補起來！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "把答案 1D、2C、3A 送出去之後，AI 立刻批改：前兩題全對，第三題洋蔥表皮細胞沒葉綠體要注意！", fn: ({ later, $ }) => { $("s5A1").style.display = "block"; later(() => { $("s5A2").style.display = "block"; }, 900); } },
+          { ms: 5000, text: "最貼心的是它馬上針對那題陷阱多出一題變形題，這樣段考前死角全部都能補乾淨！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：拿生物筆記做一次專屬小考，完成 4 步拿徽章！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "輪到你開一場專屬小考啦！把 EP06 資料夾裡的生物範圍筆記放進 Antigravity，複製右邊咒語送出。" },
+          { ms: 5200, text: "自己作答、讓它批改並挑戰一題變形題，最後也別忘試試數學出題加 Python 驗算喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：第二站課業實戰灣破關！第 7 集開始升級 AI 超能力！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "太強啦！整座課業實戰灣全部通關！下一集第 7 集就要進入第三站超能力珊瑚礁囉！" },
+          { ms: 4800, text: "要教你寫出最懂你的家教備忘錄 GEMINI.md，不用每次重複交代要求，我們第 7 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep06",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 3) { $("s4U1").style.display = "none"; $("s4Q").style.display = "none"; }
+        if (idx === 4) { $("s5A1").style.display = "none"; $("s5A2").style.display = "none"; }
+      }
+    });
+  </script>
+</body>
+</html>

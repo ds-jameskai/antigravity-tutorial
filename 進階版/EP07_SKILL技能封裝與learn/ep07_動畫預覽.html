@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP07｜/learn 與標準化可攜式 SKILL.md 開發</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP07</span><span>SKILL.md 技能開發</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">把重複成功的經驗封裝成裝備：<span class="hl">標準化 SKILL.md！</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🔄 什麼時候該做成 Skill？</h3>
+            <div class="step-row ok">當你發現某套「5～10 步驟 SOP」（如做週報、轉互動簡報、跑報表驗證）每個禮拜都在重複教 AI 時，就是封裝 Skill 的最佳時機！</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 Progressive Disclosure 漸進式揭露</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">① 平常只把 YAML 裡的 <code>name</code> 與 <code>description</code> 給 AI 看（極省 Token！）</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">② 當你的提問剛好命中 <code>description</code> 情境，AI 才主動打開整份 <code>SKILL.md</code>！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">標準 Skill 資料夾結構：<span class="hl">SKILL.md ＋ scripts/ ＋ references/</span></h2>
+        <div class="split-2">
+          <div class="adv-dark-card" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.86cqw;line-height:1.6;">
+            <div>📁 ~/.gemini/config/skills/weekly-executive-report/</div>
+            <div>├── <strong style="color:#fda4af;">SKILL.md</strong> &nbsp;&nbsp;# 必填！YAML 表頭 + 核心步驟</div>
+            <div>├── <strong style="color:#6ee7b7;">scripts/</strong> &nbsp;&nbsp;# 選填！可執行驗算或轉換腳本</div>
+            <div>├── <strong style="color:#6ee7b7;">references/</strong> # 選填！龐大手冊／Schema 範例</div>
+            <div>└── assets/ &nbsp;&nbsp;&nbsp;&nbsp;# 選填！報表或樣板素材</div>
+          </div>
+          <div class="card-box">
+            <h3>📂 全域 vs 專案 Skill 優先權</h3>
+            <div class="step-row ok">• 放專案 <code>.agents/skills/</code>：可跟團隊進 Git 共用（優先權最高！）</div>
+            <div class="step-row">• 放本機 <code>~/.gemini/config/skills/</code>：你電腦上所有專案都能隨時自動調用！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">觸發準確率的靈魂：<span class="hl">寫好 YAML Frontmatter 的 description！</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>❌ 寫得太隨便（AI 感應不到）</h3>
+            <div class="step-row warn"><code>description: 週報工具。</code>（沒有寫「什麼時候該用」，AI 通常不會自動開啟它！）</div>
+          </div>
+          <div class="card-box">
+            <h3>✅ 黃金寫法（What ＋ When）</h3>
+            <div class="step-row ok">寫清楚「做什麼」與「<strong>Use when the user asks to...</strong>（何時觸發）」，下次你用白話說「幫我產出本週執行週報」就能精準自動啟動！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實操最強捷徑：在輸入框直接打 <span class="hl">`/learn` 提案存成 Skill</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：開啟 / 選單呼叫 /learn</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep07_slash_skills.mp4" poster="../../assets/videos/ep07_slash_skills_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🪄 `/learn` 安全三步流程</h3>
+            <div class="op-step safe"><strong>1. 回顧剛才成功的步驟</strong><br>輸入 <code>/learn</code> 後 AI 會盤點修正與關鍵做法。</div>
+            <div class="op-step"><strong>2. 產出提案卡供你審閱</strong><br>先寫出 <code>learning_proposal.md</code>，<strong>不會偷改任何設定！</strong></div>
+            <div class="op-step"><strong>3. 你點頭同意才寫入</strong><br>確認後寫成標準 <code>SKILL.md</code>（含最後驗證檢查點）。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實操觸發方式：開新對話用 <span class="hl">「純白話」直接觸發，不用打斜線！</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame">
+            <div class="shot-canvas">
+              <img class="shot-img" src="../screenshots/06_active_chat.png" alt="開新對話以自然語言觸發 Skill" />
+              <div class="pin-box blue" style="left:19.6%;top:90.6%;width:52.0%;height:4.8%;">
+                <span class="pin-tag">① 直接講：「幫我出本週 PM 執行週報」就自動載入！</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>📋 《範本_週報標準化Skill》</h3>
+            <div class="op-step safe"><strong>1. Facts Only</strong>（禁腦補）<br><strong>2. Python 算差異</strong><br><strong>3. 套入 Schema 表</strong><br><strong>4. 驗證才存檔</strong></div>
+            <div class="op-step">只要 YAML 的 <code>description</code> 寫好觸發時機，AI 每次都會自動啟動整套 SOP！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP07 實作練習室：<span class="hl">打造並觸發你的第一張標準化 Skill！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 打開《範本_週報標準化Skill/SKILL.md》檢查 YAML 結構<span class="chk-sub">確認具備 lowercase-hyphenated `name` 與含觸發時機的 `description`</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊指令，讓 AI 依規範為你設計一張專屬工作流程 Skill<span class="chk-sub">若長細節較多，要求拆分到 <code>references/</code> 子資料夾</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 體驗在一輪成功任務後輸入 <code>/learn</code> 檢視它的提案審閱機制<span class="chk-sub">確認必須等你點頭同意才會寫入檔案</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 開新對話用純白話自然觸發該 Skill，驗證自我檢查步驟有效！<span class="chk-sub">集滿 4 格解鎖 EP07 徽章</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>⚡ 一鍵複製「客製化標準 Skill 設計」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請參考《範本_週報標準化Skill/SKILL.md》的規範，為我的工作流程設計一份合乎 Antigravity Progressive Disclosure 規範的 SKILL.md 草稿：1.小寫連字號 name；2.清楚寫出 What 與 Use when 觸發條件的 description；3.精簡步驟與 Validation 驗證檢查點（先秀給我審閱，暫不直接寫入全域設定）！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP07 驗收標準對照：</strong><br>
+              ① 開頭具備正確 YAML <code>---</code> 區塊與清楚的 <code>description</code>。<br>
+              ② 主檔精簡，龐大參考資料抽至 <code>references/</code>、腳本抽至 <code>scripts/</code>。<br>
+              ③ 結尾包含可執行的驗證步驟（Validation），並理解 <code>/learn</code> 先提案後寫入機制！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">Plugins 與 MCP 跨系統串接（Gmail / 日曆 / Drive）</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP08</span>
+            <h3>讓 AI 安全的讀信、查日曆衝突，再幫你草擬回覆（Draft First）🧩📅</h3>
+            <p>下一集 Kitty 要教你用 <strong>MCP ＋ Plugins 的安全三段式</strong>，在不誤寄信、不亂改別人行程的前提下打通 Google Workspace 生產力！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🧩 安全外掛三段式</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 只讀掃描衝突 → Draft 草稿預覽<br>✓ 人類確認點頭才寫入或發送</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP06_GEMINI規則分層與預算/ep06_動畫預覽.html">◀ 回到 EP06：GEMINI.md 規則分層</a>
+            <a class="ep-cta-btn primary" href="../EP08_Plugins與MCP安全串接/ep08_動畫預覽.html">立刻進入 EP08：Plugins 與 MCP 串接 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：Progressive Disclosure 讓平常不浪費額度，用到才展開完整技能！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "歡迎來到進階 EP07！如果每週都要叫 AI 照固定 SOP 出週報或整理資料，最適合把經驗打包成標準 SKILL.md！" },
+          { ms: 5400, text: "Skill 採用漸進式揭露設計，平常只載入名稱跟幾行觸發描述，等真正要用時 AI 才會翻開完整步驟喔。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：善用 scripts/ 放腳本、references/ 放厚重參考手冊。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "一個標準的 Skill 資料夾除了 SKILL.md，還能搭配 scripts 放可執行腳本、references 放厚重參考檔案，放在 .agents/skills/ 還能直接跟團隊共用。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：YAML 的 description 決定 AI 能不能自動感應你的需求！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "要讓 Skill 在白話對話中準確觸發，關鍵就是寫清楚 description 的「做什麼」與「何時使用」，下次不用記斜線指令就能自動啟動。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：解決問題後輸入 /learn，AI 會先寫提案請你審核再存檔。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "實務上最快累積技能的方法就是在成功對話後輸入 /learn，AI 會整理一份提案等你點頭才寫入設定，完全不用怕亂改環境。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：打開《範本_週報標準化Skill》看看完整四步驟與驗收設計。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "本集附上了可直接帶走的週報標準化 Skill 範本，裡面還特別加上最後的來源追溯驗證檢查。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：試著幫你自己的工作流設計一張標準 SKILL.md 草稿吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "複製右邊指令，請 AI 為你最常做的任務設計一份標準 SKILL.md 草稿，照左邊四步驟檢查後就能領取徽章囉！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集 EP08 打通 Gmail、Google Calendar 與 MCP 安全串接！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "下一集進階 EP08，我們要讓 Antigravity 透過 Plugins 與 MCP 連接日曆跟信箱，實作零失誤的 Draft First 安全工作流！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep07", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

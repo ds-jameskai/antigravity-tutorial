@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP08｜Plugins 與 MCP 跨系統安全串接</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP08</span><span>Plugins 與 MCP 串接</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">跨系統自動化的秘密武器：<span class="hl">Plugins 外掛 ＋ MCP 標準協定</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🔌 什麼是 MCP 與 Plugin？</h3>
+            <div class="step-row ok"><strong>MCP（Model Context Protocol）</strong>就像 AI 界的萬用 Type-C 接口；<strong>Plugin（外掛）</strong>則是把「MCP 工具＋專屬 Skill＋帳號驗證」打包成一鍵安裝的套件！</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 跨系統串接的唯一鐵律</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">⚠️ 本機檔案寫錯還能還原，<strong>Email 寄出去、日曆邀請發給老闆或客戶卻收不回來！</strong><br>👉 必須嚴格執行 <strong>Draft First（先草稿與清單，後人工核准）</strong>！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實操步驟①：點左側欄「<span class="hl">🧩 外掛</span>」管理與切換工作帳號</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：左側「外掛」市集瀏覽</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep08_plugins_mcp.mp4" poster="../../assets/videos/ep08_plugins_mcp_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>👤 帳號與權限先對齊</h3>
+            <div class="op-step safe"><strong>1. 先確認登入狀態</strong><br>可一鍵查看 <code>gmail</code>、<code>gcalendar</code>、<code>gdrive</code> 與 MCP 套件是否已授權。</div>
+            <div class="op-step"><strong>2. 雙帳號指定明確</strong><br>若同時綁公司（work）與私人帳號，下指令要直接點名用哪個帳號查日曆，絕不混用！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操步驟②：在右側「<span class="hl">總覽 → 外掛</span>」追蹤執行並嚴守 Draft First</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：右側「總覽 → 外掛」追蹤 ＋ 鎖定「🔒 請求審閱」</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/adv_ep08_plugins_overview.mp4" poster="../../assets/videos/adv_ep08_plugins_overview_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🛡️ 安全三段式 SOP</h3>
+            <div class="op-step safe"><strong>1. Read Fast（唯讀掃描）</strong><br>掃描 Gmail 未讀邀約＋查日曆 Free/Busy 衝突時段。</div>
+            <div class="op-step"><strong>2. Draft First（先建草稿）</strong><br>只建立 Gmail 草稿與「待寫入日曆建議表」。</div>
+            <div class="op-step warn"><strong>3. Human Confirm</strong><br>人眼檢查收件人與時間後，才按下允許寫入！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">真實職場串接場景：<span class="hl">從信件＆PDF 邀約到精準排程</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📧 場景舉例：客戶來信改約驗收時間</h3>
+            <div class="step-row">① AI 讀出信件內含「12/22 14:00 宏遠雙倉驗收」<br>② 自動查日曆發現當天 14:00 與「內部週會」撞期！</div>
+          </div>
+          <div class="card-box">
+            <h3>✨ AI 主動給出的高情商方案</h3>
+            <div class="step-row ok">列出「12/22 15:30 備選時段」，同時在 Gmail Draft 寫好禮貌回覆信草稿等你一鍵寄出！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">進階工具擴展：<span class="hl">除 Google 外，還能接什麼 MCP？</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🚀 常用高階外掛／MCP 生態系</h3>
+            <div class="step-row">• <strong>Chrome DevTools MCP</strong>：前端網頁效能（LCP）與 Console 除錯<br>• <strong>Notion / Linear / Figma / Supabase MCP</strong>：專案管理與資料庫整合</div>
+          </div>
+          <div class="card-box">
+            <h3>🛡️ 授權原則一樣通用</h3>
+            <div class="step-row ok">任何 MCP 套件都遵守「<strong>先讀後寫、只裝官方或信任來源、敏感寫入必審閱</strong>」！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP08 實作練習室：<span class="hl">演練 Draft First 安全跨系統工作流！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 打開左側「🧩 外掛」，檢查目前可用的外掛與帳號登入狀態<span class="chk-sub">區分工作帳號與個人帳號（尚未登入也可點擊查看項目）</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊 Draft First 指令（或搭配 EP03 決策日期演練）<span class="chk-sub">確認指令裡包含「檢查衝突＋只建草稿不直接發送」</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 查看《範本_跨系統DraftFirst工作流.md》的三階段卡關點設計<span class="chk-sub">把寫入動作都卡在人類確認點頭之後</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 完成日曆衝突排查與草稿預覽演練，勾滿 4 格拿徽章！<span class="chk-sub">準備好下集第四階段「多子代理並行協作」！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🧩 一鍵複製「安全衝突檢查＋Draft First」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請參考《範本_跨系統DraftFirst工作流.md》的規範：1.讀取我本週行事曆確認空檔（僅唯讀查詢）；2.依據「12/15 Kevin Gateway 交付、12/19 Mina UAT 壓測、12/22 14:00 宏遠驗收」檢查有無時間衝突並列出建議提醒事項清單；3.為我草擬一封給團隊的時程確認信「草稿內容」（嚴禁直接寄出或修改真實日曆，先給清單讓我審閱）！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP08 驗收標準對照：</strong><br>
+              ① AI 在讀取完行事曆或時間表後，先列出衝突檢查與待建立清單，沒有擅自寫入外部系統。<br>
+              ② 回覆信先以草稿（Draft）形式呈現收件人、主旨與內文等你確認。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">第四階段「多代理編排」—— Spec-Driven 與 Subagents！</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">STAGE 4・進階 EP09</span>
+            <h3>先定 Spec 再開發，並派出 3 路子代理並行審稿不爆上下文 🧬✨</h3>
+            <p>下一集進入最終第四階段「多代理編排與治理」！Kitty 要教你用 <strong>Spec-Driven</strong> 打造零返工小工具，並實測同時分派給法務、財務、技術 3 路子代理！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🧬 並行扇出 → 彙整報告</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 法務 / 財務 / 技術三部門實戰文件<br>✓ Subagent 獨立隔離＋交叉核對</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP07_SKILL技能封裝與learn/ep07_動畫預覽.html">◀ 回到 EP07：SKILL.md 技能開發</a>
+            <a class="ep-cta-btn primary" href="../EP09_Spec驅動與多子代理協作/ep09_動畫預覽.html">立刻進入 EP09：Spec 與多子代理協作 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：連到外部 Gmail 和日曆時，嚴格遵守 Draft First 才安全！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "歡迎來到進階 EP08！當你想把 Antigravity 接進 Gmail、Google Calendar 甚至公司外部工具時，Plugins 跟 MCP 就是關鍵橋樑。" },
+          { ms: 5400, text: "最重要的是安全原則：信寄出去跟邀請發出去收不回來，所以一定要堅持 Draft First，先草稿後確認！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：多帳號使用者下指令時，記得指定要用工作帳號還是個人帳號。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "先到左側 Plugins 管理器確認外掛已登入授權；如果你同時綁了工作與私人兩個信箱，指令裡要明確指定用哪一個帳號喔。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：讀取放手跑、寫入卡在人類審閱，效率跟安全同時拿滿分。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "三段式工作法：讓 AI 先唯讀查衝突、接著整理清單跟信件草稿，最後由你親自檢查完再決定送出。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：客戶臨時改期也能一秒比對撞期並準備好高情商回覆草稿！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "像是客戶來信約驗收，AI 讀信後馬上查出原本兩點有內部週會，就能主動列出三點半的備選方案並幫你擬好回覆草稿。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：除了 Google，開發除錯還能接 Chrome DevTools 或 Notion 等 MCP。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "同樣的 MCP 接口觀念也適用 Chrome DevTools、Notion 或資料庫外掛，核心永遠是先讀再寫、只信任官方套件。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：照右邊指令實測一次 Draft First 排程與草稿演練吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "現在複製右邊指令試跑一次時程確認與草稿流程，確認它沒有擅自寄出或改動日曆，完成四步驟勾選就過關囉！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集進入第四階段！學會 Spec-Driven 與多子代理並行協作！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "下一集進入最終第四階段 EP09！Kitty 要帶你用 Spec-Driven 寫出零返工工具，並派出三路子代理分身同時審查三份部門報告！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep08", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

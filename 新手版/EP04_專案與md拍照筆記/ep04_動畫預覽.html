@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP04｜打造個人數位書包：專案怎麼分？.md 怎麼看？考卷・課文・錄音大整理！</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .tree-dark {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #1e293b; color: #f8fafc; border-radius: 0.95cqw;
+      padding: 0.78cqw 1cqw; font-size: 0.82cqw; line-height: 1.52;
+    }
+    .tree-dark .hl-y { color: #ffd166; font-weight: 800; }
+    .tree-dark .hl-g { color: #6ee7b7; font-weight: 800; }
+    .md-src {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #1e293b; color: #e2e8f0; border-radius: 0.85cqw;
+      padding: 0.7cqw 0.9cqw; font-size: 0.82cqw; line-height: 1.5;
+    }
+    .md-src .k { color: #ffd166; font-weight: 800; }
+    .res-grid-3 { width: 94%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+    .res-box {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.25cqw;
+      padding: 1cqw 1.1cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.45cqw;
+    }
+    .res-box h3 { margin: 0; font-size: 1.12cqw; color: var(--teal-dark); }
+    .audio-demo-bar {
+      background: #f0fbfa; border: 2px solid var(--teal); border-radius: 0.95cqw;
+      padding: 0.65cqw 0.9cqw; display: flex; align-items: center; justify-content: space-between; gap: 0.8cqw;
+    }
+    .audio-demo-bar audio { height: 2.3cqw; width: 58%; }
+
+    /* 第 3 幕：1:1 右側檔案面板模擬器（Preview / Raw + 資料夾展開 + HTML 對照） */
+    .rf-layout {
+      width: 96%; display: grid; grid-template-columns: 1.48fr 1fr;
+      gap: 1.05cqw; align-items: stretch; max-height: 31.2cqw;
+    }
+    .rf-win {
+      background: #ffffff; border: 2px solid #cbd5e1; border-radius: 1cqw;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      overflow: hidden; min-height: 0;
+    }
+    .rf-tabs {
+      background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      padding: 0.34cqw 0.6cqw; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.76cqw; gap: 0.4cqw;
+    }
+    .rf-tab-group { display: flex; align-items: center; gap: 0.32cqw; flex-wrap: nowrap; }
+    .rf-tab {
+      display: inline-flex; align-items: center; gap: 0.3cqw;
+      padding: 0.24cqw 0.62cqw; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; color: #64748b; font-weight: 700; cursor: pointer; font-size: 0.75cqw;
+    }
+    .rf-tab.active {
+      background: #ffffff; color: #0f172a; border-color: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .rf-tab-plus {
+      color: #64748b; font-weight: 700; padding: 0.16cqw 0.48cqw; border-radius: 999px;
+      background: #eef2f6; font-size: 0.72cqw;
+    }
+    .rf-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5cqw;
+      padding: 0.36cqw 0.72cqw; border-bottom: 1px solid #f1f5f9; background: #fff;
+      font-size: 0.75cqw; color: #64748b;
+    }
+    .rf-crumb { font-weight: 600; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rf-toggle {
+      display: inline-flex; align-items: center; background: #f1f5f9;
+      padding: 0.14cqw; border-radius: 0.48cqw; gap: 0.14cqw; flex-shrink: 0;
+    }
+    .rf-tbtn {
+      border: none; background: transparent; color: #475569; font-size: 0.74cqw;
+      font-weight: 800; padding: 0.18cqw 0.56cqw; border-radius: 0.38cqw; cursor: pointer;
+    }
+    .rf-tbtn.active {
+      background: #ffffff; color: var(--teal-dark); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .rf-html-pill {
+      display: none; background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;
+      padding: 0.16cqw 0.55cqw; border-radius: 999px; font-size: 0.72cqw; font-weight: 800;
+    }
+    .rf-body {
+      flex: 1; display: grid; grid-template-columns: 1fr 12.6cqw;
+      min-height: 0; overflow: hidden;
+    }
+    .rf-view {
+      padding: 0.68cqw 0.85cqw; overflow-y: auto; text-align: left; background: #ffffff;
+    }
+    .rf-preview-h { margin: 0 0 0.32cqw; font-size: 1.02cqw; color: #0f172a; font-weight: 800; }
+    .rf-preview-note {
+      background: #f0fdf4; border-left: 3px solid #22c55e; padding: 0.34cqw 0.55cqw;
+      font-size: 0.78cqw; color: #166534; border-radius: 0.35cqw; margin-bottom: 0.45cqw; font-weight: 600;
+    }
+    .rf-preview-tbl {
+      width: 100%; border-collapse: collapse; font-size: 0.76cqw; margin-bottom: 0.42cqw;
+    }
+    .rf-preview-tbl th, .rf-preview-tbl td {
+      border: 1px solid #e2e8f0; padding: 0.28cqw 0.45cqw; text-align: left;
+    }
+    .rf-preview-tbl th { background: #f8fafc; color: #334155; font-weight: 800; }
+    .rf-raw-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #1e293b; color: #e2e8f0; border-radius: 0.65cqw;
+      padding: 0.62cqw 0.78cqw; font-size: 0.76cqw; line-height: 1.5;
+    }
+    .rf-raw-box .k { color: #ffd166; font-weight: 800; }
+    .rf-raw-box .t { color: #7dd3fc; }
+    .rf-tree {
+      border-left: 1px solid #e2e8f0; background: #fafbfc;
+      padding: 0.48cqw 0.46cqw; display: flex; flex-direction: column; gap: 0.24cqw;
+      font-size: 0.72cqw; overflow-y: auto; text-align: left;
+    }
+    .rf-tree-head {
+      font-weight: 800; color: #64748b; padding: 0.14cqw 0.28cqw; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rf-tree-item {
+      padding: 0.22cqw 0.36cqw; border-radius: 0.38cqw; color: #334155; font-weight: 600;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rf-tree-item:hover { background: #eef2f6; }
+    .rf-tree-item.active { background: #e8f8f7; color: var(--teal-dark); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP04</span>
+      <span>專案分類・看懂 .md・考卷課文錄音</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕：放學後真實痛點 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">第二站旗艦課！<span class="hl">放學後的考卷、課文、錄音怎麼整理最聰明？</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😵 新手最常遇到的 3 大混亂</h3>
+            <div class="pill-list">
+              <div class="step-row warn">📄 發下來的<strong>考卷</strong>、老師畫線的<strong>重要課文</strong>、還有<strong>上課重點錄音</strong>全散在手機跟書包</div>
+              <div class="step-row warn">🗂️ 不知道 Antigravity 的<strong>專案跟資料夾到底怎麼分</strong>才不會亂</div>
+              <div class="step-row warn">❓ AI 做好的 <strong><code>.md</code> 筆記點開全是 <code>#</code> 純文字</strong>，不知道怎麼看漂亮排版！</div>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>🎒 今天一次幫你建立整學期神級系統！</h3>
+            <div class="pill-list">
+              <div class="step-row ok">1️⃣ 學會<strong>「1 學期 1 大專案 ＋ 00_待整理收件匣」</strong>黃金分類法</div>
+              <div class="step-row ok">2️⃣ 學會 3 招看漂亮 <strong><code>.md</code> 手帳排版</strong>（右側 Preview＋對話框＋轉 HTML）</div>
+              <div class="step-row ok">3️⃣ 課文拍照、紅筆考卷、上課重點錄音，一鍵讓 AI 整理歸位！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：專案怎麼分？資料夾怎麼分？ -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">黃金架構：<span class="hl">專案怎麼分？資料夾怎麼分？</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：切換專案資料夾與 @ 提及檔案</span>
+            <video class="live-vid-player" src="../../assets/videos/ep02_workspace_context.mp4" poster="../../assets/videos/ep02_workspace_context_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🏠 專案怎麼分？跟著影片這樣點！</h3>
+            <div class="step-row ok">✅ 1 個學期只建 1 個大專案（例：<code>我的學習基地</code>），段考跨科複習 AI 一次全看得到！</div>
+            <div class="step-row">💡 點輸入框上方的資料夾就能切換專案，點「＋ → @ 提及」可精準指定某一科筆記。</div>
+            <div class="step-row">📂 裡面放 <code>00_收件匣</code>、<code>01_各科筆記</code>、<code>02_錯題本</code> 三個資料夾最整齊！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：右側檔案面板操作＆.md Preview/Raw vs .html -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">右側檔案操作＆必看！<span class="hl">.md 一鍵 Preview vs .html 怎麼開？</span></h2>
+        <div class="rf-layout">
+          <div class="rf-win" id="ep4RfWin">
+            <div class="rf-tabs">
+              <div class="rf-tab-group">
+                <button class="rf-tab active" id="rfTabMd" onclick="setRfDemo('md', 'preview')">Ⓜ️ 生物細胞筆記.md ×</button>
+                <button class="rf-tab" id="rfTabHtml" onclick="setRfDemo('html', 'raw')">〈/〉 單字遊戲.html</button>
+                <span class="rf-tab-plus" title="可按 ＋ 或 Open File 開多分頁">＋ Open File</span>
+              </div>
+              <span style="color:#94a3b8;font-weight:700;">⛶ ◫</span>
+            </div>
+            <div class="rf-toolbar">
+              <div class="rf-crumb" id="rfCrumb">我的學習基地 › 01_生物 › 生物細胞筆記.md</div>
+              <div class="rf-toggle" id="rfToggleWrap">
+                <button class="rf-tbtn active" id="rfBtnPreview" onclick="setRfDemo('md', 'preview')">Preview</button>
+                <button class="rf-tbtn" id="rfBtnRaw" onclick="setRfDemo('md', 'raw')">Raw</button>
+              </div>
+              <span class="rf-html-pill" id="rfHtmlPill">⚠️ .html 只顯示原始碼，請用瀏覽器開</span>
+            </div>
+            <div class="rf-body">
+              <div class="rf-view" id="rfViewContent"></div>
+              <div class="rf-tree">
+                <div class="rf-tree-head" onclick="toggleRfFolder()"><span>資料夾 ⌄</span><span>↻</span></div>
+                <div class="rf-tree-item" onclick="toggleRfFolder()">📁 我的學習基地</div>
+                <div id="rfTreeList" style="padding-left:0.55cqw;display:flex;flex-direction:column;gap:0.18cqw;">
+                  <div class="rf-tree-item" style="color:#64748b;cursor:default;">📁 00_待整理收件匣</div>
+                  <div class="rf-tree-item active" id="rfNodeMd" onclick="setRfDemo('md', 'preview')">Ⓜ️ 生物細胞筆記.md</div>
+                  <div class="rf-tree-item" id="rfNodeMath" onclick="setRfDemo('math', 'preview')">Ⓜ️ 數學錯題本.md</div>
+                  <div class="rf-tree-item" id="rfNodeHtml" onclick="setRfDemo('html', 'raw')">〈/〉 單字遊戲.html</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box" style="gap:0.46cqw;padding:0.95cqw 1.1cqw;max-height:31.2cqw;overflow-y:auto;">
+            <h3>📂 右側檔案 3 步操作法（點左圖可試玩！）</h3>
+            <div class="step-row ok" style="font-size:0.84cqw;"><strong>① 開右側工作區：</strong>按右上 <strong><code>◫ 切換側邊面板（⇧⌘B）</code> → <code>Open File</code></strong>（或總覽 → 檔案），展開右側「資料夾」，還能按 <strong><code>＋</code></strong> 開多分頁對照。</div>
+            <div class="step-row ok" style="font-size:0.84cqw;"><strong>② 點 <code>.md</code> → 上方切 <code>Preview / Raw</code>：</strong>按 <strong><code>Preview</code></strong> 一秒看漂亮表格與排版；按 <strong><code>Raw</code></strong> 才會看到 <code>#</code>、<code>**</code> 原始碼！</div>
+            <div class="step-row warn" style="font-size:0.84cqw;"><strong>③ 點 <code>.html</code> 只有程式碼：</strong>想看發音遊戲或互動簡報，請在 Finder 點兩下用 <strong>Chrome／Safari</strong> 開（或叫 AI 幫你用瀏覽器開）！</div>
+            <div class="step-row" style="font-size:0.84cqw;"><strong>④ 想印彩色 PDF：</strong>平常筆記一律用 <code>.md</code>，考前再請 AI 轉成馬卡龍 <code>.html</code> → 瀏覽器按 <code>⌘P</code> 存 PDF！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：放學回家 3 秒丟進收件匣（AirDrop） -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">放學回家 SOP：<span class="hl">手機拍照＆錄音 → AirDrop 丟進「00_收件匣」！</span></h2>
+        <div class="res-grid-3">
+          <div class="res-box">
+            <div style="font-size:2.1cqw;">📱</div>
+            <h3>1. 手機拍好＆錄好</h3>
+            <div class="step-row">• 拍老師畫線的<strong>重要課文／黑板</strong><br>• 拍發下來的<strong>隨堂考卷</strong><br>• 用「語音備忘錄」錄下<strong>考前重點</strong></div>
+          </div>
+          <div class="res-box">
+            <div style="font-size:2.1cqw;">📡</div>
+            <h3>2. AirDrop 一秒傳 Mac</h3>
+            <div class="step-row">在 iPhone 選好照片與錄音 → 按<strong>「分享 ⬆ → AirDrop → 你的 Mac」</strong>，全部自動進下載項目！</div>
+          </div>
+          <div class="res-box">
+            <div style="font-size:2.1cqw;">📥</div>
+            <h3>3. 先全丟進 00_收件匣</h3>
+            <div class="step-row ok">平日不用自己慢慢分科改檔名！先丟進 <code>00_待整理收件匣</code>，再叫 AI 一次幫你轉成筆記＋歸位！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：素材①重要課文 ＆ 素材②下課考卷 怎麼叫 AI 整理？ -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰秘訣①＆②：<span class="hl">重要課文拍照 vs 發下來的考卷拍照！</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📖 素材①：重要課文／黑板板書拍照</h3>
+            <div class="step-row">範例檔：<code>2_國文重要課文_雅量重點畫線.svg</code></div>
+            <div class="step-row ok"><strong>🪄 這樣問 AI 最有用：</strong><br>「請讀這張課文照片，特別抓出<strong>老師紅筆畫線處</strong>，整理成：① 主旨大意、② 必考修辭與生難字注釋表、③ 3 題隨堂測驗，存進 <code>01_國文/</code>！」</div>
+          </div>
+
+          <div class="card-box warm">
+            <h3>📝 素材②：下課發下來的考卷拍照（超神！）</h3>
+            <div class="step-row">範例檔：<code>3_數學隨堂考卷_紅筆錯題拍攝.svg</code>（75 分）</div>
+            <div class="step-row ok"><strong>🪄 這樣問 AI 最聰明：</strong><br>「這是我考完的數學考卷，<strong>答對打勾的不用抄！請只挑出我被打叉扣分的錯題</strong>，幫我列進錯題整理表，並先給提示讓我自己重算一次！」</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：素材③ 上課重點錄音 / 放學口述語音 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">實戰秘訣③：<span class="hl">上課重點錄音／放學口述語音</span>也能自動變筆記！</h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🎙️ 試聽看看我們準備的示範錄音檔！</h3>
+            <div class="audio-demo-bar">
+              <span style="font-size:0.86cqw;font-weight:800;color:var(--teal-dark);">🔊 地理重點錄音.mp3</span>
+              <audio controls preload="none" src="示範_放學收件匣素材包/4_地理老師考前重點錄音.mp3"></audio>
+            </div>
+            <div class="step-row">💡 <strong>小禮貌提醒：</strong>在學校課堂錄音記得先徵求老師同意喔！也很推薦<strong>下課或放學自己拿手機錄 30 秒「今天老師說必考的 3 件事」</strong>，記憶效果超強！</div>
+          </div>
+
+          <div class="card-box warm">
+            <h3>🪄 怎麼把錄音交給 Antigravity？</h3>
+            <div class="step-row ok">1. 點輸入框左下角 <strong>「＋ → 📎 檔案」</strong> 選入 <code>.mp3</code> 或 <code>.m4a</code> 錄音檔（或按右下 <code>🎤</code> 直接講給它聽）！</div>
+            <div class="step-row ok">2. 跟 AI 說：<strong>「請聽這段錄音，幫我把口語贅字拿掉，抓出老師強調段考必考的 3 個重點，做成表格存進地理資料夾！」</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：1:1 Antigravity 實戰把收件匣 4 種素材一次整理歸位！ -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">1:1 實戰演示：<span class="hl">一句話把收件匣 4 種素材全部轉成筆記歸位！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 清空放學收件匣</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">清空放學收件匣</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s7U" style="display:none;">請幫我讀取《示範_放學收件匣素材包》裡的筆記圖、課文圖、考卷圖與地理錄音檔，分別整理成重點 .md 筆記並按科目分類！</div>
+                <div class="msg-ai" id="s7A" style="display:none;">
+                  🎒 <strong>4 份放學素材全部整理完成！</strong><br>
+                  • 🌿 <code>生物_細胞重點筆記.md</code>（動植物細胞比較表＋洋蔥陷阱）<br>
+                  • 📖 <code>國文_雅量課文重點.md</code>（紅筆明喻修辭＋哄堂大笑／裨益注釋）<br>
+                  • 📐 <code>數學_考卷錯題訂正.md</code>（只抓出第 2、4 題負號與去括號錯題，先附提示！）<br>
+                  • 🌍 <code>地理_水資源錄音重點.md</code>（聽完 MP3 整理出 2500mm 雨量與三大地形！）
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area" id="s7Typed"></div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send" id="s7Send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill">📁 示範_放學收件匣素材包 (4)</div>
+                <div class="ov-file-pill" id="s7Out" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">✨ 已產出 4 科 .md 筆記！</div>
+              </div>
+            </aside>
+          </div>
+          <div class="review-modal" id="s7Modal">
+            <h4>🔒 請求審閱｜AI 想建立 4 份各科重點筆記</h4>
+            <div class="review-list">📄 新增國文、數學、生物、地理 4 份 <code>.md</code> 重點檔<br>🛡️ 原本的照片與錄音母檔全部保留不刪除！</div>
+            <div class="review-actions"><button class="btn-deny">拒絕</button><button class="btn-allow" id="s7Allow">✓ 允許執行</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 幕：4 步驟互動練習室（附 4 合 1 素材包＋閱讀器按鈕） -->
+      <section class="scene" data-scene="7">
+        <h2 class="scene-title">輪到你體驗清空收件匣！<span class="hl">4 種真實素材都幫你準備好了</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 打開《示範_放學收件匣素材包》看看 4 種檔案<span class="chk-sub">在 EP04 資料夾裡有：生物筆記圖、國文雅量課文圖、數學 75 分考卷圖、地理重點錄音.mp3！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 在 Antigravity 把整個素材包資料夾交給 AI<span class="chk-sub">點左下「＋ → 📁 資料夾」選入 示範_放學收件匣素材包（也可先建好自己的學期專案！）</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 複製右邊咒語送出，審閱按「✓ 允許執行」<span class="chk-sub">看 AI 一口氣讀懂圖片＋聽完 MP3 錄音產出 4 科 .md 筆記！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 請 AI 把做好的 <code>.md</code> 重點排版印出來驗收！<span class="chk-sub">請 AI 直接在對話框印出比較表、或轉成漂亮 HTML 網頁對照標準答案！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「清空放學收件匣（圖＋考卷＋錄音）」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請幫我整理《示範_放學收件匣素材包》裡的 4 個學習檔案：1.生物筆記圖整理成比較表與陷阱提醒；2.國文雅量課文圖抓出紅筆修辭與注釋；3.數學考卷圖只挑出被打叉的錯題列成訂正表（先給提示不暴雷解答）；4.聽完地理錄音 MP3 整理成三大重點，分別存成 4 份清楚的 .md 筆記！</div>
+              <div class="bench-btn-row" style="margin-top:0.5cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 100 分標準答案核對：</strong><br>
+              • <strong>生物</strong>：有細胞壁/葉綠體表格＋洋蔥無葉綠體陷阱<br>
+              • <strong>國文</strong>：抓出棋盤/稿紙/綠豆糕「明喻」＋哄堂大笑、裨益注釋<br>
+              • <strong>數學考卷</strong>：只挑出第 2 題 <code>-3²=-9</code> 與第 4 題去括號變號錯題！<br>
+              • <strong>地理錄音</strong>：抓出雨量 2500mm、70% 山丘、嘉南平原最大！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 9 幕：EP05 預告 -->
+      <section class="scene" data-scene="8">
+        <h2 class="scene-title">下集預告：<span class="hl">段考救星！AI 家教模式與專屬「錯題本」</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP05</span>
+            <h3>數學寫錯不抄解答，讓 AI 提示你自己算出來！🩺✨</h3>
+            <p>下一集漢頓小老師要教你 Mac 超神截圖鍵 <strong>⌘+Shift+4</strong>，還有家教必勝咒語：「先不要給答案，提示我哪裡卡住就好！」想通後一秒存進專屬錯題本！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--coral-deep);margin-bottom:0.45cqw;">📐 3(x - 2) = 2x + 5</div>
+            <div class="step-row warn" style="font-size:0.84cqw;margin-bottom:0.4cqw;">我的錯算：3x - 2 = ... ❓</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">🐟 提示：檢查 3 × (-2) 的分配律喔！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP03_英文單字發音遊戲/ep03_動畫預覽.html">◀ 回到 EP03：英文發音小遊戲</a>
+            <a class="ep-cta-btn primary" href="../EP05_AI家教與錯題本/ep05_動畫預覽.html">立刻進入 EP05：AI 家教與錯題本 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：今天一次學會專案分類、怎麼看 .md，還有整理考卷課文跟錄音！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第二站旗艦課第 4 集，我是醜魚漢頓小老師！" },
+          { ms: 5600, text: "每天學習完都有發下來的考卷、老師畫線的重要課文，還有重點錄音，到底專案跟資料夾怎麼分才不會亂？" },
+          { ms: 5200, text: "還有很多人問：AI 寫好的 .md 筆記點開都是純文字井字號，要怎麼看漂亮排版？這集一次全部教會你！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：1 個學期建 1 個大專案＋加一個「00_待整理收件匣」最不容易亂！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "先記住專案黃金分法：一個學期只要建一個大專案，例如叫「我的學習基地」，除非做獨立科展才另外開新專案！" },
+          { ms: 5600, text: "因為所有科目放在同一個專案裡，段考前才能叫 AI 一次跨科幫你整理總複習！" },
+          { ms: 5800, text: "資料夾最推薦在最上面放一個「00_待整理收件匣」，平日放學累了先把照片錄音全丟進去，下面再依序排國、英、數、生、社！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：右側點開 .md 只要按上方 Preview 就能一秒看漂亮排版，也能轉 HTML 印 PDF！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "那 .md 筆記檔要怎麼看呢？因為 .md 本質是永遠不壞掉的純文字檔，切到 Raw 原始碼模式才會看到井字號跟星號。", fn: () => setRfDemo("md", "raw") },
+          { ms: 5800, text: "最快的第一招：按右上側邊面板點 Open File，展開右側資料夾點開 .md，再按上方 Preview 按鈕就能一秒看漂亮排版，也能點加號開多分頁對照！", fn: () => setRfDemo("md", "preview") },
+          { ms: 5400, text: "第三招更美，需要印出來或上台展示時，對 AI 說「幫我轉成馬卡龍 HTML 網頁並用瀏覽器打開」，按 Command 加 P 就能存成 PDF 喔！", fn: () => setRfDemo("md", "preview") }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：手機拍好考卷課文＋錄音 → AirDrop → 丟進 00_待整理收件匣！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "每天放學回家只要花 10 秒鐘：把 iPhone 拍的課文、考卷跟語音備忘錄，用 AirDrop 傳進電腦。" },
+          { ms: 5000, text: "全部先丟進「00_待整理收件匣」，接著就可以呼叫 AI 一口氣幫你整理成各科重點筆記！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：拍考卷時記得跟 AI 說「答對的不用抄，只挑出紅筆錯題！」",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "拍重要課文像國文《雅量》時，可以請 AI 特別抓出老師紅筆畫線的譬喻修辭跟注釋做成表格。" },
+          { ms: 5600, text: "拍發下來的考卷更聰明！告訴它「答對打勾的不用抄，只挑出我被打叉扣分的錯題，並先給提示讓我重算」！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：點左邊播放器可以聽聽看我們準備的「地理考前重點錄音.mp3」喔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "連聲音檔 AI 也聽得懂喔！如果在學校經老師同意錄下考前重點，或是放學自己拿手機錄 30 秒上課心得。" },
+          { ms: 5400, text: "點左下角加號把 MP3 錄音檔傳給 AI，它就會自動幫你把口語贅字拿掉，抓出必考重點寫成條列筆記！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：一句話把收件匣裡的筆記、課文、考卷、錄音 4 份素材一次搞定！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "看實戰演示！把整個收件匣素材包交給 AI，送出整理指令。", fn: ({ later, $ }) => {
+            const txt = "請幫我把收件匣裡的生物筆記、國文課文、數學考卷與地理錄音，整理成 4 份各科重點 .md！";
+            let i = 0;
+            const t = () => {
+              $("s7Typed").textContent = txt.slice(0, i);
+              i += 3;
+              if (i <= txt.length + 2) later(t, 34);
+              else { $("s7Send").classList.add("pressed"); later(() => { $("s7Typed").textContent = ""; $("s7Send").classList.remove("pressed"); $("s7U").style.display = "block"; }, 260); }
+            };
+            t();
+          } },
+          { ms: 5600, text: "審閱確認不會刪掉原本的照片跟錄音後按允許，國文、數學、生物、地理四份精華筆記瞬間誕生！", fn: ({ later, $ }) => { $("s7U").style.display = "block"; $("s7Modal").classList.add("show"); $("s7Allow").classList.add("pulse"); later(() => { $("s7Modal").classList.remove("show"); $("s7A").style.display = "block"; $("s7Out").style.display = "block"; }, 2100); } }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：4 種真實素材（連地理錄音 MP3！）都在 EP04 資料夾等你試玩！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "輪到你動手試試看囉！我們在 EP04 裡準備了《示範_放學收件匣素材包》，裡面真的有課文圖、75 分考卷跟地理錄音 MP3！" },
+          { ms: 5400, text: "照左邊 4 步交給 AI 整理完，請它幫你排版印出來並對照右邊標準答案，集滿 4 勾就能領取徽章囉！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：下一集專攻數學錯題診所，學會 Mac 超神截圖快捷鍵！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "學會整理放學收件匣跟看 .md 筆記，你的數位書包已經超強了！下一集第 5 集要帶你專攻「AI 家教與錯題本」！" },
+          { ms: 4600, text: "我們第 5 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep04",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 2) {
+          setRfDemo("md", "preview");
+        }
+        if (idx === 6) {
+          $("s7Typed").textContent = "";
+          $("s7Send").classList.remove("pressed");
+          $("s7U").style.display = "none";
+          $("s7A").style.display = "none";
+          $("s7Modal").classList.remove("show");
+          $("s7Allow").classList.remove("pulse");
+          $("s7Out").style.display = "none";
+        }
+      }
+    });
+
+    function toggleRfFolder() {
+      const list = document.getElementById("rfTreeList");
+      if (list) list.style.display = list.style.display === "none" ? "flex" : "none";
+    }
+
+    function setRfDemo(fileKey, mode) {
+      const crumb = document.getElementById("rfCrumb");
+      const toggleWrap = document.getElementById("rfToggleWrap");
+      const htmlPill = document.getElementById("rfHtmlPill");
+      const view = document.getElementById("rfViewContent");
+      const btnP = document.getElementById("rfBtnPreview");
+      const btnR = document.getElementById("rfBtnRaw");
+      const tabMd = document.getElementById("rfTabMd");
+      const tabHtml = document.getElementById("rfTabHtml");
+      const nMd = document.getElementById("rfNodeMd");
+      const nMath = document.getElementById("rfNodeMath");
+      const nHtml = document.getElementById("rfNodeHtml");
+      if (!view) return;
+
+      [tabMd, tabHtml].forEach((t) => t && t.classList.remove("active"));
+      [nMd, nMath, nHtml].forEach((n) => n && n.classList.remove("active"));
+
+      if (fileKey === "html") {
+        if (tabHtml) tabHtml.classList.add("active");
+        if (nHtml) nHtml.classList.add("active");
+        crumb.textContent = "我的學習基地 › 03_英文 › 單字遊戲.html";
+        toggleWrap.style.display = "none";
+        htmlPill.style.display = "inline-block";
+        view.innerHTML = `
+          <div class="rf-raw-box">
+            <span class="t">&lt;!doctype html&gt;</span><br>
+            <span class="t">&lt;html lang="zh-Hant"&gt;</span><br>
+            &nbsp;&nbsp;<span class="t">&lt;h2&gt;</span>🐟 Unit 1 單字闖關遊戲<span class="t">&lt;/h2&gt;</span><br>
+            &nbsp;&nbsp;<span class="t">&lt;button id="btnSpeak"&gt;</span>🔊 唸出英文發音<span class="t">&lt;/button&gt;</span><br>
+            &nbsp;&nbsp;<span class="k">// 💡 .html 在右側只顯示程式碼！</span><br>
+            &nbsp;&nbsp;<span class="k">// 👉 請在 Finder 點兩下用 Chrome / Safari 開啟試玩！</span><br>
+            <span class="t">&lt;/html&gt;</span>
+          </div>`;
+        return;
+      }
+
+      toggleWrap.style.display = "inline-flex";
+      htmlPill.style.display = "none";
+      btnP.classList.toggle("active", mode !== "raw");
+      btnR.classList.toggle("active", mode === "raw");
+      if (btnP && btnR) {
+        btnP.onclick = () => setRfDemo(fileKey, "preview");
+        btnR.onclick = () => setRfDemo(fileKey, "raw");
+      }
+
+      if (fileKey === "math") {
+        if (nMath) nMath.classList.add("active");
+        if (tabMd) { tabMd.classList.add("active"); tabMd.textContent = "Ⓜ️ 數學錯題本.md ×"; }
+        crumb.textContent = "我的學習基地 › 02_錯題本 › 數學錯題本.md";
+        if (mode === "raw") {
+          view.innerHTML = `<div class="rf-raw-box"><span class="k">#</span> 數學錯題本（一元一次方程式）<br><br><span class="k">-</span> <span class="k">**錯因**</span>：<code>3(x - 2)</code> 漏乘 <code>-2</code><br><span class="k">&gt;</span> 檢查公式：分配律兩項都要乘！</div>`;
+        } else {
+          view.innerHTML = `
+            <div class="rf-preview-h">📐 數學錯題本（一元一次方程式）</div>
+            <div class="rf-preview-note">⚠️ 錯因警示：展開 3(x - 2) 時漏乘常數項 -2，正解為 3x - 6！</div>
+            <table class="rf-preview-tbl">
+              <tr><th>題號</th><th>易錯陷阱</th><th>下次檢查口訣</th></tr>
+              <tr><td>第 1 題</td><td>去括號漏乘負號</td><td>先圈括號外係數再乘兩項</td></tr>
+            </table>`;
+        }
+        return;
+      }
+
+      if (tabMd) { tabMd.classList.add("active"); tabMd.textContent = "Ⓜ️ 生物細胞筆記.md ×"; }
+      if (nMd) nMd.classList.add("active");
+      crumb.textContent = "我的學習基地 › 01_生物 › 生物細胞筆記.md";
+      if (mode === "raw") {
+        view.innerHTML = `
+          <div class="rf-raw-box">
+            <span class="k">#</span> 🧬 新手物｜動植物細胞比較<br><br>
+            | 構造名稱 | 動物細胞 | 植物細胞 |<br>
+            | :--- | :---: | :---: |<br>
+            | <span class="k">**細胞壁**</span> | ❌ 無 | ✅ 有（保護支持） |<br>
+            | <span class="k">**葉綠體**</span> | ❌ 無 | ✅ 有（光合作用） |<br><br>
+            <span class="k">&gt;</span> 陷阱提醒：洋蔥表皮細胞沒有葉綠體！
+          </div>`;
+      } else {
+        view.innerHTML = `
+          <div class="rf-preview-h">🧬 新手物｜動植物細胞比較</div>
+          <table class="rf-preview-tbl">
+            <tr><th>構造名稱</th><th>動物細胞</th><th>植物細胞</th></tr>
+            <tr><td><strong>細胞壁</strong></td><td>❌ 無</td><td>✅ 有（保護與支持）</td></tr>
+            <tr><td><strong>葉綠體</strong></td><td>❌ 無</td><td>✅ 有（行光合作用）</td></tr>
+          </table>
+          <div class="rf-preview-note">💡 必考陷阱：洋蔥表皮細胞（無葉綠體）≠ 保衛細胞（有葉綠體）！</div>`;
+      }
+    }
+
+    setRfDemo("md", "preview");
+  </script>
+</body>
+</html>

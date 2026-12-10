@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP04｜Excel/Sheets 資料處理、API 地端 Diff 與互動 BI 看板</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+  <style>
+    .diff-box {
+      background: #0f172a; color: #f8fafc; border-radius: 1cqw; padding: 0.9cqw 1.1cqw;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82cqw; line-height: 1.55;
+      border: 2px solid #334155; display: flex; flex-direction: column; gap: 0.35cqw;
+    }
+    .d-del { background: rgba(239, 68, 68, 0.22); color: #fecaca; padding: 0.25cqw 0.55cqw; border-radius: 0.45cqw; }
+    .d-add { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; padding: 0.25cqw 0.55cqw; border-radius: 0.45cqw; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP04</span><span>資料 Diff 與 BI 看板</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">打破迷思：<span class="hl">為什麼不能直接問 AI「這兩份報表改了什麼」？</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>⚠️ 讓 AI 肉眼硬算的兩大風險</h3>
+            <div class="step-row warn">1. 幾百列數字放進 Context，AI 用「文字接龍」算加減很容易漏列或算錯尾數！</div>
+            <div class="step-row warn">2. 雲端試算表 API（例如 Google Sheets API）通常只給整份最新 JSON，<strong>不會直接告訴你哪一格變了！</strong></div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 正確工程解法：AI 寫腳本 ＋ 地端程式計算</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">① 用 <strong>Python 地端腳本</strong> 讀取兩版資料做精準 Snapshot Diff（100% 零算術誤差）</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">② 再讓 AI 把算好的乾淨 JSON 渲染成<strong>單檔互動 BI 儀表板 HTML</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">Google API 真相：<span class="hl">抓完整快照 → 在地端做 Diff 比對！</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>☁️ 雲端 API 能做的 vs 不能做的</h3>
+            <div class="step-row">• <code>Drive API revisions</code> 雖有版本紀錄編號，但常無法直接吐出「B4 儲存格從 38000 改成 36000」。</div>
+            <div class="step-row ok">• <strong>標準解法</strong>：定時呼叫 API 抓取整份資料存為地端快照（<code>V1</code>、<code>V2</code>），用程式自動比對主鍵（如 SKU）！</div>
+          </div>
+          <div class="diff-box">
+            <div style="color:#fda4af;font-weight:800;">🔍 地端 Snapshot Diff 輸出範例：</div>
+            <div class="d-del">- [SKU-102] 單價: 38,000 | 10月金額: 304,000</div>
+            <div class="d-add">+ [SKU-102] 單價: 36,000 (-5.3%) | 11月金額: 396,000 (+30.3%)</div>
+            <div class="d-del">- [SKU-105] 冷鏈溫濕度感測器：11月無出貨！</div>
+            <div class="d-add">+ [SKU-106] AI 盤點視覺模組：新增上市 +270,000</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操看產出：右側「<span class="hl">總覽 → 檔案</span>」查看產出的腳本與 HTML</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實跑：請求審閱授權與 CSV 盤點</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep04_live_agent.mp4" poster="../../assets/videos/ep04_live_agent_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🐍 Python 精準揪出 4 異常</h3>
+            <div class="op-step safe"><strong>1. 總額計算零誤差</strong><br>$888,000 → $1,378,000（+$490,000）</div>
+            <div class="op-step"><strong>2. 結構異動</strong><br>新增 <code>SKU-106</code>、停售 <code>SKU-105</code></div>
+            <div class="op-step warn"><strong>3. 偷降價警戒</strong><br><code>SKU-102</code> 單價 38k→36k 立刻標紅！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實物成果：<span class="hl">用瀏覽器打開這張單檔互動 BI 儀表板！</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>成品實操：互動 BI 看板點擊篩選</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep04_bi_dashboard.mp4" poster="../../assets/videos/ep04_bi_dashboard_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>📊 免裝軟體直接給主管！</h3>
+            <div class="op-step safe"><strong>單檔 HTML 零門檻</strong><br>寄出這 1 個檔案，對方用 Chrome / Safari 打開就能篩選看差異！</div>
+            <div class="op-step"><strong>記得先用 Python 算出數字</strong><br>再把真數據灌入 HTML，杜絕假數字。</div>
+            <a class="bench-btn coral" href="範例成品_營運差異BI儀表板.html" target="_blank" style="justify-content:center;margin-top:0.2cqw;">📊 開啟真實可點成品體驗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">資安與正確性提醒：<span class="hl">憑證隔離 &amp; 計算驗算雙保險</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🔐 接真實 Google Sheets API 時</h3>
+            <div class="step-row warn"><code>service-account.json</code> 等金鑰必須放在專案受保護目錄並加上 <code>chmod 600</code>，<strong>絕不貼進對話框或推上 Git</strong>！</div>
+          </div>
+          <div class="card-box">
+            <h3>🧮 數字雙重驗算原則</h3>
+            <div class="step-row ok">要求 AI 生成網頁儀表板時，先用 Python 算出正確 KPI 數值再注入 HTML，禁止靠 LLM 腦補假數據。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP04 實作練習室：<span class="hl">比對《十月 vs 十一月 CSV》產出 BI 看板！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 將 <code>示範_報表V1_十月.csv</code> 與 <code>示範_報表V2_十一月.csv</code> 加入對話<span class="chk-sub">可切換 L2 模型（Carbon / Neon / Claude Sonnet）寫腳本</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊指令，讓 AI 先寫 Python 腳本計算精準 Diff 與總金額<span class="chk-sub">審閱腳本安全後允許執行，檢查總額是否為 +$490,000</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 請 AI 生成單檔互動 BI 儀表板 HTML 並用預設瀏覽器打開<span class="chk-sub">也可點右邊按鈕對照我們的《範例成品_營運差異BI儀表板.html》</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 實測按下「只看單價變動」篩選鈕確認抓出 <code>SKU-102</code>，完成勾選！<span class="chk-sub">集滿 4 格獲得 EP04 達標徽章</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🐍 一鍵複製「Python 地端 Diff ＋ 單檔 BI 看板」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請用 Python 讀取《示範_報表V1_十月.csv》與《示範_報表V2_十一月.csv》，以 SKU 為主鍵做精準 Diff 比對（抓出金額增減、新增/停售 SKU、以及任何單價變動項目），驗算總營收差異無誤後，產出一個支援按鈕篩選的單檔離線互動 BI 儀表板 HTML 並用預設瀏覽器打開！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <a class="bench-btn teal" href="範例成品_營運差異BI儀表板.html" target="_blank">📊 看 BI 範例成品</a>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP04 驗收標準對照：</strong><br>
+              ① 十月總營收 $888,000 → 十一月 $1,378,000（+$490,000 / +55.2%）。<br>
+              ② 結構異動：<code>SKU-106</code> 新增上市 (+$270,000)、<code>SKU-105</code> 十一月零出貨。<br>
+              ③ 單價變動警示：<code>SKU-102</code>（38,000 → 36,000）。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">顧問級 HTML 簡報轉 PDF 與公版 Word 精準套版</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP05</span>
+            <h3>對外提案用高顏值 HTML 簡報，對內繳交用 Python 套進公司 .docx 公版 🎨📄</h3>
+            <p>下一集一次打通兩種最高頻的職場簡報與報告情境：既有顧問級美感，又能 100% 符合公司強制規定的 Word 頁首頁尾與表格格式！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🎨 簡報＋公版雙引擎</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 6 頁 HTML 提案簡報（⌘P 存 PDF）<br>✓ 真實 .docx 公版佔位符自動填值</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP03_非結構化情報萃取/ep03_動畫預覽.html">◀ 回到 EP03：非結構化情報萃取</a>
+            <a class="ep-cta-btn primary" href="../EP05_HTML簡報與公版套版/ep05_動畫預覽.html">立刻進入 EP05：HTML 簡報與公版套版 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：牽涉到大量報表數字時，請用 Python 算完再讓 AI 呈現！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "歡迎來到進階 EP04！今天要解決商業分析師與營運人員每天都會碰到的報表比對與儀表板需求。" },
+          { ms: 5600, text: "重要原則只有一條：千萬不要讓大型語言模型用「文字接龍」去硬算幾百列數字，而是叫 AI 寫 Python 腳本在地端精準算好！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：雲端 API 抓全量快照，在地端做程式 Diff 才能 100% 抓出異動。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "就像我們串接 Google Sheets API 時常遇到的限制：雲端 API 通常只能抓完整份最新 JSON，不會直接回傳「哪一格改了多少」。" },
+          { ms: 5200, text: "所以標準解法就是把昨天與今天的快照存在地端，靠程式做 Snapshot Diff，一秒揪出變動欄位！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：不只看總營收有沒有成長，連偷偷降價的 SKU-102 也要抓出來！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "用 Python 做比對還能抓出肉眼很容易漏掉的細節：像是十一月雖然總營收大幅成長，但 SKU-102 的單價其實被調降了兩千塊，SKU-105 更是零出貨！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：點選上面粉紅按鈕，可以直接試玩《營運差異 BI 儀表板》範例成品！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "算完乾淨數據後，我們可以請 AI 直接包成一個單檔 HTML 互動看板。免裝任何軟體，打開瀏覽器就能按條件篩選與看趨勢長條圖！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：金鑰憑證留本機保護好，數據算式先經腳本驗算。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "實務上串接真實雲端報表時，服務帳號金鑰檔一定要權限鎖好不進版控，算式也都要經過程式驗算雙重確認。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：試着用十月與十一月兩份 CSV 跑出你自己的 BI 儀表板吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "練習室裡我們準備好了十月跟十一月兩份真實報表 CSV，複製右邊指令讓 AI 寫 Python 算出差異再生成看板，完成四步驟勾選拿徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集 EP05 要教你做出高顏值提案簡報並套版公司正式 .docx！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "下一集進階 EP05，Kitty 要示範怎麼先用 HTML 做高視覺層級的顧問簡報轉 PDF，再用腳本完美填進公司的 Word 正式公版！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep04", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

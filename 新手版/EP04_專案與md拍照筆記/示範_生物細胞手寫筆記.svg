@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <rect width="800" height="560" fill="#fffdf7"/>
+  <path d="M0 70 H800 M0 120 H800 M0 170 H800 M0 220 H800 M0 270 H800 M0 320 H800 M0 370 H800 M0 420 H800 M0 470 H800 M0 520 H800" stroke="#dbeafe" stroke-width="2"/>
+  <line x1="72" y1="0" x2="72" y2="560" stroke="#fda4af" stroke-width="3"/>
+  <text x="95" y="54" font-family="PingFang TC, sans-serif" font-size="28" font-weight="800" fill="#1e293b">生物課手寫筆記｜Ch.2 動植物細胞構造（示範圖）</text>
+  <rect x="96" y="90" width="300" height="205" rx="18" fill="#eefcfb" stroke="#2c9c97" stroke-width="3"/>
+  <text x="118" y="122" font-family="PingFang TC, sans-serif" font-size="20" font-weight="800" fill="#1d6f6b">1. 動物細胞（無細胞壁）</text>
+  <ellipse cx="246" cy="206" rx="95" ry="62" fill="#d1fae5" stroke="#059669" stroke-width="4"/>
+  <circle cx="235" cy="202" r="24" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+  <text x="218" y="208" font-family="PingFang TC, sans-serif" font-size="14" font-weight="700" fill="#92400e">細胞核</text>
+  <text x="118" y="280" font-family="PingFang TC, sans-serif" font-size="16" fill="#334155">• 有細胞膜、細胞質、細胞核、粒線體</text>
+
+  <rect x="425" y="90" width="340" height="205" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="446" y="122" font-family="PingFang TC, sans-serif" font-size="20" font-weight="800" fill="#166534">2. 植物細胞（多這兩樣！）</text>
+  <rect x="480" y="142" width="225" height="114" rx="18" fill="#bbf7d0" stroke="#15803d" stroke-width="5"/>
+  <rect x="495" y="155" width="195" height="88" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <ellipse cx="555" cy="196" rx="22" ry="18" fill="#93c5fd" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="540" y="201" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">大液胞</text>
+  <ellipse cx="635" cy="184" rx="18" ry="10" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+  <text x="615" y="212" font-family="PingFang TC, sans-serif" font-size="13" font-weight="700" fill="#166534">葉綠體</text>
+  <text x="446" y="280" font-family="PingFang TC, sans-serif" font-size="16" fill="#14532d">★ 多了：細胞壁 ＋ 葉綠體（行光合作用）</text>
+
+  <text x="96" y="352" font-family="PingFang TC, sans-serif" font-size="20" font-weight="800" fill="#be123c">必考重點提醒：</text>
+  <text x="96" y="395" font-family="PingFang TC, sans-serif" font-size="18" fill="#334155">1. 細胞核＝控制中心（含有遺傳物質 DNA）</text>
+  <text x="96" y="445" font-family="PingFang TC, sans-serif" font-size="18" fill="#334155">2. 粒線體＝發電廠（呼吸作用產生能量）</text>
+  <text x="96" y="495" font-family="PingFang TC, sans-serif" font-size="18" fill="#334155">3. 洋蔥表皮細胞「沒有」葉綠體喔！（常考陷阱）</text>
+</svg>

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 常用名詞圖解小字典｜一看就懂的互動範例＆流程圖</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --teal: #2c9c97;
+      --teal-dark: #1d6f6b;
+      --teal-soft: #eefcfb;
+      --teal-border: #b8ece9;
+      --pink: #e11d48;
+      --pink-soft: #fff1f2;
+      --pink-border: #fecdd3;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --bg: linear-gradient(160deg, #effcfb 0%, #f8fafc 48%, #fff1f2 100%);
+      --card: #ffffff;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    .wrap {
+      max-width: 1180px; margin: 0 auto; padding: 24px 22px 60px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; color: #334155; border: 1.5px solid #cbd5e1;
+      padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      text-decoration: none; transition: transform 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .nav-btn:hover { transform: translateY(-1px); border-color: var(--teal); color: var(--teal-dark); }
+
+    .hero {
+      background: #fff; border: 2px solid var(--teal-border); border-radius: 24px;
+      padding: 24px 28px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-top {
+      display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 32px); font-weight: 900; }
+    .hero p { margin: 0; font-size: 14.8px; color: #475569; line-height: 1.65; max-width: 760px; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-top: 6px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+      padding: 8px 16px; border-radius: 999px; font-size: 13.8px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--teal); }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .tab-btn.active[data-filter="beginner"] { background: var(--teal); border-color: var(--teal); }
+    .tab-btn.active[data-filter="advanced"] { background: var(--pink); border-color: var(--pink); }
+
+    .search-box {
+      position: relative; flex: 1; min-width: 240px; max-width: 340px;
+    }
+    .search-box input {
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px;
+      border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; background: #f8fafc;
+    }
+    .search-box input:focus { border-color: var(--teal); background: #fff; }
+    .search-box::before {
+      content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 14px; pointer-events: none;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .term-card {
+      background: var(--card); border: 2px solid #e2e8f0; border-radius: 22px;
+      padding: 20px 20px 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .term-card[data-level="beginner"] { border-top: 5px solid var(--teal); }
+    .term-card[data-level="advanced"] { border-top: 5px solid var(--pink); }
+    .term-card.hidden { display: none; }
+
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .term-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .term-en { font-size: 20px; font-weight: 900; color: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .term-zh { font-size: 15px; font-weight: 800; color: #475569; }
+    .lvl-tag {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .lvl-tag.beginner { background: #ccfbf1; color: var(--teal-dark); }
+    .lvl-tag.advanced { background: var(--pink-soft); color: #be123c; }
+
+    .analogy {
+      margin: 0; font-size: 14px; line-height: 1.58; color: #334155;
+      background: #f8fafc; border-left: 3.5px solid #94a3b8; padding: 7px 11px; border-radius: 6px;
+    }
+    .term-card[data-level="beginner"] .analogy { border-left-color: var(--teal); background: #f3fcfb; }
+    .term-card[data-level="advanced"] .analogy { border-left-color: var(--pink); background: #fff7f8; }
+
+    /* Visual demo containers */
+    .viz {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1;
+    }
+    .viz-label {
+      font-size: 11.5px; font-weight: 800; color: #64748b; letter-spacing: 0.3px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .split-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: stretch;
+    }
+    .split-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: stretch;
+    }
+    @media (max-width: 540px) { .split-2, .split-3 { grid-template-columns: 1fr; } }
+
+    .code-pane {
+      background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .code-pane .k { color: #7dd3fc; font-weight: 700; }
+    .code-pane .s { color: #fde047; }
+    .code-pane .p { color: #fda4af; }
+
+    .render-pane {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 9px 11px;
+      font-size: 12.5px; line-height: 1.5; color: #1e293b;
+    }
+
+    /* Interactive HTML button & MD editor */
+    .mini-input {
+      width: 100%; border: 1.5px solid #334155; background: #0f172a; color: #e2e8f0;
+      border-radius: 10px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; line-height: 1.5; resize: vertical; min-height: 92px;
+    }
+    .demo-btn {
+      border: none; background: linear-gradient(135deg, #2c9c97, #0d9488); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; transition: transform 0.12s;
+    }
+    .demo-btn:active { transform: scale(0.95); }
+    .demo-btn.pink { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+
+    /* Flowchart pills */
+    .flow-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .f-node {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      padding: 7px 10px; font-size: 12.2px; font-weight: 700; color: #1e293b;
+      line-height: 1.38; flex: 1; min-width: 96px; text-align: center;
+    }
+    .f-node.teal { background: #eefcfb; border-color: #5eead4; color: #115e59; }
+    .f-node.pink { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+    .f-node.amber { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .f-node.ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .f-node.dark { background: #1e293b; border-color: #334155; color: #fff; }
+    .f-arr { font-weight: 900; color: #64748b; font-size: 14px; flex-shrink: 0; }
+
+    /* Token chips */
+    .tok-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tok {
+      padding: 4px 8px; border-radius: 7px; font-size: 12.5px; font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .tok:nth-child(4n+1) { background: #dbeafe; color: #1e40af; }
+    .tok:nth-child(4n+2) { background: #fce7f3; color: #9d174d; }
+    .tok:nth-child(4n+3) { background: #dcfce7; color: #166534; }
+    .tok:nth-child(4n+4) { background: #fef3c7; color: #92400e; }
+
+    /* Meter bars */
+    .bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .bar-lbl { width: 112px; flex-shrink: 0; color: #334155; }
+    .bar-track { flex: 1; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Context stack */
+    .ctx-stack { display: flex; flex-direction: column; gap: 5px; }
+    .ctx-bar {
+      display: flex; border-radius: 10px; overflow: hidden; height: 24px; border: 1.5px solid #cbd5e1;
+      font-size: 11px; font-weight: 800; color: #fff;
+    }
+    .ctx-bar > div { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+
+    /* Diff block */
+    .diff-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.8px; padding: 3px 8px; border-radius: 6px; }
+    .diff-del { background: #fee2e2; color: #991b1b; }
+    .diff-add { background: #dcfce7; color: #166534; }
+
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.2px; color: var(--muted); padding-top: 2px;
+    }
+    .ep-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #f1f5f9; color: #334155; text-decoration: none;
+      padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px;
+    }
+    .ep-chip:hover { background: #e2e8f0; }
+
+    .empty-msg {
+      display: none; text-align: center; background: #fff; border-radius: 18px; padding: 32px;
+      font-size: 15px; font-weight: 700; color: var(--muted); border: 2px dashed #cbd5e1;
+    }
+    .empty-msg.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav-bar">
+      <div class="nav-group">
+        <a class="nav-btn" href="index.html">🏠 課程首頁</a>
+        <a class="nav-btn" href="新手版/index.html">🗺️ 新手學習地圖</a>
+        <a class="nav-btn" href="進階版/index.html">🗺️ 進階學習地圖</a>
+      </div>
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">💡 共收錄 20 個高頻名詞｜每個都能直接看「實際樣子」或「運作流程圖」</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>📚 AI 名詞小字典</h1>
+          <p>
+            使用 AI 與 Antigravity 時常遇到 <code>.md</code>、<code>.html</code>、Prompt、Token、Context、MCP、Subagent 嗎？<br>
+            這裡把全部名詞分成<strong>「🌱 新手必懂（12 個）」</strong>與<strong>「🚀 進階必懂（8 個）」</strong>，不講死板定義，每個詞都附上<strong>真實對照、可點擊試玩範例或流程圖</strong>！
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs">
+          <button class="tab-btn active" data-filter="all">全部名詞 (20)</button>
+          <button class="tab-btn" data-filter="beginner">🌱 新手必懂 (12)</button>
+          <button class="tab-btn" data-filter="advanced">🚀 進階必懂 (8)</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜尋名詞：例如 md、html、mcp、token..." />
+        </div>
+      </div>
+    </header>
+
+    <div class="empty-msg" id="emptyMsg">找不到符合的名詞，換個關鍵字試試看吧！</div>
+
+    <main class="grid" id="glossaryGrid">
+
+      <!-- 1. .md (Markdown) -->
+      <article class="term-card" data-level="beginner" data-keys="md markdown 筆記 純文字 排版">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">.md (Markdown)</span><span class="term-zh">輕量排版筆記檔</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">像「用幾個符號做記號的純文字筆記本」：AI 靠 <code>#</code>、<code>**</code>、<code>-</code> 標出標題與重點，永遠不會像 Word 一樣排版跑掉！</p>
+        <div class="viz">
+          <div class="viz-label"><span>✍️ 實際試改看看：左邊打字 → 右邊即時變漂亮筆記</span></div>
+          <div class="split-2">
+            <textarea class="mini-input" id="mdLiveIn"># 生物重點
+- **葉綠體**：只有植物有
+- **粒線體**：細胞發電廠
+> 陷阱：洋蔥表皮沒有葉綠體！</textarea>
+            <div class="render-pane" id="mdLiveOut"></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>點開看到 <code>#</code> 是正常原始碼，可請 AI 轉表格或 HTML</span>
+          <a class="ep-chip" href="新手版/EP04_專案與md拍照筆記/ep04_動畫預覽.html">▶ 新手 EP04</a>
+        </div>
+      </article>
+
+      <!-- 2. .html -->
+      <article class="term-card" data-level="beginner" data-keys="html 網頁 瀏覽器 原始碼 互動">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">.html</span><span class="term-zh">互動網頁檔</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">用 <code>&lt;標籤&gt;</code> 寫成的「網頁建築藍圖」：在文字編輯器看是一堆英文程式碼，但用 Safari / Chrome 打開就會變成能點擊的互動遊戲與簡報！</p>
+        <div class="viz">
+          <div class="viz-label"><span>👀 左右對照：程式碼藍圖 vs 瀏覽器實際畫面（真的能點！）</span></div>
+          <div class="split-2">
+            <div class="code-pane"><span class="k">&lt;h4&gt;</span>單字：aquarium<span class="k">&lt;/h4&gt;</span>
+<span class="k">&lt;button</span> <span class="s">onclick</span>=<span class="p">"check()"</span><span class="k">&gt;</span>
+  水族館
+<span class="k">&lt;/button&gt;</span></div>
+            <div class="render-pane" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center;">
+              <strong style="font-size:13.5px;">🐠 單字：aquarium</strong>
+              <button class="demo-btn" id="htmlDemoBtn">點我測試：水族館</button>
+              <span id="htmlDemoMsg" style="font-size:11.5px;color:#0f766e;font-weight:800;">點按上面按鈕看網頁互動！</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>在 Finder 連點兩下或請 AI「用預設瀏覽器打開」</span>
+          <a class="ep-chip" href="新手版/EP03_英文單字發音遊戲/ep03_動畫預覽.html">▶ 新手 EP03</a>
+        </div>
+      </article>
+
+      <!-- 3. .txt / .csv / .json -->
+      <article class="term-card" data-level="beginner" data-keys="txt csv json 檔案格式 資料 表格">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">.txt / .csv / .json</span><span class="term-zh">三種常見純文字資料檔</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">同樣存一筆成績，給人看用 <code>.txt</code>、給 Excel 算用 <code>.csv</code>、給程式跟 API 傳資料用 <code>.json</code>。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🗂️ 同一份「單字成績」長什麼樣子？</span></div>
+          <div class="split-3">
+            <div class="code-pane"><span class="s">【.txt 記事本】</span>
+aquarium = 水族館
+分數：95分</div>
+            <div class="code-pane"><span class="s">【.csv 逗號表格】</span>
+單字,中文,分數
+aquarium,水族館,95</div>
+            <div class="code-pane"><span class="s">【.json 結構資料】</span>
+{<span class="p">"word"</span>:<span class="s">"aquarium"</span>,
+ <span class="p">"score"</span>:95}</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>AI 最喜歡讀懂這些純文字格式，精準度遠高於掃描 PDF</span>
+          <a class="ep-chip" href="進階版/EP04_資料Diff與BI儀表板/ep04_動畫預覽.html">🚀 進階 EP04</a>
+        </div>
+      </article>
+
+      <!-- 4. Prompt -->
+      <article class="term-card" data-level="beginner" data-keys="prompt 提示詞 咒語 指令 公式">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Prompt</span><span class="term-zh">提示詞（給 AI 的指示）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">就像點飲料！只說「我要喝好喝的」容易踩雷；說清楚「<strong>烏龍拿鐵＋微糖＋少冰</strong>」，AI 就會端出你要的完美成品。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🪄 魔法公式流程圖：角色 ＋ 任務 ＋ 格式</span></div>
+          <div class="flow-row" style="margin-bottom:4px;">
+            <div class="f-node pink">❌ 模糊指令<br><small>「幫我整理英文單字」</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node">AI 亂猜一通<br><small>給純文字死背表 😵</small></div>
+          </div>
+          <div class="flow-row">
+            <div class="f-node teal">① 角色<br><small>你是英文小老師</small></div>
+            <span class="f-arr">+</span>
+            <div class="f-node teal">② 任務<br><small>把 10 個字做成測驗</small></div>
+            <span class="f-arr">+</span>
+            <div class="f-node teal">③ 格式<br><small>單檔 HTML 可發音</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">🎮 完美小遊戲！</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>再加上「不要直接給解答」等負向限制更精準</span>
+          <a class="ep-chip" href="新手版/EP03_英文單字發音遊戲/ep03_動畫預覽.html">▶ 新手 EP03</a>
+        </div>
+      </article>
+
+      <!-- 5. Agent vs 網頁 AI -->
+      <article class="term-card" data-level="beginner" data-keys="agent ai代理 網頁ai antigravity 動手">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">AI Agent</span><span class="term-zh">桌面 AI 代理（有手有腳）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">一般網頁 ChatGPT 像「只出嘴的顧問」；Antigravity 這類桌面 Agent 則是「<strong>坐在你電腦旁、能讀檔、寫檔與執行檢查的小幫手</strong>」。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🔄 工作流程大對比</span></div>
+          <div class="flow-row" style="margin-bottom:4px;">
+            <div class="f-node" style="flex:0 0 88px;">網頁 AI</div>
+            <div class="f-node">你上傳文字</div><span class="f-arr">→</span>
+            <div class="f-node">AI 回答文字</div><span class="f-arr">→</span>
+            <div class="f-node amber">你自己複製存檔 😩</div>
+          </div>
+          <div class="flow-row">
+            <div class="f-node teal" style="flex:0 0 88px;">Agent</div>
+            <div class="f-node teal">直接讀資料夾</div><span class="f-arr">→</span>
+            <div class="f-node teal">動手整理／寫檔</div><span class="f-arr">→</span>
+            <div class="f-node ok">🔒 審閱通過即完成 ✓</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>關鍵在「安全沙盒＋請求審閱」讓你放心交辦任務</span>
+          <a class="ep-chip" href="新手版/EP01_開箱Antigravity介面/ep01_動畫預覽.html">▶ 新手 EP01</a>
+        </div>
+      </article>
+
+      <!-- 6. Model -->
+      <article class="term-card" data-level="beginner" data-keys="model 模型 hydrogen carbon neon claude">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Model</span><span class="term-zh">AI 大腦（型號分級）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">就像選車子：日常買菜選輕快省油的 <code>Hydrogen</code>；複雜寫程式或深度研究才開強力的 <code>Neon / Orchestrator / Claude</code>。</p>
+        <div class="viz">
+          <div class="viz-label"><span>⚡ Antigravity 常見模型速度 vs 額度消耗比較</span></div>
+          <div class="bar-row">
+            <span class="bar-lbl">Hydrogen 中</span>
+            <div class="bar-track"><div class="bar-fill" style="width:28%;background:#2c9c97;"></div></div>
+            <span>極省・日常首選</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">Carbon / Neon</span>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;background:#3b82f6;"></div></div>
+            <span>均衡・實作開發</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">Orchestrator / Opus</span>
+            <div class="bar-track"><div class="bar-fill" style="width:92%;background:#e11d48;"></div></div>
+            <span>深思・高耗額度</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>平常用 <code>Hydrogen 中</code>，遇到大架構才切換重裝備</span>
+          <a class="ep-chip" href="進階版/EP01_模型分層與權限治理/ep01_動畫預覽.html">🚀 進階 EP01</a>
+        </div>
+      </article>
+
+      <!-- 7. Token & Quota -->
+      <article class="term-card" data-level="beginner" data-keys="token quota 額度 字塊 計費 限制">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Token &amp; Quota</span><span class="term-zh">字塊與用量額度</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">AI 讀文字不是一個字一個字數，而是切成一小塊一小塊「Token 積木」（大約 1 個中文字 ≈ 1.5~2 Tokens）；積木越多，扣的 Quota（額度）越多。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🧱 句子會被切成這樣的 Token 積木（含 5hr / 每週額度）</span></div>
+          <div class="tok-wrap">
+            <span class="tok">[幫]</span><span class="tok">[我]</span><span class="tok">[整理]</span><span class="tok">[書包]</span><span class="tok">[並]</span><span class="tok">[存成]</span><span class="tok">[.md]</span>
+            <span style="font-size:12px;color:#64748b;align-self:center;font-weight:700;">≈ 10 Tokens</span>
+          </div>
+          <div class="bar-row" style="margin-top:4px;">
+            <span class="bar-lbl">5 小時限制</span>
+            <div class="bar-track"><div class="bar-fill" style="width:86%;background:#16a34a;"></div></div>
+            <span>86% left</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>選對輕量模型＋不亂貼整本厚書，額度超耐用</span>
+          <a class="ep-chip" href="進階版/EP01_模型分層與權限治理/ep01_動畫預覽.html">🚀 進階 EP01</a>
+        </div>
+      </article>
+
+      <!-- 8. Context & /compact -->
+      <article class="term-card" data-level="beginner" data-keys="context 上下文 記憶 compact 長期記憶">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Context</span><span class="term-zh">上下文（AI 的短期記憶容量）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">AI 的桌面大小有限：每次對話時，<strong>系統規則＋你附的檔案＋過去聊天紀錄</strong>全攤在桌上，塞滿時 AI 就會忘前面！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🧠 對話視窗容量組成（爆滿時可用 /compact 濃縮或開新對話）</span></div>
+          <div class="ctx-stack">
+            <div class="ctx-bar">
+              <div style="width:18%;background:#6366f1;">GEMINI.md</div>
+              <div style="width:36%;background:#2c9c97;">附上的檔案/圖片</div>
+              <div style="width:34%;background:#f59e0b;">一來一往聊天紀錄</div>
+              <div style="width:12%;background:#cbd5e1;color:#334155;">剩餘</div>
+            </div>
+          </div>
+          <div class="flow-row" style="margin-top:4px;">
+            <div class="f-node amber">桌面塞太滿（健忘變慢）</div>
+            <span class="f-arr">→</span>
+            <div class="f-node teal">輸入 <code>/compact</code> 或開新對話</div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">騰出空間變聰明 ✨</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>重要資料存進資料夾文件，就是不會消失的「長期記憶」</span>
+          <a class="ep-chip" href="進階版/EP02_Context工程與專案架構/ep02_動畫預覽.html">🚀 進階 EP02</a>
+        </div>
+      </article>
+
+      <!-- 9. Hallucination -->
+      <article class="term-card" data-level="beginner" data-keys="hallucination 幻覺 胡說八道 查證">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Hallucination</span><span class="term-zh">AI 幻覺（一臉正經胡說）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">AI 本質在「猜最合理接龍的字」，有時沒把握或沒看資料卻不想說不知道，就會自信滿滿地編出假年份或假答案！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🧐 防幻覺三步驟流程圖</span></div>
+          <div class="flow-row">
+            <div class="f-node pink">AI 給出可疑數據<br><small>「台灣最高山 4500 公尺」</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node amber">對照課本或讀原檔<br><small>或叫 Python 實際算一次</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">揪出錯誤 ✓<br><small>玉山是 3952 公尺！</small></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>交報告或寫作業前，關鍵數字與專有名詞必查證</span>
+          <a class="ep-chip" href="新手版/EP11_自動化秘書與AI安全守則/ep11_動畫預覽.html">▶ 新手 EP11</a>
+        </div>
+      </article>
+
+      <!-- 10. Project vs Folder -->
+      <article class="term-card" data-level="beginner" data-keys="project folder 專案 資料夾 整理">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Project vs Folder</span><span class="term-zh">專案與資料夾差別</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy"><strong>Project（專案）</strong>像一整座書櫃（AI 的工作範圍）；<strong>Folder（資料夾）</strong>則是書櫃裡面分國文、英文的抽屜！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🗄️ 包含關係示意圖（建議 1 個大階段開 1 個專案即可）</span></div>
+          <div style="background:#eefcfb;border:2px dashed #2c9c97;border-radius:12px;padding:10px;">
+            <div style="font-size:12.5px;font-weight:900;color:#115e59;margin-bottom:6px;">📦 Project 專案：《我的學習基地》</div>
+            <div class="split-3">
+              <div class="f-node">📥 00_待整理收件匣</div>
+              <div class="f-node">📁 01_國文 / 02_英文</div>
+              <div class="f-node">🧠 GEMINI.md</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>別每張考卷都開新專案，放一起才能跨科總複習！</span>
+          <a class="ep-chip" href="新手版/EP04_專案與md拍照筆記/ep04_動畫預覽.html">▶ 新手 EP04</a>
+        </div>
+      </article>
+
+      <!-- 11. Plugin -->
+      <article class="term-card" data-level="beginner" data-keys="plugin 外掛 gmail calendar 行事曆 擴充">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Plugin</span><span class="term-zh">外掛（幫 AI 裝超能力手腳）</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">就像手機裝 App：原本 AI 只會看你電腦裡的檔案，裝上「Google 行事曆／Gmail 外掛」後，就能幫你讀信件跟加行程！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🧩 Antigravity 外掛連接架構圖</span></div>
+          <div class="flow-row">
+            <div class="f-node dark">Antigravity<br><small>AI 大腦</small></div>
+            <span class="f-arr">⇄</span>
+            <div class="f-node teal">🧩 外掛插座<br><small>Plugins</small></div>
+            <span class="f-arr">⇄</span>
+            <div class="f-node ok" style="text-align:left;">📅 Google Calendar<br>📧 Gmail / 📁 Drive</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>動到真實寄信或改日曆時，AI 會先請你確認</span>
+          <a class="ep-chip" href="新手版/EP08_外掛接行事曆與Gmail/ep08_動畫預覽.html">▶ 新手 EP08</a>
+        </div>
+      </article>
+
+      <!-- 12. 權限審閱 -->
+      <article class="term-card" data-level="beginner" data-keys="權限 請求審閱 auto turbo 安全">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Permission Mode</span><span class="term-zh">本機權限安全鎖</span></div>
+          <span class="lvl-tag beginner">🌱 新手必懂</span>
+        </div>
+        <p class="analogy">就像家裡大門的鎖：<code>🔒 請求審閱</code> 讓 AI 要刪檔、寄信或跑重要指令前都先敲門問你，千萬別為了圖快亂開無限制 Turbo！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🚦 三種權限等級對照</span></div>
+          <div class="split-3">
+            <div class="f-node ok">🔒 請求審閱<br><small>新手/日常必選！每步敏感操作都先問你</small></div>
+            <div class="f-node amber">🛡️ Auto<br><small>AI 自動判斷安全性，有時仍需留意</small></div>
+            <div class="f-node pink">⚡ Turbo<br><small>全自動不詢問！誤刪檔案風險高</small></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>看到「刪除 / 覆寫 / 寄信」提示一定要看清楚再按允許</span>
+          <a class="ep-chip" href="新手版/EP11_自動化秘書與AI安全守則/ep11_動畫預覽.html">▶ 新手 EP11</a>
+        </div>
+      </article>
+
+      <!-- 13. GEMINI.md (Rules) -->
+      <article class="term-card" data-level="advanced" data-keys="gemini.md agents.md rule 規則 系統提示詞">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">GEMINI.md (Rules)</span><span class="term-zh">常駐規則契約</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">貼在 AI 額頭上的「永久便利貼」：每次在該資料夾開新對話，系統都會自動先讀這份檔案（單檔上限 <code>24 KB</code>），不用每次重複交代！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🌳 由內往外階層載入流程圖</span></div>
+          <div class="flow-row">
+            <div class="f-node pink">全域規則<br><small>~/.gemini/GEMINI.md<br>（所有專案共通守則）</small></div>
+            <span class="f-arr">+</span>
+            <div class="f-node teal">專案規則<br><small>本專案/GEMINI.md<br>（本專案專屬規定）</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node dark">注入系統提示詞<br><small>自動去重・每輪生效</small></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>規則總預算約 20,000 tokens，越精簡命中率越高</span>
+          <a class="ep-chip" href="進階版/EP06_GEMINI規則分層與預算/ep06_動畫預覽.html">🚀 進階 EP06</a>
+        </div>
+      </article>
+
+      <!-- 14. Skill (SKILL.md) -->
+      <article class="term-card" data-level="advanced" data-keys="skill skill.md /learn 技能 按需載入">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Skill (SKILL.md)</span><span class="term-zh">按需載入技能卡</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy"><code>GEMINI.md</code> 是「永遠記在腦袋的守則」；<code>Skill</code> 則是「掛在牆上的 SOP 食譜」，平常只記標題不佔記憶體，用到時才整本翻開！</p>
+        <div class="viz">
+          <div class="viz-label"><span>⚡ Progressive Disclosure（漸進式揭露）機制</span></div>
+          <div class="flow-row">
+            <div class="f-node">① 平常對話<br><small>只載入名稱＋簡短描述<br>(極省 Token)</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node pink">② 任務吻合時<br><small>AI 自動決定啟動</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">③ 翻開 SOP 全文<br><small>載入 SKILL.md＋腳本</small></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>輸入 <code>/learn</code> 可從成功對話自動整理成新 Skill</span>
+          <a class="ep-chip" href="進階版/EP07_SKILL技能封裝與learn/ep07_動畫預覽.html">🚀 進階 EP07</a>
+        </div>
+      </article>
+
+      <!-- 15. MCP -->
+      <article class="term-card" data-level="advanced" data-keys="mcp model context protocol 協定 工具">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">MCP</span><span class="term-zh">AI 界的萬用 Type-C 轉接頭</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">以前每個資料庫或工具都要寫不同接線；<strong>MCP（Model Context Protocol）</strong>讓所有外部系統都用同一種標準規格插上 AI！</p>
+        <div class="viz">
+          <div class="viz-label"><span>🔌 MCP 標準化架構圖</span></div>
+          <div class="flow-row">
+            <div class="f-node dark">Antigravity<br><small>AI 主體</small></div>
+            <span class="f-arr">⇄</span>
+            <div class="f-node pink">MCP 標準插座<br><small>統一 Schema</small></div>
+            <span class="f-arr">⇄</span>
+            <div class="f-node teal" style="text-align:left;">🗄️ 公司資料庫 / Notion<br>🌐 Chrome DevTools / GitHub</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>外掛（Plugin）裡常就是打包好 MCP 工具＋專屬 Skill</span>
+          <a class="ep-chip" href="進階版/EP08_Plugins與MCP安全串接/ep08_動畫預覽.html">🚀 進階 EP08</a>
+        </div>
+      </article>
+
+      <!-- 16. Subagent -->
+      <article class="term-card" data-level="advanced" data-keys="subagent 子代理 分身 並行 協作">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Subagent</span><span class="term-zh">子代理（影分身並行處理）</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">主對話自己看 30 份報告一定上下文爆掉！主代理把工作拆派給多位「獨立子代理分身」各看一塊，完成後只回報精華結論。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🌲 扇出並行 → 彙整驗收（Fan-out / Fan-in）</span></div>
+          <div class="flow-row" style="margin-bottom:4px;">
+            <div class="f-node dark">主代理派工</div>
+            <span class="f-arr">→</span>
+            <div class="f-node teal">🔍 分身① 讀文件</div>
+            <div class="f-node teal">🛠️ 分身② 改程式</div>
+            <div class="f-node pink">✅ 分身③ 跑測試</div>
+          </div>
+          <div class="flow-row">
+            <div class="f-node ok">🎯 主代理彙整乾淨結果（原對話不塞爆！）</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>分身之間有獨立上下文，互不干擾也不污染主視窗</span>
+          <a class="ep-chip" href="進階版/EP09_Spec驅動與多子代理協作/ep09_動畫預覽.html">🚀 進階 EP09</a>
+        </div>
+      </article>
+
+      <!-- 17. API & 地端 Diff -->
+      <article class="term-card" data-level="advanced" data-keys="api diff 比對 差異 快照 google sheet">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">API &amp; Local Diff</span><span class="term-zh">資料介面與地端差異比對</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">API 像跟餐廳櫃檯拿最新完整菜單——很多雲端 API 不會告訴你「今天跟昨天改了哪兩道菜」，必須存兩份快照在自己電腦比對（Diff）！</p>
+        <div class="viz">
+          <div class="viz-label"><span>📊 雲端抓取 ＋ 地端精準 Diff 流程</span></div>
+          <div class="flow-row" style="margin-bottom:6px;">
+            <div class="f-node">V1 昨日快照</div>
+            <span class="f-arr">+</span>
+            <div class="f-node">V2 今日 API 全抓</div>
+            <span class="f-arr">→</span>
+            <div class="f-node teal">地端程式比對</div>
+          </div>
+          <div class="diff-line diff-del">- [B4] 單價：120 元（舊）</div>
+          <div class="diff-line diff-add">+ [B4] 單價：135 元（異動！）</div>
+        </div>
+        <div class="card-foot">
+          <span>自己跑程式比對，比靠人工肉眼或問 AI 猜準確 100 倍</span>
+          <a class="ep-chip" href="進階版/EP04_資料Diff與BI儀表板/ep04_動畫預覽.html">🚀 進階 EP04</a>
+        </div>
+      </article>
+
+      <!-- 18. Sandbox -->
+      <article class="term-card" data-level="advanced" data-keys="sandbox 沙盒 隔離 權限 安全">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Sandbox</span><span class="term-zh">沙盒隔離安全區</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">像給實驗室搭透明防爆罩：AI 跑測試腳本時被關在授權好的安全範圍內，未經允許不能隨便碰系統密碼或外部網路。</p>
+        <div class="viz">
+          <div class="viz-label"><span>🛡️ 安全邊界示意圖</span></div>
+          <div class="split-2">
+            <div style="background:#f0fdf4;border:2px solid #4ade80;border-radius:10px;padding:8px;font-size:12px;">
+              <strong style="color:#166534;">✅ 沙盒允許區（工作目錄）</strong><br>
+              讀寫本專案檔案、跑測試、產報表
+            </div>
+            <div style="background:#fff1f2;border:2px solid #fb7185;border-radius:10px;padding:8px;font-size:12px;">
+              <strong style="color:#9f1239;">🚫 沙盒外阻擋區</strong><br>
+              任意刪桌面、偷讀金鑰、未授權外連
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>越邊界的操作會立刻跳「🔒 請求審閱」等你拍板</span>
+          <a class="ep-chip" href="進階版/EP01_模型分層與權限治理/ep01_動畫預覽.html">🚀 進階 EP01</a>
+        </div>
+      </article>
+
+      <!-- 19. Spec-Driven -->
+      <article class="term-card" data-level="advanced" data-keys="spec-driven 規格驅動 開發流程 plan">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Spec-Driven</span><span class="term-zh">規格驅動開發法</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">不要一開口就叫 AI「直接寫程式」然後邊改邊爆！先一起寫好清楚的 <strong><code>Spec.md</code> 設計藍圖與驗收標準</strong>，再動工幾乎一次到位。</p>
+        <div class="viz">
+          <div class="viz-label"><span>📐 零返工四步流水線</span></div>
+          <div class="flow-row">
+            <div class="f-node pink">① 定規格<br><small>Spec.md</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node teal">② 分步實作<br><small>照藍圖寫碼</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node amber">③ 自動驗證<br><small>跑測試/檢查</small></div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">④ 乾淨交付</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>搭配 <code>/plan</code> 模式就是標準 Spec-Driven 流程</span>
+          <a class="ep-chip" href="進階版/EP09_Spec驅動與多子代理協作/ep09_動畫預覽.html">🚀 進階 EP09</a>
+        </div>
+      </article>
+
+      <!-- 20. Schedule / Cron -->
+      <article class="term-card" data-level="advanced" data-keys="schedule cron 排程 自動化 背景任務">
+        <div class="card-head">
+          <div class="term-title"><span class="term-en">Schedule / Cron</span><span class="term-zh">定時自動化排程</span></div>
+          <span class="lvl-tag advanced">🚀 進階必懂</span>
+        </div>
+        <p class="analogy">替 AI 設好電子鬧鐘（Cron 表示法）：時間一到就自動醒來抓資料、彙整簡報並存檔，電腦休眠時不會偷跑。</p>
+        <div class="viz">
+          <div class="viz-label"><span>⏰ Cron 表示法拆解與執行流</span></div>
+          <div class="code-pane" style="text-align:center;"><span class="s">0 19 * * 5</span>  →  每週五 晚上 19:00 準時觸發</div>
+          <div class="flow-row">
+            <div class="f-node amber">⏰ 時間到喚醒</div>
+            <span class="f-arr">→</span>
+            <div class="f-node teal">讀本週更新資料</div>
+            <span class="f-arr">→</span>
+            <div class="f-node ok">產出《週報.md》</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>隨時可在左側「🕒 自動化」一鍵暫停開關</span>
+          <a class="ep-chip" href="進階版/EP10_排程治理與企業資安稽核/ep10_動畫預覽.html">🚀 進階 EP10</a>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Live Markdown preview in Card #1
+      const mdIn = document.getElementById("mdLiveIn");
+      const mdOut = document.getElementById("mdLiveOut");
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function renderMiniMd(raw) {
+        const lines = raw.split(/\r?\n/);
+        const html = [];
+        for (const line of lines) {
+          const t = line.trim();
+          if (!t) continue;
+          let inline = esc(t).replace(/\*\*(.+?)\*\*/g, '<strong style="color:#0f766e;">$1</strong>');
+          if (t.startsWith("# ")) {
+            html.push(`<div style="font-size:14.5px;font-weight:900;color:#0f172a;border-bottom:2px solid #99f6e4;padding-bottom:3px;margin-bottom:5px;">${inline.slice(2)}</div>`);
+          } else if (t.startsWith("- ")) {
+            html.push(`<div style="padding-left:4px;margin:2px 0;">• ${inline.slice(2)}</div>`);
+          } else if (t.startsWith("> ")) {
+            html.push(`<div style="background:#fffbeb;border-left:3px solid #f59e0b;padding:4px 7px;margin-top:5px;border-radius:4px;font-size:12px;color:#92400e;font-weight:700;">${inline.slice(2)}</div>`);
+          } else {
+            html.push(`<div>${inline}</div>`);
+          }
+        }
+        mdOut.innerHTML = html.join("");
+      }
+      if (mdIn && mdOut) {
+        renderMiniMd(mdIn.value);
+        mdIn.addEventListener("input", () => renderMiniMd(mdIn.value));
+      }
+
+      // 2. Interactive HTML demo button in Card #2
+      let clicks = 0;
+      const htmlBtn = document.getElementById("htmlDemoBtn");
+      const htmlMsg = document.getElementById("htmlDemoMsg");
+      if (htmlBtn && htmlMsg) {
+        htmlBtn.addEventListener("click", () => {
+          clicks++;
+          htmlBtn.classList.toggle("pink", clicks % 2 === 1);
+          htmlMsg.textContent = `🎉 答對了！這就是互動網頁的效果（已點擊 ${clicks} 次）`;
+        });
+      }
+
+      // 3. Level Filter + Search
+      let curFilter = "all";
+      const cards = [...document.querySelectorAll(".term-card")];
+      const tabs = [...document.querySelectorAll(".tab-btn")];
+      const searchInput = document.getElementById("searchInput");
+      const emptyMsg = document.getElementById("emptyMsg");
+
+      function applyFilter() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((c) => {
+          const lvlOk = curFilter === "all" || c.dataset.level === curFilter;
+          const hay = (c.textContent + " " + (c.dataset.keys || "")).toLowerCase();
+          const qOk = !q || hay.includes(q);
+          const vis = lvlOk && qOk;
+          c.classList.toggle("hidden", !vis);
+          if (vis) shown++;
+        });
+        emptyMsg.classList.toggle("show", shown === 0);
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          curFilter = btn.dataset.filter;
+          tabs.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilter();
+        });
+      });
+      searchInput.addEventListener("input", applyFilter);
+    })();
+  </script>
+</body>
+</html>

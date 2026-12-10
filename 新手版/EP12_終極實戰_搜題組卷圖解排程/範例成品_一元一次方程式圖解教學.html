@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎨 AI 圖解教學範例｜一元一次方程式 ＆ 生物細胞視覺解析</title>
+  <style>
+    :root {
+      --teal: #2c9c97; --teal-dark: #1d6f6b; --teal-soft: #e8faf9;
+      --coral: #f0627d; --yellow: #ffd166; --ink: #1e293b; --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(155deg, #e8faf9 0%, #fffdf8 55%, #fff0f4 100%);
+      color: var(--ink); padding: 24px 18px 40px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: #fff; border: 2px solid #b8ece9; border-radius: 18px; padding: 12px 18px;
+      box-shadow: 0 10px 26px rgba(20, 39, 50, 0.08);
+    }
+    .topbar h1 { margin: 0; font-size: 19px; color: var(--teal-dark); }
+    .back-btn {
+      text-decoration: none; background: var(--teal); color: #fff; font-weight: 800;
+      padding: 8px 16px; border-radius: 999px; font-size: 13.5px;
+    }
+    .tab-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 2px solid #cbd5e1; background: #fff; color: #334155; font-weight: 800;
+      padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px;
+    }
+    .tab-btn.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
+
+    .panel {
+      display: none; background: #fff; border: 2.5px solid #b8ece9; border-radius: 22px;
+      padding: 20px 22px; box-shadow: 0 14px 36px rgba(20, 39, 50, 0.09);
+      flex-direction: column; gap: 14px;
+    }
+    .panel.active { display: flex; }
+
+    .step-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .s-btn {
+      border: 1.8px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 800;
+      padding: 8px 14px; border-radius: 12px; cursor: pointer; font-size: 13.5px; transition: all 0.15s;
+    }
+    .s-btn.active { background: var(--coral); color: #fff; border-color: var(--coral); transform: translateY(-1px); }
+
+    .stage-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: stretch; }
+    @media (max-width: 780px) { .stage-grid { grid-template-columns: 1fr; } }
+
+    .svg-board {
+      background: #0f172a; border-radius: 18px; padding: 14px; display: flex;
+      align-items: center; justify-content: center; border: 2px solid #334155;
+    }
+    .coach-card {
+      background: #f7fcfc; border: 2px solid #d5eceb; border-radius: 18px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .coach-card h3 { margin: 0; font-size: 17px; color: var(--teal-dark); }
+    .coach-msg {
+      background: #fff; border-radius: 12px; padding: 12px 14px; border: 1.5px solid #e2e8f0;
+      font-size: 14.5px; line-height: 1.65;
+    }
+    .warn-pill {
+      background: #fff1f2; border: 1.5px solid #fecdd3; color: #9f1239;
+      border-radius: 12px; padding: 10px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700;
+    }
+    .ok-pill {
+      background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #166534;
+      border-radius: 12px; padding: 10px 13px; font-size: 13.5px; line-height: 1.55; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>🎨 醜魚漢頓・AI 圖解教學範例成品</h1>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px;">不會的題目，只要請 Antigravity「畫成步驟圖解＋視覺比較」就能一看秒懂！</div>
+      </div>
+      <a class="back-btn" href="ep12_動畫預覽.html">◀ 回到 EP12 終極實戰</a>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabMath" onclick="switchTab('math')">📐 數學圖解：3(x - 2) = 2x + 5</button>
+      <button class="tab-btn" id="tabBio" onclick="switchTab('bio')">🧬 生物圖解：動植物細胞比一比</button>
+    </div>
+
+    <!-- 數學視覺圖解 -->
+    <section class="panel active" id="panelMath">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <h2 style="margin:0;font-size:18px;color:var(--ink);">不會解 <code>3(x - 2) = 2x + 5</code>？點下面步驟看動態拆解圖！</h2>
+        <div class="step-bar">
+          <button class="s-btn active" id="mBtn0" onclick="setMathStep(0)">Step 0 原始題目</button>
+          <button class="s-btn" id="mBtn1" onclick="setMathStep(1)">Step 1 分配律雙箭頭</button>
+          <button class="s-btn" id="mBtn2" onclick="setMathStep(2)">Step 2 天平移項變號</button>
+          <button class="s-btn" id="mBtn3" onclick="setMathStep(3)">Step 3 解答＋驗算</button>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="svg-board">
+          <svg id="mathSvg" viewBox="0 0 560 320" width="100%" aria-label="方程式圖解"></svg>
+        </div>
+        <div class="coach-card">
+          <h3 id="coachTitle">🐟 Step 0：看懂天平兩邊</h3>
+          <div class="coach-msg" id="coachMsg">等號「=」就像天平支點，左邊是 3 袋相同的「x - 2」，右邊是 2 袋 x 加上 5 個積木。</div>
+          <div class="warn-pill" id="coachWarn">⚠️ 80% 同學常犯的錯：只把 3 乘給 x，忘了後面的 -2 也要乘 3！</div>
+          <div class="ok-pill" id="coachTip">💡 點上面「Step 1 分配律雙箭頭」看怎麼畫雙線展開！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 生物視覺圖解 -->
+    <section class="panel" id="panelBio">
+      <h2 style="margin:0;font-size:18px;">🧬 一張圖秒懂：為什麼「洋蔥表皮細胞」沒有葉綠體？</h2>
+      <div class="stage-grid">
+        <div class="svg-board" style="background:#f8fafc;border-color:#cbd5e1;">
+          <svg viewBox="0 0 560 300" width="100%" aria-label="動植物細胞圖解">
+            <!-- 動物細胞 -->
+            <circle cx="145" cy="145" r="88" fill="#ffe4e6" stroke="#f43f5e" stroke-width="5"/>
+            <circle cx="145" cy="140" r="28" fill="#fb7185" stroke="#be123c" stroke-width="3"/>
+            <text x="145" y="145" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">細胞核</text>
+            <text x="145" y="258" text-anchor="middle" fill="#9f1239" font-size="15" font-weight="800">動物細胞（無細胞壁）</text>
+            <text x="145" y="278" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">例：人類口腔皮膜細胞</text>
+
+            <!-- 植物細胞 -->
+            <rect x="305" y="45" width="210" height="190" rx="22" fill="#bbf7d0" stroke="#15803d" stroke-width="7"/>
+            <rect x="319" y="59" width="182" height="162" rx="14" fill="#ecfdf5" stroke="#22c55e" stroke-width="3"/>
+            <ellipse cx="445" cy="140" rx="42" ry="52" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="445" y="144" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="800">大液胞</text>
+            <circle cx="362" cy="110" r="24" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="362" y="114" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">細胞核</text>
+            <ellipse cx="365" cy="180" rx="22" ry="12" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="365" y="184" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">葉綠體</text>
+            <text x="410" y="258" text-anchor="middle" fill="#166534" font-size="15" font-weight="800">植物細胞（外層有細胞壁）</text>
+            <text x="410" y="278" text-anchor="middle" fill="#b45309" font-size="12" font-weight="800">⚠️ 地下洋蔥表皮＝有細胞壁、無葉綠體！</text>
+          </svg>
+        </div>
+        <div class="coach-card">
+          <h3>🐟 漢頓小老師圖解筆記</h3>
+          <div class="coach-msg">1. 植物細胞最外層有「方方正正的硬盒子」叫<strong>細胞壁</strong>，保護細胞不破掉。<br>2. 動物細胞只靠軟軟的<strong>細胞膜</strong>圍起來，所以形狀較圓不固定！</div>
+          <div class="warn-pill">🚨 必考陷阱：長在地底下的「洋蔥表皮細胞」照不到陽光，雖然有細胞壁，但沒有綠色的葉綠體喔！</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STEPS = [
+      {
+        title: "🐟 Step 0：看懂題目 3(x - 2) = 2x + 5",
+        msg: "括號前面寫著「3」，代表 (x - 2) 這整包東西一共有 3 倍！我們要先把括號拆開。",
+        warn: "⚠️ 80% 同學常犯的錯：直接寫成 3x - 2 = 2x + 5（忘記後面的 -2 也要乘 3）！",
+        tip: "💡 記住口訣：「括號外數字，進門要跟裡面每一個人都握手！」",
+        svg: `
+          <rect x="35" y="40" width="490" height="84" rx="16" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="280" y="94" text-anchor="middle" fill="#f8fafc" font-size="36" font-weight="900">3 ( x - 2 )  =  2x + 5</text>
+          <rect x="65" y="158" width="185" height="95" rx="14" fill="#0f766e" fill-opacity="0.35" stroke="#2dd4bf" stroke-width="2.5"/>
+          <text x="157" y="198" text-anchor="middle" fill="#5eead4" font-size="18" font-weight="800">左式＝3 包 (x - 2)</text>
+          <text x="157" y="226" text-anchor="middle" fill="#cbd5e1" font-size="14">代表 (x-2)＋(x-2)＋(x-2)</text>
+          <rect x="310" y="158" width="185" height="95" rx="14" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa" stroke-width="2.5"/>
+          <text x="402" y="198" text-anchor="middle" fill="#93c5fd" font-size="18" font-weight="800">右式＝2x + 5</text>
+          <text x="402" y="226" text-anchor="middle" fill="#cbd5e1" font-size="14">天平兩邊永遠相等</text>
+        `
+      },
+      {
+        title: "🏹 Step 1：分配律雙箭頭展開！",
+        msg: "畫出兩條彩虹箭頭：① 3 × x = 3x；② 3 × (-2) = -6！整個方程式乾淨變成 3x - 6 = 2x + 5。",
+        warn: "🚨 紅箭頭最關鍵：正 3 乘以負 2 等於「-6」，不是「-2」！",
+        tip: "✅ 正確結果：3x - 6 = 2x + 5",
+        svg: `
+          <path d="M 138 66 Q 172 22 204 66" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 138 66 Q 198 6 254 66" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+          <text x="172" y="28" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">×x</text>
+          <text x="218" y="18" text-anchor="middle" fill="#fda4af" font-size="14" font-weight="800">×(-2)</text>
+          <text x="280" y="102" text-anchor="middle" fill="#f8fafc" font-size="34" font-weight="900">
+            <tspan fill="#fbbf24">3</tspan> ( <tspan fill="#38bdf8">x</tspan> <tspan fill="#fb7185">- 2</tspan> )  =  2x + 5
+          </text>
+          <text x="280" y="152" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="800">⬇ 兩路分開乘開 ⬇</text>
+          <rect x="65" y="176" width="430" height="72" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+          <text x="280" y="222" text-anchor="middle" fill="#6ee7b7" font-size="32" font-weight="900">3x - 6  =  2x + 5</text>
+          <text x="280" y="278" text-anchor="middle" fill="#fda4af" font-size="15" font-weight="800">✨ 3 × (-2) = -6 成功破除陷阱！</text>
+        `
+      },
+      {
+        title: "⚖️ Step 2：同類項搬家・過等號要變號！",
+        msg: "把右邊的 +2x 搬去左邊變「-2x」；把左邊的 -6 搬去右邊變「+6」，讓 x 跟數字各站一邊！",
+        warn: "⚠️ 跨過「=」這條橋就像通關變身：加號變減號、減號變加號！",
+        tip: "✅ 整理完成：3x - 2x = 5 + 6",
+        svg: `
+          <text x="280" y="84" text-anchor="middle" fill="#f8fafc" font-size="32" font-weight="900">
+            3x <tspan fill="#fb7185">- 6</tspan>  =  <tspan fill="#38bdf8">2x</tspan> + 5
+          </text>
+          <path d="M 326 98 Q 245 142 182 158" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="7 4"/>
+          <path d="M 205 98 Q 315 138 392 158" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-dasharray="7 4"/>
+          <text x="215" y="132" fill="#7dd3fc" font-size="14" font-weight="800">+2x 搬家 ➔ -2x</text>
+          <text x="315" y="132" fill="#fda4af" font-size="14" font-weight="800">-6 搬家 ➔ +6</text>
+          <rect x="65" y="168" width="430" height="72" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="280" y="214" text-anchor="middle" fill="#fde68a" font-size="32" font-weight="900">3x - 2x  =  5 + 6</text>
+          <text x="280" y="274" text-anchor="middle" fill="#cbd5e1" font-size="15" font-weight="700">未知數集中左邊，純數字集中右邊</text>
+        `
+      },
+      {
+        title: "🏆 Step 3：算出 x = 11 ＋ 自動代回驗算！",
+        msg: "3x 減 2x 剩下 1x，右邊 5 加 6 等於 11！最後代回原題驗算：左式 3×(11-2) = 27，右式 2×11+5 = 27，完全正確！",
+        warn: "🧪 高手好習慣：考卷剩時間一定代回原題算一次，100% 抓出粗心錯！",
+        tip: "🎉 x = 11（左式 27 ＝ 右式 27 驗算滿分！）",
+        svg: `
+          <rect x="130" y="42" width="300" height="74" rx="18" fill="#14532d" stroke="#4ade80" stroke-width="3"/>
+          <text x="280" y="90" text-anchor="middle" fill="#bbf7d0" font-size="38" font-weight="900">x = 11 ✅</text>
+          <rect x="52" y="148" width="215" height="118" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="159" y="182" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="800">代回原題「左式」</text>
+          <text x="159" y="214" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">3 × (11 - 2)</text>
+          <text x="159" y="244" text-anchor="middle" fill="#4ade80" font-size="20" font-weight="900">= 3 × 9 = 27</text>
+          <rect x="293" y="148" width="215" height="118" rx="14" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+          <text x="400" y="182" text-anchor="middle" fill="#fda4af" font-size="16" font-weight="800">代回原題「右式」</text>
+          <text x="400" y="214" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800">2 × 11 + 5</text>
+          <text x="400" y="244" text-anchor="middle" fill="#4ade80" font-size="20" font-weight="900">= 22 + 5 = 27</text>
+        `
+      }
+    ];
+
+    function setMathStep(idx) {
+      const s = STEPS[idx];
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("mBtn" + i).classList.toggle("active", i === idx);
+      }
+      document.getElementById("mathSvg").innerHTML = s.svg;
+      document.getElementById("coachTitle").textContent = s.title;
+      document.getElementById("coachMsg").textContent = s.msg;
+      document.getElementById("coachWarn").textContent = s.warn;
+      document.getElementById("coachTip").textContent = s.tip;
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabMath").classList.toggle("active", tab === "math");
+      document.getElementById("tabBio").classList.toggle("active", tab === "bio");
+      document.getElementById("panelMath").classList.toggle("active", tab === "math");
+      document.getElementById("panelBio").classList.toggle("active", tab === "bio");
+    }
+
+    setMathStep(0);
+  </script>
+</body>
+</html>

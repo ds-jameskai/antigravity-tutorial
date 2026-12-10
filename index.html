@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 雙軌學習學院｜選擇課程版本</title>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #64748b;
+      --teal: #2c9c97;
+      --teal-dark: #1d6f6b;
+      --teal-light: #b8ece9;
+      --kitty-pink: #f43f5e;
+      --kitty-soft: #ffe4e6;
+      --kitty-border: #fda4af;
+      --bg: linear-gradient(155deg, #ecfeff 0%, #f8fafc 48%, #fff1f2 100%);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    .wrap {
+      max-width: 1120px; margin: 0 auto; padding: 36px 24px 52px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .brand-badge {
+      background: #0f172a; color: #fff; font-weight: 800; font-size: 13px;
+      padding: 6px 14px; border-radius: 999px; letter-spacing: 0.4px;
+    }
+    .hero-head h1 {
+      margin: 8px 0 8px; font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; line-height: 1.25;
+      color: #0f172a;
+    }
+    .hero-head p {
+      margin: 0; font-size: 16px; color: var(--muted); line-height: 1.65; max-width: 760px;
+    }
+    .track-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .track-grid { grid-template-columns: 1fr; }
+    }
+    .track-card {
+      background: #ffffff; border-radius: 26px; padding: 28px 26px 26px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px;
+      border: 2.5px solid #e2e8f0; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative; overflow: hidden;
+    }
+    .track-card:hover { transform: translateY(-4px); box-shadow: 0 26px 56px rgba(15, 23, 42, 0.13); }
+    .track-card.student {
+      border-color: var(--teal-light);
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdfc 100%);
+    }
+    .track-card.adult {
+      border-color: var(--kitty-border);
+      background: linear-gradient(165deg, #ffffff 0%, #fff5f7 100%);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    }
+    .student .pill { background: #ccfbf1; color: var(--teal-dark); }
+    .adult .pill { background: var(--kitty-soft); color: #be123c; }
+    .status-chip {
+      font-size: 12.5px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+      background: #dcfce7; color: #166534;
+    }
+    .status-chip.plan { background: #fef3c7; color: #92400e; }
+    .mascot-row {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .avatar-box {
+      width: 82px; height: 82px; border-radius: 22px; flex-shrink: 0; padding: 4px;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; border: 2px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); overflow: hidden;
+    }
+    .avatar-box > img { width: 100%; height: 100%; object-fit: contain; }
+    .avatar-emoji { font-size: 42px; line-height: 1; }
+    .card-title { margin: 0; font-size: 24px; font-weight: 900; color: #0f172a; }
+    .card-sub { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .card-desc { margin: 0; font-size: 15px; line-height: 1.65; color: #334155; }
+    .feature-list {
+      margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;
+    }
+    .feature-list li {
+      background: rgba(255, 255, 255, 0.85); border: 1.5px solid #e2e8f0;
+      border-radius: 12px; padding: 9px 13px; font-size: 13.8px; font-weight: 600; color: #1e293b;
+    }
+    .student .feature-list li { border-color: #d5f3f1; }
+    .adult .feature-list li { border-color: #fecdd3; }
+    .progress-note {
+      font-size: 13.5px; font-weight: 800; color: var(--teal-dark);
+      background: #e6fffa; border-radius: 12px; padding: 9px 13px;
+    }
+    .adult .progress-note { color: #be123c; background: #ffe4e6; }
+    .cta-wrap {
+      margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 800;
+      text-decoration: none; cursor: pointer; transition: transform 0.15s, opacity 0.15s;
+      flex: 1; min-width: 170px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-student { background: var(--teal); color: #fff; box-shadow: 0 10px 24px rgba(44, 156, 151, 0.28); }
+    .btn-adult { background: var(--kitty-pink); color: #fff; box-shadow: 0 10px 24px rgba(244, 63, 94, 0.28); }
+    .btn-outline {
+      background: #fff; color: #334155; border: 1.5px solid #cbd5e1; flex: 0 0 auto; min-width: auto;
+      padding: 12px 16px; font-size: 13.5px;
+    }
+    .footer-tip {
+      background: rgba(255, 255, 255, 0.78); border: 1.5px solid #e2e8f0; border-radius: 18px;
+      padding: 16px 20px; font-size: 13.8px; color: #475569; line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero-head">
+      <h1>請選擇今天要學習的版本 🎯</h1>
+      <p>
+        同一套 Antigravity 知識工作平台，從「零基礎上手」到「深度自動化實戰」完全不重複！你可以從左邊的 <strong>🌱 新手版</strong> 輕鬆起步，破關後接著挑戰右邊的 <strong>🚀 進階版</strong>（或直接從進階版開始）。
+      </p>
+    </header>
+
+    <main class="track-grid">
+      <!-- 新手版 -->
+      <section class="track-card student">
+        <div class="card-top">
+          <span class="pill">🌱 新手版・零基礎快速上手</span>
+          <span class="status-chip">✅ 12 集完整製作完成</span>
+        </div>
+        <div class="mascot-row">
+          <div class="avatar-box" id="studentPortalAvatar">
+            <img src="assets/rig/body.png" alt="醜魚漢頓小老師" />
+          </div>
+          <div>
+            <h2 class="card-title">醜魚漢頓・新手入門館</h2>
+            <p class="card-sub">搭配 4 種配音＋20fps 對嘴動畫＋互動實作素材包</p>
+          </div>
+        </div>
+        <p class="card-desc">
+          專為完全沒接觸過桌面 AI Agent 的新手設計！用最生活化的方式帶你開箱介面、整理雜亂資料夾、做發音小遊戲、看懂 Markdown 筆記與錄音整理，零壓力建立滿滿成就感。
+        </p>
+        <ul class="feature-list">
+          <li>📚 12 集互動動畫課（含 1:1 介面導覽＆5 步驟全程實拍）</li>
+          <li>📁 內建搜題三件套、互動圖解 HTML 與放學收件匣素材包</li>
+          <li>🛡️ GEMINI.md、每週日隨機抽考排程與 AI 安全守則</li>
+        </ul>
+        <div class="progress-note" id="studentProgress">正在讀取新手版學習紀錄...</div>
+        <div class="cta-wrap">
+          <a class="btn btn-student" href="新手版/index.html">▶ 進入新手學習地圖</a>
+        </div>
+      </section>
+
+      <!-- 進階版 -->
+      <section class="track-card adult">
+        <div class="card-top">
+          <span class="pill">🚀 進階版・深度實戰與工程思維</span>
+          <span class="status-chip" style="background:#ffe4e6;color:#9f1239;">✅ 10 集完整製作完成</span>
+        </div>
+        <div class="mascot-row">
+          <div class="avatar-box" id="adultPortalAvatar" style="background:#fff0f3;border-color:#fecdd3;">
+            <img src="assets/kitty_rig/body.png" alt="Hello Kitty 小助教" />
+          </div>
+          <div>
+            <h2 class="card-title">Hello Kitty・進階實戰坊</h2>
+            <p class="card-sub">10 集深度攻略：Context 工程 × 資料管線 × 子代理編排</p>
+          </div>
+        </div>
+        <p class="card-desc">
+          接續新手版的完整進階篇！不重複基礎介面，直接切入高強度實戰：模型配額調度、工作區上下文工程、Excel/API 地端 Diff、BI 儀表板、公版套版、自製 Skill 與多子代理協作。
+        </p>
+        <ul class="feature-list">
+          <li>⚡ 模型階層調度（Neon / Carbon / Hydrogen / Claude）與 Quota 管理</li>
+          <li>📊 非結構化文件轉結構化 Markdown / BI 儀表板 / 公版 Word & PPT 套版</li>
+          <li>🤖 分層 Rules、/learn Skill、MCP Plugins、多子代理與生產機只讀守則</li>
+        </ul>
+        <div class="progress-note" id="advProgress">正在讀取進階版實戰紀錄...</div>
+        <div class="cta-wrap">
+          <a class="btn btn-adult" href="進階版/index.html">▶ 進入進階學習地圖</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/hangyodon_rig.js"></script>
+  <script src="assets/hellokitty_rig.js"></script>
+  <script>
+    (function () {
+      if (window.createHangyodonRig) {
+        const sRig = window.createHangyodonRig(document.getElementById("studentPortalAvatar"), "assets");
+        if (sRig) sRig.setMood("waving");
+      }
+      if (window.createHelloKittyRig) {
+        const aRig = window.createHelloKittyRig(document.getElementById("adultPortalAvatar"), "assets");
+        if (aRig) aRig.setMood("waving");
+      }
+      function readTrackProgress(key, el, emptyMsg, label, totalCount) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            el.textContent = emptyMsg;
+            return;
+          }
+          const st = JSON.parse(raw);
+          const watched = st.watched ? Object.keys(st.watched).filter((k) => st.watched[k]).length : 0;
+          let doneChallenges = 0;
+          if (st.checks) {
+            for (const k of Object.keys(st.checks)) {
+              const arr = st.checks[k] || [];
+              if (arr.length && arr.every(Boolean)) doneChallenges++;
+            }
+          }
+          el.textContent = `🏆 目前${label}進度：已觀看 ${watched} / ${totalCount} 集 ｜ 已完成 ${doneChallenges} 關實作徽章`;
+        } catch (e) {
+          el.textContent = emptyMsg;
+        }
+      }
+      readTrackProgress("hangyodon_ai_academy_v1", document.getElementById("studentProgress"), "🌱 尚未開始冒險：可從新手版 EP01 開箱介面出發！", "新手版", 12);
+      readTrackProgress("hellokitty_ai_academy_v1", document.getElementById("advProgress"), "🎀 尚未開始實戰：10 集全系列已就緒，可從進階 EP01 出發！", "進階版", 10);
+    })();
+  </script>
+</body>
+</html>

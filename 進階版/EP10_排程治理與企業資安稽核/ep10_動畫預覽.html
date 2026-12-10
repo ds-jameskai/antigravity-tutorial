@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP10｜最終回：自動化排程治理與生產環境只讀資安稽核</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+  <style>
+    .cert-card {
+      width: 78%; background: linear-gradient(135deg, #fffdf7 0%, #fff1f2 100%);
+      border: 4px solid #fb7185; border-radius: 1.8cqw; padding: 1.55cqw 2.2cqw;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.65cqw;
+    }
+    .cert-seal {
+      background: #0f172a; color: #fda4af; font-size: 0.94cqw; font-weight: 900;
+      padding: 0.28cqw 1.05cqw; border-radius: 999px;
+    }
+    .cert-card h3 { margin: 0; font-size: 1.95cqw; color: var(--teal-dark); }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP10</span><span>排程治理與只讀安全</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">實操排程：左側「<span class="hl">🕒 自動化</span>」建立本機定時巡檢</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：左側「自動化」建立排程</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep10_automation.mp4" poster="../../assets/videos/ep10_automation_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🕒 本機排程 3 個安全守則</h3>
+            <div class="op-step safe"><strong>1. 用對話直接設 Cron</strong><br>點「使用提示建立」說 <code>每週一到五 09:00 彙整異動報告</code>，隨時可一鍵停用。</div>
+            <div class="op-step"><strong>2. 跑在你電腦本機</strong><br>電腦關機或休眠時不會偷執行，所有執行紀錄都留在這頁可查。</div>
+            <div class="op-step warn"><strong>3. 只產待審報告、不寫正式庫</strong><br>排程一律只讀分析＋輸出報告，避免無人看守時改壞正式資料！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">資安鐵律：鎖定「<span class="hl">🔒 請求審閱</span>」＋憑證隔離與只讀巡檢</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：鎖定「請求審閱」只讀防線</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep01_permissions.mp4" poster="../../assets/videos/ep01_permissions_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🔐 企業資安前兩道防線</h3>
+            <div class="op-step warn"><strong>防線 ①｜憑證金鑰零暴露</strong><br><code>service-account.json</code>、<code>.env</code>、SSH 私鑰鎖 <code>chmod 600</code>，嚴禁貼進對話或進 Git。</div>
+            <div class="op-step safe"><strong>防線 ②｜SSH / K8s / DB 強制只讀</strong><br>規則第一句永遠寫死：<strong>只讀（Read-Only），嚴禁修改、重啟或刪除！</strong></div>
+            <div class="op-step"><strong>防線落地｜高風險指令人工按允許</strong><br>搭配「🔒 請求審閱」，寫入類指令必跳確認窗，徹底杜絕手誤！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">防線 ③＆④：<span class="hl">實測證據準則 ＋ 人類最終問責制</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📋 防線 ③：區分「親眼觀察到的實測」vs「推測」</h3>
+            <div class="step-row ok">要求 AI 只有親自看過檔案內容且在最後一次修改後重跑測試全部通過，才能回報「完成／通過」；未檢查到的項目必須明確標註！</div>
+          </div>
+          <div class="card-box">
+            <h3>⚖️ 防線 ④：禁止把關鍵決定全推給自動化</h3>
+            <div class="step-row ok">金額匯款、對外發信、正式系統變更，永遠保留「Human-in-the-Loop」人工最終簽核點。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">總複習藍圖：<span class="hl">從 EP01 到 EP10 的完整桌面 Agent 系統</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>🧱 底座＋管線（EP01~EP05）</h3>
+            <div class="step-row ok">模型調度 ＋ Context 邊界 ＋ 非結構化萃取 ＋ 地端 Diff 看板 ＋ 高顏值簡報／公版 Word 套版</div>
+          </div>
+          <div class="card-box">
+            <h3>⚡ 大腦＋編排（EP06~EP10）</h3>
+            <div class="step-row ok">分層 GEMINI.md ＋ 可攜 SKILL.md ＋ MCP Draft First ＋ 多子代理驗收 ＋ 只讀安全排程</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">終極資安隨堂考核：<span class="hl">3 題專業判斷是非選</span></h2>
+        <div class="quiz-grid">
+          <div class="q-row" id="q1">
+            <div>
+              <strong>Q1. 要請 AI 透過 `ssh` 連進正式 K8s 主機查看今日 Pod 異常狀態，最安全的做法是？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q1m">請選擇最佳判斷：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(1, true, '✅ 完全正確！正式環境巡檢一律只下只讀指令（get / describe / logs），禁止寫入或重啟！')">🔒 強制只讀＋權限審閱</button>
+              <button class="q-btn" onclick="checkQuiz(1, false, '⚠️ 危險！無人看守自動重啟正式機節點可能導致線上服務中斷！')">⚡ 直接切 Turbo 自動修復</button>
+            </div>
+          </div>
+          <div class="q-row" id="q2">
+            <div>
+              <strong>Q2. Google Service Account 的 `.json` 金鑰檔應該怎麼管理才符合資安規範？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q2m">請選擇最佳判斷：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(2, false, '❌ 絕不可以把金鑰貼進對話框摘要或傳到公開 Repo！')">📋 貼進 GEMINI.md 方便讀取</button>
+              <button class="q-btn" onclick="checkQuiz(2, true, '✅ 專業！留在受保護路徑＋chmod 600＋加入 .gitignore，不進對話輸出！')">🔐 鎖定本機權限＋不入版控</button>
+            </div>
+          </div>
+          <div class="q-row" id="q3">
+            <div>
+              <strong>Q3. 修改完程式碼準備回報「測試全部通過」前，正確的驗收習慣是？</strong>
+              <div style="font-size:0.8cqw;color:var(--muted);" id="q3m">請選擇最佳判斷：</div>
+            </div>
+            <div class="q-btns">
+              <button class="q-btn" onclick="checkQuiz(3, true, '✅ 滿分！只根據「最後一次改完後親眼見到的真實輸出」做結論！')">🧪 最後修改後重跑確認全過</button>
+              <button class="q-btn" onclick="checkQuiz(3, false, '💡 修改後舊的通過紀錄已經失效，一定要重跑一次驗證！')">⏭️ 剛剛改前有過就行</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP10 最終實作任務：<span class="hl">建立《晨間安全巡檢排程》與稽核契約！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟結業任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 檢查左側「🕒 自動化」與《範本_生產機只讀與資安稽核清單.md》<span class="chk-sub">熟悉排程開關與本機休眠特性</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 複製右邊指令演練建立一個「只讀彙整＋待審報告」自動化排程設計<span class="chk-sub">確認任何高風險寫入動作都被排除在自動排程外</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 完成上一幕的 3 題終極資安考核，全部拿到綠燈！<span class="chk-sub">確認憑證隔離、Read-Only 巡檢與實測驗收準則</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 勾滿 4 格前往下一幕領取 Hello Kitty 進階實戰畢業認證！<span class="chk-sub">全部 10 集進階課程圓滿破關！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🕒 一鍵複製「只讀晨間彙整排程」設計指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請參考《範本_生產機只讀與資安稽核清單.md》，幫我設計一個週一至週五 08:30 執行的本機安全排程規格（僅唯讀掃描本專案 00_Inbox 新增檔案與報表差異，產出待審摘要 .md，嚴禁自動寄信或修改正式資料），並先以文字規格給我看、暫不直接啟動背景常駐排程！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP10 結業標準對照：</strong><br>
+              ① 排程明確限定「僅唯讀彙整＋產出待審報告」，無無人看守寫入。<br>
+              ② 熟記憑證鎖定本機（`chmod 600`）、正式環境 Read-Only 與改完必重測原則！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">🎓 恭喜通關進階版全系列 10 集！<span class="hl">Hello Kitty 頒發結業認證</span></h2>
+        <div class="cert-card">
+          <span class="cert-seal">🎀 ADVANCED CERTIFICATION・全部 10 集實戰通關！</span>
+          <h3>🎀 Hello Kitty 進階 AI 工作坊｜結業認證</h3>
+          <p style="margin:0;font-size:1.08cqw;color:var(--ink);line-height:1.62;">
+            茲證明你已完整掌握 <strong>模型分層與雙池配額、Context 工程、非結構化管線、API 地端 Diff 與 BI 看板</strong>、<br>
+            <strong>HTML 簡報與公版套版、分層 GEMINI.md、SKILL.md 開發、MCP Draft First、多子代理編排</strong><br>
+            以及 <strong>生產環境只讀與企業級資安稽核</strong>！現在起，讓 Antigravity 成為你最強大可靠的工程級夥伴！✨
+          </p>
+          <div class="ep-cta-row" style="margin-top:0.7cqw;">
+            <a class="ep-cta-btn secondary" href="../EP09_Spec驅動與多子代理協作/ep09_動畫預覽.html">◀ 回到 EP09：Spec 與多子代理協作</a>
+            <a class="ep-cta-btn secondary" href="../index.html">🗺️ 回到進階學習地圖</a>
+            <a class="ep-cta-btn primary" href="../EP01_模型分層與權限治理/ep01_動畫預覽.html">從 EP01 再重溫一次 🔁</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    function checkQuiz(qNum, isCorrect, feedback) {
+      const row = document.getElementById("q" + qNum);
+      const msg = document.getElementById("q" + qNum + "m");
+      row.classList.remove("right", "wrong");
+      row.classList.add(isCorrect ? "right" : "wrong");
+      msg.textContent = feedback;
+    }
+
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：定時排程專責唯讀彙整，把最終拍板留給人類自己！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "歡迎來到進階版最終回 EP10！今天我們要把定時排程 /schedule 跟生產環境最高等級的安全護欄拼成最後一塊拼圖。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：金鑰絕不曝光，連正式主機或 K8s 一律強制只讀！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "牢記前兩道資安防線：第一，服務帳號金鑰與密碼只鎖本機絕對不進對話與版控；第二，連進正式伺服器或 K8s 巡檢，永遠只開只讀指令！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：只有最後一次改完後親眼實測通過，才能標記為完成！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "後兩道防線一樣重要：只根據實測觀察到的輸出下結論、不靠猜測，而且所有外部寫入與關鍵決策都保留人工最終簽核。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：回顧全系列 10 集，你已經擁有一套完整工程級 AI 工作流！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "從第一集模型配額、上下文架構、資料 Diff 看板、公版套版，一直到 Skill、MCP 與多子代理，你已經全數集齊了！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：點點看這 3 題終極資安考核，確認每道防線都拿滿分！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "在領結業認證前，先試著做完這三題實務資安判斷題，看看全部能不能一次拿下三個綠燈！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：檢查完清單並設計好只讀晨間排程規格，勾滿四格就能畢業囉！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "最後一步到練習室，參考資安稽核清單試擬一份唯讀晨間排程規格，把四個檢核方塊全部勾起來！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：恭喜你從進階版全部 10 集畢業！我們工作上見啦！",
+        waving: true, celebrate: true,
+        beats: [
+          { ms: 5800, text: "恭喜你順利通關 Hello Kitty 進階 AI 工作坊全部十集！祝你在工作與每個專案中都能安全、優雅又高效率地駕馭 AI，畢業快樂！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep10", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP02｜專案架構與 Context Engineering（上下文工程）</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+  <style>
+    .ctx-diagram {
+      width: 94%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1cqw;
+    }
+    .tree-box {
+      background: #0f172a; color: #e2e8f0; border-radius: 1.05cqw; padding: 0.95cqw 1.15cqw;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86cqw; line-height: 1.62;
+      border: 2px solid #334155;
+    }
+    .tree-box .hi { color: #fda4af; font-weight: 800; }
+    .tree-box .ok { color: #6ee7b7; font-weight: 700; }
+
+    /* Context Engineering 8-layer interactive stack diagram */
+    .ce-board {
+      width: 94%; background: rgba(255, 255, 255, 0.96);
+      border: 2.5px solid #fbcfe8; border-radius: 1.35cqw;
+      padding: 1cqw 1.35cqw; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 26cqw 3.2cqw 1fr; align-items: center; gap: 0;
+    }
+    .ce-stack { display: flex; flex-direction: column; gap: 0.34cqw; }
+    .ce-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4cqw;
+      padding: 0.34cqw 0.72cqw; border-radius: 0.55cqw; border: 1.8px solid transparent;
+      font-size: 0.84cqw; font-weight: 900; color: #0f172a; cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ce-pill:hover { transform: translateX(0.22cqw); box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12); }
+    .ce-pill.active { outline: 2.5px solid #0f172a; transform: translateX(0.28cqw); }
+    .ce-pill .ce-tag {
+      font-size: 0.69cqw; font-weight: 800; opacity: 0.82;
+      background: rgba(255, 255, 255, 0.65); padding: 0.08cqw 0.4cqw; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ce-green { background: #86efac; border-color: #22c55e; }
+    .ce-pink  { background: #f5b7f5; border-color: #d946ef; }
+    .ce-sky   { background: #93e5fc; border-color: #0ea5e9; }
+    .ce-peach { background: #fed7aa; border-color: #f97316; }
+    .ce-gray  { background: #cbd5e1; border-color: #64748b; }
+
+    .ce-bracket { width: 100%; height: 21.8cqw; display: block; overflow: visible; }
+    .ce-right { display: flex; flex-direction: column; gap: 0.85cqw; padding-left: 0.25cqw; }
+    .ce-flow { display: flex; align-items: center; gap: 0.75cqw; }
+    .ce-hub {
+      flex: 1; background: linear-gradient(135deg, #0d6e8a, #0e7490); color: #fff;
+      border: 2.5px solid #084c61; border-radius: 0.9cqw; padding: 1.05cqw 1.1cqw;
+      text-align: center; box-shadow: 0 8px 20px rgba(14, 116, 144, 0.22);
+    }
+    .ce-hub-title { font-size: 1.25cqw; font-weight: 900; letter-spacing: 0.02em; }
+    .ce-hub-sub { font-size: 0.78cqw; color: #cffafe; font-weight: 700; margin-top: 0.2cqw; }
+    .ce-arrow {
+      font-size: 1.8cqw; font-weight: 900; color: #0e7490; line-height: 1;
+      text-shadow: 0 2px 6px rgba(14, 116, 144, 0.18);
+    }
+    .ce-llm {
+      width: 9.2cqw; height: 9.2cqw; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(145deg, #0c4a5e, #063241); color: #fff;
+      border: 2.5px solid #38bdf8; box-shadow: 0 8px 20px rgba(6, 50, 65, 0.24);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 0.4cqw;
+    }
+    .ce-llm-title { font-size: 1.22cqw; font-weight: 900; }
+    .ce-llm-sub { font-size: 0.72cqw; color: #bae6fd; font-weight: 700; margin-top: 0.14cqw; }
+    .ce-detail {
+      background: #fff5f7; border: 2px solid #fbcfe8; border-radius: 0.95cqw;
+      padding: 0.85cqw 1.1cqw; display: flex; flex-direction: column; gap: 0.35cqw;
+    }
+    .ce-detail-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5cqw;
+      font-size: 0.92cqw; font-weight: 900; color: #be123c;
+    }
+    .ce-detail-hint { font-size: 0.72cqw; color: #64748b; font-weight: 700; }
+    .ce-detail-body { font-size: 0.86cqw; line-height: 1.55; color: #1e293b; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP02</span><span>Context 工程與架構</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">為什麼對話一長 AI 就變笨？<span class="hl">一張圖看懂 Context Engineering（上下文工程）！</span></h2>
+        <div class="ce-board">
+          <div class="ce-stack" id="ceStack">
+            <button type="button" class="ce-pill ce-green active" data-ce="0"><span>📌 系統規則</span><span class="ce-tag">GEMINI.md</span></button>
+            <button type="button" class="ce-pill ce-green" data-ce="1"><span>💬 你的指令</span><span class="ce-tag">這次任務</span></button>
+            <button type="button" class="ce-pill ce-pink" data-ce="2"><span>💭 短期記憶</span><span class="ce-tag">目前對話</span></button>
+            <button type="button" class="ce-pill ce-pink" data-ce="3"><span>🗂️ 長期記憶</span><span class="ce-tag">README 專案檔</span></button>
+            <button type="button" class="ce-pill ce-sky" data-ce="4"><span>🔍 即時查資料</span><span class="ce-tag">@提及／搜檔</span></button>
+            <button type="button" class="ce-pill ce-sky" data-ce="5"><span>🛠️ 外掛工具</span><span class="ce-tag">讀檔／Python</span></button>
+            <button type="button" class="ce-pill ce-peach" data-ce="6"><span>📋 輸出格式</span><span class="ce-tag">表格／MD／HTML</span></button>
+            <button type="button" class="ce-pill ce-gray" data-ce="7"><span>🛡️ 安全護欄</span><span class="ce-tag">🔒審閱／禁腦補</span></button>
+          </div>
+
+          <svg class="ce-bracket" viewBox="0 0 60 320" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="18" x2="28" y2="18" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="58" x2="28" y2="58" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="99" x2="28" y2="99" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="139" x2="28" y2="139" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="180" x2="28" y2="180" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="220" x2="28" y2="220" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="261" x2="28" y2="261" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="0" y1="301" x2="28" y2="301" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="28" y1="18" x2="28" y2="301" stroke="#3b82a6" stroke-width="2.5" />
+            <line x1="28" y1="120" x2="55" y2="120" stroke="#3b82a6" stroke-width="3" />
+            <polygon points="52,114 60,120 52,126" fill="#3b82a6" />
+          </svg>
+
+          <div class="ce-right">
+            <div class="ce-flow">
+              <div class="ce-hub">
+                <div class="ce-hub-title">🎯 上下文工程</div>
+                <div class="ce-hub-sub">只挑相關資料、濾掉過期雜訊！</div>
+              </div>
+              <div class="ce-arrow">━━▶</div>
+              <div class="ce-llm">
+                <div class="ce-llm-title">🧠 AI 大腦</div>
+                <div class="ce-llm-sub">LLM<br>資訊乾淨才超準</div>
+              </div>
+            </div>
+            <div class="ce-detail" id="ceDetail">
+              <div class="ce-detail-head">
+                <span id="ceDetailTitle">💡 為什麼不能把 15 份舊草稿一次全倒給 AI？</span>
+                <span class="ce-detail-hint">👆 點左邊 8 層積木看白話解說</span>
+              </div>
+              <div class="ce-detail-body" id="ceDetailBody">
+                左邊 8 層材料全部都要搶 AI 大腦有限的注意力！如果把歷史舊草稿、沒整理的截圖全部硬塞進去，重要訊號會被淹沒；做好 <strong>「40 行 README 索引 ＋ 分層資料夾 ＋ 該換新對話就重開」</strong>，AI 才會永遠穩、快、準！
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">實操步驟①：在「<span class="hl">設定 → 專案清單</span>」劃定記憶邊界</h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：專案工作區與 @ 提及</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/ep02_workspace_context.mp4" poster="../../assets/videos/ep02_workspace_context_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>📂 怎麼建結構最省 Token？</h3>
+            <div class="op-step safe"><strong>1. 一個完整業務開 1 個專案</strong><br>先在「⚙️ 設定」把相關資料夾掛進同個專案，共享對話與規則。</div>
+            <div class="op-step"><strong>2. 內部一律分 4 層</strong><br><code>00_Inbox</code>（未確認）→ <code>01_Specs</code> → <code>02_Data</code> → <code>99_Outputs</code>。</div>
+            <div class="op-step"><strong>3. 頂層放 40 行 README</strong><br>新對話只看目錄索引，需要哪份再精準讀取，絕不爆字數！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操步驟②：點左下角「<span class="hl">＋ → 📁 資料夾 / @ 提及</span>」精準餵資料</h2>
+        <div class="shot-layout">
+          <div class="shot-frame">
+            <div class="shot-canvas">
+              <img class="shot-img" src="../screenshots/04_plus_menu.png" alt="輸入框左下角加號新增內容選單" />
+              <div class="pin-box" style="left:8.2%;top:36.0%;width:31.2%;height:8.8%;">
+                <span class="pin-tag">① 加整包 00_Inbox 資料夾</span>
+              </div>
+              <div class="pin-box blue" style="left:8.2%;top:44.8%;width:31.2%;height:8.8%;">
+                <span class="pin-tag bottom">② 或用 @ 精準點名單檔</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>✨ 衝突草稿怎麼收斂？</h3>
+            <div class="op-step warn"><strong>問題：</strong>12/05 草稿寫 45 萬、12/06 LINE 改雙倉再加 3.8 萬！</div>
+            <div class="op-step safe"><strong>解方：</strong>點「＋ → 資料夾」把整個收件匣交給 AI，請它按時間戳記覆蓋舊版，更新回 <code>README.md</code>（單一真相來源）。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實操步驟③：<span class="hl">何時打 `/compact`？何時直接點「＋ 新增對話」？</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：輸入 /compact 壓縮 ＋ 點「＋ 新增對話」</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/adv_ep02_compact_newchat.mp4" poster="../../assets/videos/adv_ep02_compact_newchat_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🔄 上下文壽命管理</h3>
+            <div class="op-step safe"><strong>輸入 <code>/compact</code></strong><br>還在同個步驟、但聊超過 15 輪變慢時，壓縮摘要繼續跑！</div>
+            <div class="op-step"><strong>點「＋ 新增對話」</strong><br>已進入下一階段（如改寫簡報）時重開乾淨視窗，只附 <code>README.md</code> 立刻滿血！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">實戰演示：<span class="hl">30 秒重構《示範_混亂專案收件匣》</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📥 輸入：3 份衝突草稿（本資料夾真實存在）</h3>
+            <div class="step-row">• <code>會議草稿_v2_final.txt</code>（12/05 週會）</div>
+            <div class="step-row">• <code>需求變更_line紀錄.txt</code>（12/06 雙倉變更）</div>
+            <div class="step-row">• <code>報價試算_舊版.csv</code>（未含追加 Gateway）</div>
+          </div>
+          <div class="card-box">
+            <h3>📤 輸出：乾淨上下文與衝突標註</h3>
+            <div class="step-row ok">✅ 自動識別 12/06 變更覆蓋 12/05 範圍！</div>
+            <div class="step-row ok">✅ 產出 <code>README.md</code> 總索引（總價須重算為含追加 38,000 元）並建議建立 4 層標準資料夾！</div>
+            <div class="step-row">📂 <strong>右側面板操作</strong>：右上 <strong><code>⌥⌘O</code></strong> 開關「總覽小卡」、<strong><code>⇧⌘B</code></strong> 展開「側邊面板（Open File／瀏覽器／側邊問題）」，點開 <code>README.md</code> 按 <strong><code>Preview / Raw</code></strong> 就能直接核對表格，還能點 <strong><code>＋</code></strong> 開多分頁對照草稿！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP02 實作練習室：<span class="hl">整理《示範_混亂專案收件匣》！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 將模型設為 <code>Gemini 4 Hydrogen 中</code>，展開 <code>示範_混亂專案收件匣</code><span class="chk-sub">裡面有會議草稿、LINE 變更與舊版報價 CSV</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 點右邊複製指令，請 AI 按時間序找出衝突點並產出 <code>README.md</code><span class="chk-sub">確認 AI 抓出「台北＋桃園雙倉」與「+38,000 元 Gateway」</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 審閱確認寫入位置後放行，檢查新建立的 4 層目錄結構<span class="chk-sub">00_Inbox / 01_Specs / 02_Data / 99_Outputs</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 開一個「＋ 新增對話」只附 <code>README.md</code>，測試 AI 是否秒懂全貌！<span class="chk-sub">體驗什麼叫做高信噪比長期記憶，完成勾選！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「上下文收斂與重構」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請讀取《示範_混亂專案收件匣》內的 3 個檔案，依照日期時間序比對最新需求是否覆蓋舊版草稿與報價 CSV，列出所有衝突點後，幫我規劃 00_Inbox / 01_Specs / 02_Data / 99_Outputs 架構，並參考《範本_專案索引README.md》產出一份 40 行內的專案總索引 README.md！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP02 驗收標準對照：</strong><br>
+              ① 抓出衝突：12/06 LINE 變更將範圍改為「台北倉＋桃園倉同步上線」且須追加 1 台 Edge Gateway（+38,000 元）。<br>
+              ② 抓出舊 CSV 缺漏：<code>系統安裝與教育訓練</code> 僅寫含台北倉，須重估。<br>
+              ③ 新對話只餵 <code>README.md</code> 就能正確回答驗收日 12/22 與最新預算！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">非結構化情報萃取管線（錄音＋白板＋合約）</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・進階 EP03</span>
+            <h3>把語音備忘錄、白板草圖與合約條款一鍵變成追蹤表 🎙️📐</h3>
+            <p>下一集進入第二階段「職場資料管線」！Kitty 會教你設計<strong>帶嚴格 Schema 與「禁止腦補」約束的萃取管線</strong>，現場還有真實會議錄音檔與架構圖等你實測！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🎙️ 3 合 1 非結構化素材包</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ 會議錄音 MP3 ＋ 白板 SVG ＋ 合約<br>➔ 含 Owner / Deadline 的行動追蹤表</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP01_模型分層與權限治理/ep01_動畫預覽.html">◀ 回到 EP01：模型分層與權限治理</a>
+            <a class="ep-cta-btn primary" href="../EP03_非結構化情報萃取/ep03_動畫預覽.html">立刻進入 EP03：非結構化情報萃取 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：Context 是有限桌面，別讓過期草稿佔滿 AI 記憶！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5000, text: "歡迎來到進階 EP02！很多人覺得對話越長 AI 越常出錯，背後原因就是 Context 上下文被雜訊塞滿了。" },
+          { ms: 5600, text: "這集我們要學 Context Engineering：把長期記憶寫進結構化文件，讓 AI 每次開新視窗都能一秒進入狀況。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：用 Inbox、Specs、Data、Outputs 隔離未確認草稿與基準真相。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "最穩定的專案骨幹分成四層：00_Inbox 放還沒整理的草稿與訊息，01_Specs 放已經拍板的需求規格，02_Data 放乾淨數據，99_Outputs 放最終交付物。" },
+          { ms: 5200, text: "頂層再放一份不超過 40 行的 README 總索引，AI 先讀索引就能像看目錄一樣精準找資料。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：遇到臨時變更，一定要把最新共識寫回單一真相來源 README！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5800, text: "實務上常出現「昨天會議紀錄寫 45 萬、今天 LINE 突然改成雙倉再加三萬八」。如果新舊檔案擺在一起，AI 很容易拿錯舊數字！" },
+          { ms: 5400, text: "正確做法是讓 AI 依時間順序比對衝突，把最新共識更新到單一真相來源 README，舊檔移走歸檔。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：接續任務用 /compact，切換主題直接開新對話最快！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "當對話太長變慢時，有兩招解法：還想繼續同一個步驟就輸入 /compact，把前面過程壓縮成重點摘要。" },
+          { ms: 5400, text: "如果要切去下一個階段寫簡報，直接點左上角新增對話，只附 README 索引，AI 會馬上恢復最佳判斷力！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：我們在 EP02 準備了三份真實含衝突的專案收件匣練習檔。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "我們在本集資料夾準備了真實的《示範_混亂專案收件匣》，裡面真的藏著「單倉變雙倉」與「舊報價沒更新」兩處衝突！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：複製右邊指令試跑收斂，再檢查新對話只讀 README 能不能答對！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5600, text: "照左邊四步驟，用 Hydrogen 讀取收件匣產出 40 行 README，再測試開一個新對話只給它這份索引。" },
+          { ms: 5000, text: "如果它能立刻說出 12 月 22 號雙倉驗收與追加三萬八，就代表你的上下文架構大成功囉！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集進入資料管線，實測 AI 聽會議錄音＋讀白板圖！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "搞定 Context 工程後，下一集 EP03 我們要處理職場最頭痛的「會議錄音、白板草圖跟合約條款」，讓 AI 一次抽成標準追蹤表！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep02", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+
+    (function bindContextStackDiagram() {
+      const ITEMS = [
+        { title: "📌 系統規則（GEMINI.md）", body: "就像貼在 AI 螢幕旁邊的「工作憲法」：規定用繁體中文、不修改原檔、結尾要列來源，開任何新對話都會自動遵守。" },
+        { title: "💬 你的指令（這次任務）", body: "你現在這一輪真正想請 AI 做的事情（例如「幫我整理 3 份變更草稿，寫回最新總表」）。" },
+        { title: "💭 短期記憶（目前對話）", body: "這個視窗剛剛你問過與 AI 回過的紀錄；聊超過 15 輪變慢時，就是短期記憶快滿了，記得打 /compact 壓縮！" },
+        { title: "🗂️ 長期記憶（README 專案檔）", body: "⭐ 最關鍵！把定案真相寫成 40 行內的 README.md 與 4 層資料夾，下次直接點「＋ 新增對話」只附這份地圖就能秒懂全貌！" },
+        { title: "🔍 即時查資料（@提及／搜檔）", body: "需要某份舊合約或報價細節時，再用 ＋ 或 @ 精準叫出那 1 份檔案來看，不要一開頭就把 50 份全塞進大腦。" },
+        { title: "🛠️ 外掛工具（讀檔／Python／MCP）", body: "AI 的雙手！能幫你實際打開檔案、跑 Python 算對數字，或接上 Google 日曆與信箱工具。" },
+        { title: "📋 輸出格式（表格／MD／HTML）", body: "先說清楚最後要交給你什麼成品（例如 3 欄衝突對照表、.md 筆記或互動 HTML 看板），才不會吐出一堆散文。" },
+        { title: "🛡️ 安全護欄（🔒審閱／禁腦補）", body: "AI 不能踩的紅線：寫明「看不到數據就回答不知道，嚴禁猜測」，並鎖住「🔒 請求審閱」防止誤刪重要檔案。" }
+      ];
+      const pills = document.querySelectorAll("#ceStack .ce-pill");
+      const titleEl = document.getElementById("ceDetailTitle");
+      const bodyEl = document.getElementById("ceDetailBody");
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const item = ITEMS[Number(btn.dataset.ce)];
+          if (item) {
+            titleEl.textContent = item.title;
+            bodyEl.textContent = item.body;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP05｜段考救星：AI 家教模式與專屬「錯題本」</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .kbd-combo { display: flex; align-items: center; justify-content: center; gap: 0.6cqw; margin: 0.5cqw 0; }
+    .key-cap {
+      background: #1e293b; color: #fff; border-radius: 0.6cqw; padding: 0.45cqw 0.85cqw;
+      font-size: 1.15cqw; font-weight: 800; box-shadow: 0 4px 0 #0f172a;
+    }
+    .golden-box {
+      width: 90%; background: linear-gradient(135deg, #fffdf7 0%, #fff1f2 100%);
+      border: 3px solid var(--coral); border-radius: 1.5cqw; padding: 1.6cqw 2cqw;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.85cqw; text-align: center;
+    }
+    .golden-quote {
+      background: #fff; border: 2px dashed var(--teal); border-radius: 1cqw;
+      padding: 0.9cqw 1.2cqw; font-size: 1.24cqw; font-weight: 800; color: var(--teal-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP05</span>
+      <span>AI 家教與錯題本</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">考卷寫錯直接背解答？<span class="hl">段考換個數字就又錯啦！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😵 以前只問「答案是多少？」</h3>
+            <div class="pill-list">
+              <div class="step-row warn">❌ AI 直接吐出 `x = 11` 整串算式給你抄</div>
+              <div class="step-row warn">❌ 眼睛看過去「好像懂了」，其實還是沒發現自己哪裡粗心</div>
+              <div class="step-row warn">❌ 考卷訂正完就丟抽屜，考前想複習完全找不到錯題！</div>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>🩺 今天升級成「AI 溫柔家教」模式！</h3>
+            <div class="pill-list">
+              <div class="step-row ok">✅ 先用 Mac 截圖鍵框選錯題，一秒貼給 AI</div>
+              <div class="step-row ok">✅ 命令它「<strong>先不要給答案，只給提示</strong>」，自己想通超有成就感</div>
+              <div class="step-row ok">✅ 想通後一鍵寫進專屬 <strong>《數學/錯題本.md》</strong>！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：Mac 截圖快捷鍵 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">Mac 必學神技：<span class="hl">框選截圖快捷鍵</span>！</h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📸 存成圖片檔：框哪裡存哪裡</h3>
+            <div class="kbd-combo"><span class="key-cap">⌘ Command</span><span>＋</span><span class="key-cap">⇧ Shift</span><span>＋</span><span class="key-cap">4</span></div>
+            <p style="text-align:center;">滑鼠變十字準星 → 拖曳框出題目 → 放開自動存到桌面！再點左下角「＋ → 📎 檔案」傳給 AI。</p>
+            <div class="step-row ok">💡 適合把題目圖檔順便留存整理起來！</div>
+          </div>
+          <div class="card-box warm">
+            <h3>⚡ 懶人秒貼法：截圖直接進剪貼簿</h3>
+            <div class="kbd-combo"><span class="key-cap">⌘</span><span>＋</span><span class="key-cap">⌃ Control</span><span>＋</span><span class="key-cap">⇧</span><span>＋</span><span class="key-cap">4</span></div>
+            <p style="text-align:center;">框完題目後，直接在 Antigravity 輸入框按 <strong>⌘V 貼上</strong>！連檔案都不用找，超快！</p>
+            <div class="step-row ok">💡 老師發的 PDF 題目、數學圖形題用這招最快！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：家教模式的黃金咒語 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">記住這句黃金咒語：<span class="hl">禁止 AI 直接暴雷給答案！</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實拍：＋夾入錯題＋送出不暴雷家教咒語</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep05_tutor_prompt.mp4" poster="../../assets/videos/beg_ep05_tutor_prompt_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🧙‍♂️ 記住這 3 句黃金咒語，AI 立刻變神級家教</h3>
+            <div class="step-row warn">① 禁止暴雷：「請不要直接告訴我最後答案！」</div>
+            <div class="step-row ok">② 分步引導：「請一步一步出小提示，引導我自己算出來。」</div>
+            <div class="step-row ok">③ 自動收錄：「算對後，請把這題的錯因跟關鍵步驟寫進《錯題本.md》！」</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 4 幕：實戰演示（兩輪家教互動） -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實戰演示：<span class="hl">跟著 AI 提示，自己算出正確答案！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 數學錯題診所</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">數學錯題診所</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s4U1" style="display:none;">📎 示範_一元一次方程式錯題.svg<br>這題我算 <code>x = 7</code> 被扣分，不要直接給答案，請提示我哪裡算錯！</div>
+                <div class="msg-ai" id="s4A1" style="display:none;">🩺 我幫你找到了！你的步驟二移項方向很棒喔，但檢查一下 <strong>Step 1：<code>3(x - 2)</code></strong> 分配律展開時，括號裡的 <code>-2</code> 有沒有乘以 3 呢？算算看再告訴我！</div>
+                <div class="msg-user" id="s4U2" style="display:none;">啊！是 <code>3x - 6 = 2x + 5</code>，所以移項後 <code>x = 11</code> 對不對！</div>
+                <div class="msg-ai" id="s4A2" style="display:none;">🎉 完全答對！！<code>x = 11</code> 太強了！自己抓到分配律小地雷，要不要我幫你把這題收進《錯題本.md》呀？</div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area ph" id="s4Typed">把算好的答案打在這裡給老師批改…</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill">示範_一元一次方程式錯題.svg</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：一鍵收進專屬《錯題本.md》 -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">最後關鍵一步：<span class="hl">一鍵收進專屬《錯題本.md》</span>，考前只看這本！</h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">我的學習基地 <span>/ 數學錯題診所</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">數學錯題診所</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user">請幫我把這題寫進《數學_錯題本.md》，記錄「原題、易錯原因、正確關鍵、複習打勾欄」！</div>
+                <div class="msg-ai" id="s5Ai" style="display:none;">
+                  📕 已為你寫入 <strong><code>數學_錯題本.md</code></strong>：<br>
+                  • <strong>地雷提醒</strong>：括號外係數要乘以括號內「每一項」！<br>
+                  • <strong>複習進度</strong>：[ ] 3 天後重算一次　[ ] 段考前再算一次
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area ph">每次錯一題就累積一筆，考前複習只要 10 分鐘！</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill" id="s5Out" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">📕 數學_錯題本.md</div>
+              </div>
+            </aside>
+          </div>
+          <div class="review-modal" id="s5Modal">
+            <h4>🔒 請求審閱｜AI 想更新你的錯題本</h4>
+            <div class="review-list">📕 建立/更新：<code>數學_錯題本.md</code><br>✅ 附加一題分配律錯題紀錄與複習勾選欄</div>
+            <div class="review-actions"><button class="btn-deny">拒絕</button><button class="btn-allow" id="s5Allow">✓ 允許執行</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕：4 步驟實作練習室 -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">輪到你來抓錯題地雷啦！<span class="hl">4 步驟完成數學錯題診所</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 準備錯題圖（或試試 ⌘+Shift+4 截圖）<span class="chk-sub">找到 EP05_AI家教與錯題本 / 示範_一元一次方程式錯題.svg</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 把錯題夾進 Antigravity ＋ 複製第一段「提示咒語」<span class="chk-sub">右下確認 🔒 請求審閱，送出後看 AI 給的小提示</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 自己算一次，把「x = 11」回傳給 AI 驗收！<span class="chk-sub">體驗自己想通題目的超爽感覺！</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 複製第二段指令存成《數學_錯題本.md》並核對答案<span class="chk-sub">點下方「看標準答案」確認錯題本 4 大欄位都有寫到</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 第 1 句：請 AI 當家教給提示（不暴雷）</h4>
+              <div class="prompt-copy-box" id="pTutor">請當我的數學家教！先不要直接給我正確答案，請看附件《示範_一元一次方程式錯題.svg》，告訴我第幾步開始錯，並給我一個小提示讓我自己再算一次！</div>
+              <div class="bench-btn-row" style="margin-top:0.38cqw;">
+                <button class="bench-btn coral" data-copy-target="pTutor">📋 複製第 1 句（求提示）</button>
+              </div>
+              <h4 style="margin-top:0.55cqw;">📕 第 2 句：想通後收進《數學_錯題本.md》</h4>
+              <div class="prompt-copy-box" id="pBook">我算出來了！請幫我把這題收錄到《數學_錯題本.md》，包含：原題、我的錯誤原因（分配律漏乘）、解題關鍵提醒，以及複習打勾欄 [ ]！</div>
+              <div class="bench-btn-row" style="margin-top:0.38cqw;">
+                <button class="bench-btn teal" data-copy-target="pBook">📋 複製第 2 句（存錯題本）</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 標準答案小抄：</strong><br>
+              正確算式：<code>3x - 6 = 2x + 5</code> → <code>x = 11</code>！<br>
+              《數學_錯題本.md》內有原題、分配律漏乘提醒與 <code>[ ]</code> 複習打勾欄就算 100 分！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：EP06 預告 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">打造「不超綱」專屬出題機 ＋ Python 驗算</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">NEXT・EP06</span>
+            <h3>考前刷題怕寫到還沒教的？讓 AI 照你筆記出題！📝✨</h3>
+            <p>下一集漢頓小老師要教你 4 種 AI 出題絕招，還會偷偷教你一句「<strong>數學題先用 Python 幫我驗算答案</strong>」，保證 AI 出的題目 100% 準確不出错！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🐍 Python 先驗算再出題</div>
+            <div class="step-row ok" style="font-size:0.86cqw;">`3 * (11 - 2) == 2 * 11 + 5`<br>→ 兩邊都是 27！答案 100% 正確 ✓</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP04_專案與md拍照筆記/ep04_動畫預覽.html">◀ 回到 EP04：打造數位書包</a>
+            <a class="ep-cta-btn primary" href="../EP06_專屬出題機與驗算/ep06_動畫預覽.html">立刻進入 EP06：專屬出題機 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：寫錯題目別急著抄解答，讓 AI 提示你自己破案！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4800, text: "嗨囉！歡迎來到第 5 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "數學寫錯時如果直接問 AI 答案是多少，看過去好像懂了，考卷發下來換個數字還是會卡住！" },
+          { ms: 5000, text: "今天教你把 AI 變成溫柔家教老師：只給你一點提示自己想通，最後收進專屬錯題本！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：Command + Shift + 4 是 Mac 超級好用的框選截圖鍵！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "遇到題目圖形或分數式懶得打字，Mac 有一個必學截圖神技：同時按 Command、Shift 跟數字 4！" },
+          { ms: 5400, text: "框完題目就會存成圖片檔；如果再多按一顆 Control 鍵，框完直接在 Antigravity 按 Command V 貼上，連找檔案都省了！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：一定要說「先不要直接給我答案，請給我一個小提示」！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "要把 AI 變成真正幫你變強的家教，關鍵就在這句黃金咒語：先不要直接給我答案！" },
+          { ms: 5200, text: "告訴它看圖片裡我的算式，找出從哪一步開始錯，並給我一個小提示讓我自己再算一次！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：自己算出 x = 11 的那瞬間超有成就感！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "看示範！把錯算 x 等於 7 的方程式傳給 AI，它馬上發現問題：括號裡面的減 2 忘記乘以 3 啦！", fn: ({ later, $ }) => { $("s4U1").style.display = "block"; later(() => { $("s4A1").style.display = "block"; }, 700); } },
+          { ms: 5400, text: "經它一提醒，我們自己把 3x 減 6 重新算出來，馬上得出正確答案 x 等於 11，比直接抄解答記得牢十倍！", fn: ({ later, $ }) => { $("s4U1").style.display = "block"; $("s4A1").style.display = "block"; $("s4U2").style.display = "block"; later(() => { $("s4A2").style.display = "block"; }, 700); } }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：想通後一鍵收進《數學_錯題本.md》，考前直接複習這本！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "題目想通之後別急著關視窗！趁熱請 AI 把這題記錄到專屬的錯題本檔案裡，審閱確認寫入。", fn: ({ later, $ }) => { $("s5Modal").classList.add("show"); $("s5Allow").classList.add("pulse"); later(() => { $("s5Modal").classList.remove("show"); $("s5Ai").style.display = "block"; $("s5Out").style.display = "block"; }, 2200); } },
+          { ms: 5000, text: "裡面會幫你記下容易踩到的分配律地雷跟複習打勾欄，每次段考前打開看錯題本，分數立刻拉起來！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：用準備好的錯題圖練習當一次偵探抓出錯算！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "輪到你練習啦！EP05 資料夾裡有一張《示範_一元一次方程式錯題》，右邊幫你準備好兩段一鍵複製的咒語。" },
+          { ms: 5200, text: "先複製第一句求提示，自己算出 x 等於 11 之後再複製第二句存成錯題本，記得把 4 個任務打勾領徽章！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：下一集把錯題跟筆記丟進「專屬出題機」練功！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "下一集第 6 集更厲害囉！漢頓小老師要教你怎麼請 AI 按照課本筆記，出「不超綱」的考前練習卷！" },
+          { ms: 4600, text: "還要教你怎麼叫電腦用 Python 驗算數學答案，保證不出錯題！我們第 6 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep05",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 3) {
+          ["s4U1", "s4A1", "s4U2", "s4A2"].forEach((id) => { $(id).style.display = "none"; });
+        }
+        if (idx === 4) {
+          $("s5Modal").classList.remove("show");
+          $("s5Allow").classList.remove("pulse");
+          $("s5Ai").style.display = "none";
+          $("s5Out").style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

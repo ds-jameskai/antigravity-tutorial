@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>進階 EP09｜Spec-Driven 微工具開發與多子代理並行協作</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <link rel="stylesheet" href="../adv_theme.css" />
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+    <div class="ep-pill"><span class="tag">進階 EP09</span><span>Spec 與多子代理協作</span></div>
+
+    <div class="scenes">
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">第四階段！<span class="hl">複雜專案如何「一次做對」又不塞爆對話？</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>😵 單人單線硬幹的兩大極限</h3>
+            <div class="step-row warn">1. 沒先寫規格就直接開寫程式，改三次就前後矛盾、越改越爛！</div>
+            <div class="step-row warn">2. 把法務、財務、技術幾十份文件全丟給同一個主對話看，上下文瞬間塞爆遺漏細節。</div>
+          </div>
+          <div class="adv-dark-card">
+            <h3>🎀 進階兩大架構絕招</h3>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">① <strong>Spec-Driven 規格驅動</strong>：先寫 <code>Spec.md</code> ＋驗收標準，再動工開發！</div>
+            <div class="step-row" style="background:#1e293b;border-color:#334155;color:#f8fafc;">② <strong>Subagents 多子代理並行</strong>：獨立 Context 分頭讀取與驗證，再回傳精華給主視窗！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">Spec-Driven 四步流水線：<span class="hl">藍圖先對齊，開發零返工</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📐 一份合格 Spec 只要有這 3 段</h3>
+            <div class="step-row ok">1. <strong>目標與輸入／輸出契約</strong>（吃什麼格式、吐什麼結果）<br>2. <strong>邊界與不可觸犯條件</strong>（不修改原檔）<br>3. <strong>可執行驗收標準</strong>（怎麼測才算過關）</div>
+          </div>
+          <div class="card-box">
+            <h3>🧪 開發流程怎麼跑？</h3>
+            <div class="step-row">先開 <code>/plan</code> 模式用高階模型定好 Spec → 切換實作寫腳本 → 用自動化測試逐條核對 Acceptance Criteria！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">實操看現場：右側面板同步運轉的 <span class="hl">「子代理」與「背景任務」</span></h2>
+        <div class="shot-layout">
+          <div class="shot-frame has-video">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>本機實操：右側面板「子代理」與「背景任務」即時狀態</span>
+            <div class="shot-canvas">
+              <video class="shot-video" src="../../assets/videos/stage4_subagents_overview.mp4" poster="../../assets/videos/stage4_subagents_overview_poster.png" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+          <div class="step-rail">
+            <h3>🎭 經典三角色並行模式</h3>
+            <div class="op-step safe">🔍 <strong>Researcher</strong>：唯讀各自看不同部門報告，主對話 0 污染！</div>
+            <div class="op-step">🛠️ <strong>Builder</strong>：照 <code>Spec.md</code> 寫碼（多路編輯可開隔離工作區）。</div>
+            <div class="op-step">✅ <strong>Verifier</strong>：不聽口頭保證，獨立重跑測試把關！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">實戰情境：<span class="hl">3 路子代理同時審查《示範_三部門季報》</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>📂 本集真實三部門文件</h3>
+            <div class="step-row">• <code>法務審核意見.md</code>（延誤日罰千分之二＋免責附件）<br>• <code>財務成本試算.md</code>（預算 45萬→48.8萬，毛利 34.2%）<br>• <code>技術架構評估.md</code>（12/15 Gateway、ERP 輪詢瓶頸）</div>
+          </div>
+          <div class="card-box">
+            <h3>🎯 交叉比對抓出的「隱藏關聯」</h3>
+            <div class="step-row ok">單看技術只知 ERP 需輪詢；單看法務只知延誤要罰款。三路彙整立刻發現：<strong>「必須在免責附件註明因甲方 ERP 未開 API 造成的延遲不計罰！」</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">開箱開發者技巧：<span class="hl">看懂背景任務狀態＆獨立 Workspace</span></h2>
+        <div class="split-2">
+          <div class="card-box">
+            <h3>👀 右側「總覽 → 背景任務」</h3>
+            <div class="step-row ok">分派子代理後<strong>不需要一直追問進度</strong>！主代理會等子代理完成通知自動喚醒彙整。</div>
+          </div>
+          <div class="card-box">
+            <h3>🌿 唯讀 vs 編輯分身隔離</h3>
+            <div class="step-row">讀取檢查的子代理維持唯讀不建新工作區；同時要改程式的多路作者則可開隔離工作區避免互相覆蓋。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">EP09 實作練習室：<span class="hl">Spec 驅動 ＋ 3 路子代理交叉彙整！</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🎀 Hello Kitty 的 4 步驟實戰檢核</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 打開《範本_規格書Spec.md》確認 Spec 三要素與驗收標準寫法<span class="chk-sub">練習寫作「不修改原 CSV」等明確負向規格</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 把《示範_三部門季報》資料夾加進對話，複製右邊多代理指派指令<span class="chk-sub">讓主代理派 3 位唯讀研究員分頭審查法務、財務、技術</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 檢查最終彙整簡報是否有抓出「ERP 延遲免責＋48.8 萬預算」交叉關聯<span class="chk-sub">體驗不塞爆單一視窗的精準決策報告</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 完成以上練習，勾滿 4 格獲得 EP09 徽章！<span class="chk-sub">下一集就是進階版最終回：排程治理與生產環境安全稽核！</span></div></div>
+          </div>
+          <div class="helper-bench">
+            <div>
+              <h4>🧬 一鍵複製「3 路子代理交叉審閱」指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請針對《示範_三部門季報》派出 3 個唯讀子代理（法務審查員、財務分析員、技術架構師）各自獨立分析對應檔案，回報重點風險與數字後，由主代理彙整出 1 份跨部門決策簡報，特別標出「跨部門互相影響的隱藏關聯與待簽核項目」！</div>
+              <div class="bench-btn-row" style="margin-top:0.55cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 EP09 驗收標準對照：</strong><br>
+              ① 成功派出 3 路分身各自讀取檔案，最終主代理彙整成乾淨結論。<br>
+              ② 必須抓出關鍵跨部門交集：「技術端 ERP 未開 API 風險」必須由「法務端納入違約免責附件」；財務端追加 3.8 萬後毛利仍達 34.2% 可核准！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">下集預告：<span class="hl">最終回 EP10！排程秘書與生產環境只讀資安稽核</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">FINAL・進階 EP10</span>
+            <h3>領取你的 Hello Kitty 進階畢業認證與企業安全守則 🔐🎓</h3>
+            <p>最後一集 EP10 要把所有招數收進定時自動化排程（<code>/schedule</code>），並建立連線正式主機與 K8s 時絕對不能跨越的 <strong>Read-Only 企業級資安防線</strong>！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">🔐 進階最終回亮點</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">✓ Cron 排程與背景管理<br>✓ SSH/K8s 只讀原則＋實測證據準則</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP08_Plugins與MCP安全串接/ep08_動畫預覽.html">◀ 回到 EP08：Plugins 與 MCP 串接</a>
+            <a class="ep-cta-btn primary" href="../EP10_排程治理與企業資安稽核/ep10_動畫預覽.html">立刻進入最終回 EP10 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🎀</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🎀 Hello Kitty 小助教</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="hsiaochen" selected>🔊 曉臻（溫柔知性女聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="yunxi">🔊 雲希（陽光男聲）</option>
+          <option value="xiaoyi">🔊 小藝（可愛卡通聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hellokitty_rig.js"></script>
+  <script src="../course_hub_adv.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🎀 Hello Kitty 小助教：先寫 Spec 再寫碼、大任務拆給子代理，準確率與穩定度瞬間翻倍！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "歡迎來到第四階段 EP09！面對大型跨部門任務或開發小工具時，高手靠的是兩大架構絕招：Spec-Driven 與多子代理並行分工。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：一份好 Spec 必須寫清楚輸入輸出契約與可執行驗收標準。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "所謂 Spec-Driven，就是在寫第一行程式前，先定好輸入輸出格式、不可破壞條件跟驗收標準，做到真正零返工。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：把研究、實作與獨立驗收拆給不同子代理，避免單一上下文塞爆！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "遇到要讀幾十份資料的大案子，把任務拆成唯讀研究員、實作手跟驗收員三路子代理並行處理，最後只把精華回傳主對話。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：三路彙整能揪出單一部門看不見的跨部門隱藏關聯！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "用本集三部門季報舉例：分開看技術跟法務很容易漏掉關聯，三路彙整後馬上抓出「技術 ERP 輪詢風險一定要寫進法務免責附件」！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：派工後不需手動輪詢進度，子代理完成會自動喚醒主對話。",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "在背景任務執行期間，系統會在子代理完工時自動通知喚醒，唯讀研究保持原地進行、並行寫程式才需要開隔離工作區。" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：派 3 位唯讀子代理幫你交叉審查《示範_三部門季報》吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "現在複製右邊指令派出三路子代理審查法務、財務與技術報告，核對它們有沒有抓出隱藏交集，勾滿四格拿徽章！" }
+        ]
+      },
+      {
+        tip: "🎀 Hello Kitty 小助教：下一集最終回 EP10！自動化排程＋企業資安稽核與結業認證！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5200, text: "下一集就是進階版最終回 EP10！Kitty 要帶你掌握自動化排程與生產環境只讀資安紅線，準備領取你的結業證書吧！下集見！" }
+        ]
+      }
+    ];
+    window.initEpisodePlayer({ epId: "ep09", mascot: "hellokitty", assetsBase: "../../assets", scenes: SCENES });
+  </script>
+</body>
+</html>

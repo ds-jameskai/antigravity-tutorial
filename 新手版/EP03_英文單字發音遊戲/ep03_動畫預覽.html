@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EP03｜把英文單字變成「會發音的闖關遊戲」（含 HTML 開檔教學）</title>
+  <link rel="stylesheet" href="../../assets/episode_base.css" />
+  <style>
+    .sense-grid { width: 93%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15cqw; }
+    .sense-card {
+      background: #fff; border: 2.5px solid var(--teal-light); border-radius: 1.3cqw;
+      padding: 1.15cqw 1.25cqw; box-shadow: var(--shadow); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.55cqw;
+    }
+    .sense-card .big-ic { font-size: 2.7cqw; }
+    .sense-card h3 { margin: 0; font-size: 1.2cqw; color: var(--teal-dark); }
+    .sense-card p { margin: 0; font-size: 0.88cqw; color: var(--muted); line-height: 1.5; }
+    .sense-chip { background: #e8f8f7; color: var(--teal-dark); font-size: 0.8cqw; font-weight: 800; padding: 0.2cqw 0.65cqw; border-radius: 999px; }
+
+    .formula-row { width: 94%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1cqw; margin-bottom: 0.85cqw; }
+    .f-card {
+      background: #fff; border: 2.5px solid var(--yellow); border-radius: 1.25cqw;
+      padding: 1.05cqw 1.2cqw; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.45cqw;
+    }
+    .f-tag { align-self: flex-start; background: var(--coral-deep); color: #fff; font-size: 0.84cqw; font-weight: 800; padding: 0.16cqw 0.62cqw; border-radius: 999px; }
+    .f-card h3 { margin: 0; font-size: 1.2cqw; color: var(--ink); }
+    .f-card p { margin: 0; font-size: 0.88cqw; color: var(--muted); line-height: 1.48; }
+    .formula-bar {
+      width: 94%; background: #fffdf7; border: 2px dashed var(--teal); border-radius: 1cqw;
+      padding: 0.7cqw 1.1cqw; font-size: 0.94cqw; font-weight: 700; color: var(--teal-dark); text-align: center;
+    }
+
+    .plus-pop { left: 19cqw; bottom: 4.5cqw; width: 13cqw; }
+    .raw-code-mock {
+      background: #1e293b; color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border-radius: 0.82cqw; padding: 0.72cqw 0.9cqw; font-size: 0.8cqw; line-height: 1.52;
+    }
+    .live-game-box {
+      background: linear-gradient(155deg, #fff 0%, #eafaf9 100%);
+      border: 3px solid var(--teal); border-radius: 1.35cqw; padding: 1.1cqw 1.25cqw;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.62cqw;
+    }
+    .lg-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.86cqw; font-weight: 800; color: var(--teal-dark); }
+    .lg-word {
+      background: var(--yellow); border-radius: 1cqw; padding: 0.8cqw 0.98cqw;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8cqw;
+    }
+    .lg-word strong { font-size: 1.6cqw; color: var(--ink); }
+    .speak-btn {
+      background: var(--teal); color: #fff; border: none; border-radius: 999px;
+      padding: 0.4cqw 0.88cqw; font-size: 0.86cqw; font-weight: 800; cursor: pointer;
+    }
+    .lg-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.48cqw; }
+    .lg-opt {
+      background: #fff; border: 2px solid #d5eceb; border-radius: 0.78cqw;
+      padding: 0.52cqw 0.72cqw; font-size: 0.92cqw; font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .lg-opt.good { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .lg-opt.bad { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+    .lg-feedback { font-size: 0.86cqw; font-weight: 800; color: var(--coral-deep); min-height: 1.25cqw; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="ep-pill">
+      <span class="tag">EP03</span>
+      <span>英文發音遊戲＆HTML開檔</span>
+    </div>
+
+    <div class="scenes">
+      <!-- 第 1 幕 -->
+      <section class="scene active" data-scene="0">
+        <h2 class="scene-title">死背單字好無聊？<span class="hl">讓 AI 變出會發音的闖關小遊戲！</span></h2>
+        <div class="split-2">
+          <div class="card-box warm">
+            <h3>😴 以前這樣背單字…</h3>
+            <div class="pill-list">
+              <div class="step-row warn">📖 看著黑字表格一直抄寫 <code>aquarium</code></div>
+              <div class="step-row warn">🤐 不知道怎麼唸、念錯也沒人提醒</div>
+              <div class="step-row warn">🥱 背完第 10 個忘記第 1 個，超想睡覺！</div>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>🎮 今天用 Antigravity 做一個遊戲！</h3>
+            <div class="pill-list">
+              <div class="step-row ok">🔊 點喇叭按鈕就會大聲唸出標準英文發音！</div>
+              <div class="step-row ok">🃏 自己做的 4 選 1 聽寫闖關，答對還加分</div>
+              <div class="step-row ok">👀 還會教你<strong>做好的 <code>.html</code> 網頁怎麼打開玩！</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 2 幕：AI 看聽說 -->
+      <section class="scene" data-scene="1">
+        <h2 class="scene-title">認識 AI 三大超能力：<span class="hl">會看、會聽、還會開口說！</span></h2>
+        <div class="sense-grid">
+          <div class="sense-card">
+            <span class="big-ic">👀</span>
+            <h3>1. AI 看得懂照片跟檔案</h3>
+            <p>點左下角 <strong>「＋」</strong> 傳課本單字表照片，或選進 <code>示範_U1英文單字.txt</code>，裡面的單字音標全看懂！</p>
+            <span class="sense-chip">位置：輸入框左下 ＋</span>
+          </div>
+          <div class="sense-card">
+            <span class="big-ic">🎤</span>
+            <h3>2. AI 聽得懂你講話</h3>
+            <p>懶得打字時，按下輸入框右下角的 <strong>「🎤 麥克風」</strong>，直接用講的請它做網頁！</p>
+            <span class="sense-chip">位置：輸入框右下 🎤</span>
+          </div>
+          <div class="sense-card">
+            <span class="big-ic">🔊</span>
+            <h3>3. AI 做出的網頁會發音</h3>
+            <p>它幫你寫的 HTML 互動小遊戲，能叫 MacBook 內建語音大聲唸出英文單字跟例句！</p>
+            <span class="sense-chip">內建：英文發音引擎</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 幕：魔法公式三要素 -->
+      <section class="scene" data-scene="2">
+        <h2 class="scene-title">學起來終身受用：<span class="hl">魔法提示詞 3 要素！</span></h2>
+        <div class="formula-row">
+          <div class="f-card">
+            <span class="f-tag">要素 ① 角色</span>
+            <h3>請 AI 扮演誰？</h3>
+            <p>例如：「請你當一位可愛活潑的<strong>英文小老師</strong>」→ 講話語氣跟難易度瞬間對準新手程度！</p>
+          </div>
+          <div class="f-card">
+            <span class="f-tag">要素 ② 任務</span>
+            <h3>要完成什麼事？</h3>
+            <p>例如：「把這 10 個單字做成<strong>單檔 HTML 互動闖關遊戲</strong>」→ 目標越具體，做出來越準！</p>
+          </div>
+          <div class="f-card">
+            <span class="f-tag">要素 ③ 格式</span>
+            <h3>要長怎樣、加什麼功能？</h3>
+            <p>例如：「馬卡龍水藍風、要有<strong>🔊 發音按鈕</strong>、做完幫我用瀏覽器打開！」→ 一步到位！</p>
+          </div>
+        </div>
+        <div class="formula-bar">✨ 黃金口訣：<strong>你演誰（角色）</strong> ＋ <strong>做什麼（任務）</strong> ＋ <strong>長怎樣（格式）</strong> ＝ 零失敗神級成品！</div>
+      </section>
+
+      <!-- 第 4 幕：1:1 畫面操作：夾單字檔 + 請求審閱 -->
+      <section class="scene" data-scene="3">
+        <h2 class="scene-title">第 1～2 步：<span class="hl">在 Antigravity 夾入單字檔並確認盾牌</span></h2>
+        <div class="agy-win" id="s4Win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title" id="s4Title">英文單字遊戲 <span>/ Unit 1 闖關網頁</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-side-item">🕒 自動化</div>
+              <div class="agy-side-item">🧩 外掛</div>
+              <div class="agy-side-sec">對話清單</div>
+              <div class="agy-chat-row active">Unit 1 闖關網頁</div>
+              <div class="agy-settings-btn">⚙️ 設定</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div style="margin:auto 0;text-align:center;color:var(--muted);font-size:1.05cqw;">
+                  點輸入框上方「專案」選好 <code>EP03_英文單字發音遊戲</code>，<br>或按左下 <strong>「＋ → 📎 檔案」</strong> 選入 <code>示範_U1英文單字.txt</code>！
+                </div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-top-pills">
+                  <span class="ctx-pill hl-pill">📁 EP03_英文單字發音遊戲 ⌄</span>
+                  <span class="ctx-pill" id="s4Attach" style="display:none;background:#fef3c7;border-color:#fbbf24;color:#92400e;">📎 示範_U1英文單字.txt</span>
+                </div>
+                <div class="composer-input-area ph">準備貼上三要素指令，讓 AI 寫出遊戲網頁…</div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus" id="s4Plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱 ⌄</span><span>🎤</span><span class="c-send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-item">📄 檔案</div>
+                <div class="ov-file-pill" id="s4OvFile" style="display:none;">示範_U1英文單字.txt</div>
+                <div class="ov-item">🧩 外掛</div>
+              </div>
+            </aside>
+          </div>
+          <div class="popover plus-pop" id="s4PlusPop">
+            <div class="pop-head">新增內容</div>
+            <div class="pop-row hl-teal"><span>📎</span><span>檔案（選單字檔！）</span></div>
+            <div class="pop-row"><span>📁</span><span>資料夾</span></div>
+            <div class="pop-row"><span>@</span><span>提及</span></div>
+            <div class="pop-row"><span>📝</span><span>操作</span></div>
+          </div>
+          <div class="spotlight" id="s4Spot"></div>
+          <div class="callout" id="s4Call"></div>
+        </div>
+      </section>
+
+      <!-- 第 5 幕：實戰演示生成 HTML -->
+      <section class="scene" data-scene="4">
+        <h2 class="scene-title">第 3 步：<span class="hl">送出三要素咒語 → 審閱允許 → 遊戲誕生！</span></h2>
+        <div class="agy-win">
+          <div class="agy-topbar">
+            <div class="mac-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+            <div class="nav-icons">◧ ← → ⌕</div>
+            <div class="top-ctx-title">EP03_英文單字發音遊戲 <span>/ Unit 1 闖關網頁</span></div>
+            <div class="agy-top-right">⋮ ◫</div>
+          </div>
+          <div class="agy-body">
+            <aside class="agy-sidebar">
+              <div class="agy-new-btn"><span>＋ 新增對話</span></div>
+              <div class="agy-chat-row active">Unit 1 闖關網頁</div>
+            </aside>
+            <div class="agy-center">
+              <div class="chat-stream">
+                <div class="msg-user" id="s5User" style="display:none;">請你當可愛的英文小老師，把《示範_U1英文單字.txt》做成馬卡龍風 HTML 互動發音闖關網頁 <code>unit1_vocab_game.html</code>！</div>
+                <div class="msg-ai" id="s5Ai" style="display:none;">🎮 完成啦！已幫你做好 <code>unit1_vocab_game.html</code>！接下來教你怎麼打開它才會看到漂亮的彩色畫面喔 👇</div>
+              </div>
+              <div class="composer-card">
+                <div class="composer-input-area" id="s5Typed"></div>
+                <div class="composer-bottom">
+                  <div class="c-left"><span class="c-plus">＋</span><span>Gemini 4 Hydrogen 中 ⌄</span></div>
+                  <div class="c-right"><span class="c-perm safe-hl">🔒 請求審閱</span><span>🎤</span><span class="c-send" id="s5Send">➔</span></div>
+                </div>
+              </div>
+            </div>
+            <aside class="agy-right">
+              <div class="overview-card">
+                <div class="ov-title">總覽</div>
+                <div class="ov-file-pill">示範_U1英文單字.txt</div>
+                <div class="ov-file-pill" id="s5OutFile" style="display:none;background:#dcfce7;color:#166534;font-weight:800;">✨ unit1_vocab_game.html</div>
+              </div>
+            </aside>
+          </div>
+          <div class="review-modal" id="s5Modal">
+            <h4>🔒 請求審閱｜AI 想新增小遊戲網頁</h4>
+            <div class="review-list">📂 位置：<code>EP03_英文單字發音遊戲/</code><br>✨ 新增網頁：<code>unit1_vocab_game.html</code></div>
+            <div class="review-actions"><button class="btn-deny">拒絕</button><button class="btn-allow" id="s5Allow">✓ 允許執行</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 幕（全新！）：為什麼點右邊是原始碼？HTML 網頁怎麼打開玩？ -->
+      <section class="scene" data-scene="5">
+        <h2 class="scene-title">新手必看！<span class="hl">為什麼右邊點開全是英文程式碼？怎麼打開玩？</span></h2>
+        <div class="live-vid-layout">
+          <div class="live-vid-frame">
+            <span class="live-rec-badge"><span class="live-rec-dot"></span>真實成品實錄：點擊發音＋4選1闖關＋翻牌記憶</span>
+            <video class="live-vid-player" src="../../assets/videos/beg_ep03_vocab_game.mp4" poster="../../assets/videos/beg_ep03_vocab_game_poster.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="card-box">
+            <h3>🌐 怎麼把程式碼變成左邊這個遊戲？</h3>
+            <div class="step-row warn">❓ 右邊點開檔案全是英文 HTML 程式碼？完全正常！那是電腦看懂的食譜。</div>
+            <div class="step-row ok">① 在 Finder 找到產生的 <code>.html</code> 檔案，對它點兩下用 Chrome／Safari 打開！</div>
+            <div class="step-row ok">② 就會變出左邊影片裡會唸發音、能 4 選 1 闖關又能 10 字翻牌記憶的單字遊戲！</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 幕：現場試玩 + 範例成品預覽 -->
+      <section class="scene" data-scene="6">
+        <h2 class="scene-title">用瀏覽器打開後長這樣！<span class="hl">現場試玩 ＋ 100 分標準答案</span></h2>
+        <div class="split-2">
+          <div class="live-game-box">
+            <div class="lg-top"><span>🎮 現場體驗（點喇叭＋選項試試！）</span><span id="lgScore">得分：0</span></div>
+            <div class="lg-word">
+              <div>
+                <strong>aquarium</strong>
+                <div style="font-size:0.82cqw;color:#64748b;font-weight:700;">[əˈkwɛrɪəm]</div>
+              </div>
+              <button class="speak-btn" id="btnSpeakEn">🔊 點聽英文發音</button>
+            </div>
+            <div class="lg-opts" id="lgOpts">
+              <button class="lg-opt" data-ans="1">A. 水族館</button>
+              <button class="lg-opt" data-ans="0">B. 圖書館</button>
+              <button class="lg-opt" data-ans="0">C. 筆記本</button>
+              <button class="lg-opt" data-ans="0">D. 科學課</button>
+            </div>
+            <div class="lg-feedback" id="lgFeed">💡 先按「🔊 點聽英文發音」聽聽看發音，再選正確中文意思！</div>
+          </div>
+
+          <div class="card-box">
+            <h3>✅ 100 分標準答案（還附完整成品讓你看！）</h3>
+            <div class="pill-list">
+              <div class="step-row ok">1. 用<strong>瀏覽器</strong>打開是彩色遊戲畫面（不是黑底程式碼）</div>
+              <div class="step-row ok">2. 10 個 Unit 1 單字都在裡面，按喇叭真的會唸英文！</div>
+            </div>
+            <a class="bench-btn coral" href="範例成品_Unit1單字闖關遊戲.html" target="_blank" style="align-self:flex-start;margin-top:0.3cqw;font-size:0.94cqw;padding:0.55cqw 1.1cqw;">🎮 點我看「完整 10 題範例成品網頁」（開新分頁）</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 幕：互動 4 步驟練習室 -->
+      <section class="scene" data-scene="7">
+        <h2 class="scene-title">輪到你做自己的英文遊戲囉！<span class="hl">跟著 4 步拿徽章</span></h2>
+        <div class="lab-split">
+          <div class="challenge-card">
+            <h3>🐟 漢頓的 4 步驟實作任務</h3>
+            <div class="chk-item"><div class="chk-box">✓</div><div>1. 找到練習單字檔<span class="chk-sub">EP03_英文單字發音遊戲 / 示範_U1英文單字.txt</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>2. 在 Antigravity 點左下「＋ → 📎 檔案」夾入單字檔<span class="chk-sub">確認右下保護盾牌開在 🔒 請求審閱</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>3. 複製右邊咒語送出（連「自動用瀏覽器打開」都寫進去囉！）<span class="chk-sub">審閱按「✓ 允許執行」建立 .html 並用瀏覽器開啟</span></div></div>
+            <div class="chk-item"><div class="chk-box">✓</div><div>4. 在瀏覽器裡開聲音玩到 100 分！<span class="chk-sub">記得：別點右邊原始碼，去 Finder 點兩下或叫 AI 用瀏覽器打開！</span></div></div>
+          </div>
+
+          <div class="helper-bench">
+            <div>
+              <h4>🪄 一鍵複製「做遊戲＋自動開瀏覽器」魔法指令：</h4>
+              <div class="prompt-copy-box" id="promptText">請你當一位可愛活潑的「英文小老師」，幫我把附件《示範_U1英文單字.txt》裡的 10 個單字，做成一個單檔 HTML 互動闖關網頁《unit1_vocab_game.html》。格式要求：馬卡龍水藍手帳風、每題都有「🔊 唸出英文發音」按鈕、4 選 1 選擇題＋翻牌記憶模式，做好後請直接幫我用預設瀏覽器打開！</div>
+              <div class="bench-btn-row" style="margin-top:0.5cqw;">
+                <button class="bench-btn coral" id="btnCopyPrompt">📋 一鍵複製指令</button>
+                <a class="bench-btn teal" href="範例成品_Unit1單字闖關遊戲.html" target="_blank">🎮 看範例成品</a>
+                <button class="bench-btn soft" id="btnToggleAns">🔍 點我看「標準答案」對照</button>
+              </div>
+            </div>
+            <div class="ans-drawer" id="ansDrawer">
+              <strong>🏆 標準答案小抄：</strong><br>
+              ① Safari / Chrome 自動彈出彩色遊戲網頁（或在 Finder 點兩下打開）<br>
+              ② 10 個單字按喇叭都會唸英文、答對會加分！（可點「🎮 看範例成品」對照）
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 9 幕：EP04 預告 -->
+      <section class="scene" data-scene="8">
+        <h2 class="scene-title">下集預告：<span class="hl">專案怎麼分？.md 怎麼看？考卷・課文・錄音大整理！</span></h2>
+        <div class="teaser-card">
+          <div>
+            <span class="teaser-pill">STAGE 2・EP04</span>
+            <h3>打造新手最強數位書包！所有放學素材一次收乾淨 📸🎙️</h3>
+            <p>下一集第 4 集超精彩：教你整學期<strong>專案跟資料夾怎麼分</strong>、純文字 <strong>.md 筆記怎麼看漂亮排版</strong>，還有放學後的<strong>考卷、重要課文、上課重點錄音</strong>怎麼讓 AI 整理！</p>
+          </div>
+          <div class="teaser-preview">
+            <div style="font-size:0.95cqw;font-weight:800;color:var(--teal-dark);margin-bottom:0.45cqw;">📥 00_待整理收件匣 ➔ 各科歸檔</div>
+            <div class="step-row ok" style="font-size:0.84cqw;">📸 重要課文＆紅筆考卷拍照<br>🎙️ 上課重點錄音 .mp3 ➔ 漂亮 .md 筆記！</div>
+          </div>
+          <div class="ep-cta-row">
+            <a class="ep-cta-btn secondary" href="../EP02_10秒整理書包資料夾/ep02_動畫預覽.html">◀ 回到 EP02：10 秒整理書包</a>
+            <a class="ep-cta-btn primary" href="../EP04_專案與md拍照筆記/ep04_動畫預覽.html">立刻進入 EP04：打造數位書包 ▶</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mascot-dock" id="mascotDock"><div class="hangyodon-wrap"><div id="hangyodonStage"></div><div class="talk-fx"><span>🫧</span><span>✨</span></div></div></div>
+    <div class="subtitle-wrap"><div class="mascot-tag" id="mascotTip">🐟 醜魚漢頓小老師</div><div class="subtitle-bar" id="subtitleBar"></div></div>
+    <div class="top-hud">
+      <div class="controls" id="controls">
+        <button class="ctrl-btn primary" id="btnPlay">▶ 自動播放</button>
+        <div class="dots" id="dots"></div>
+        <select class="ctrl-select" id="voiceSelect" title="選擇配音員">
+          <option value="yunxi" selected>🔊 雲希（陽光男聲）</option>
+          <option value="hsiaoyu">🔊 曉雨（台灣活潑女聲）</option>
+          <option value="hsiaochen">🔊 曉臻（台灣溫柔姐姐）</option>
+          <option value="xiaoyi">🔊 小藝（卡通超萌聲）</option>
+          <option value="mute">🔇 靜音</option>
+        </select>
+      </div>
+      <button class="hud-fab" id="hudToggle" title="隱藏控制列 (H)" aria-label="切換控制列">✕</button>
+    </div>
+  </div>
+
+  <script src="lipsync_data.js"></script>
+  <script src="../../assets/hangyodon_rig.js"></script>
+  <script src="../../assets/course_hub.js"></script>
+  <script src="../../assets/episode_player.js"></script>
+  <script>
+    const SCENES = [
+      {
+        tip: "🐟 醜魚漢頓小老師：今天要把英文單字變身成會發音的小遊戲，還教你怎麼打開玩！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 4600, text: "嗨囉！歡迎來到第 3 集，我是醜魚漢頓小老師！" },
+          { ms: 5400, text: "每次背英文單字盯著黑字一直抄是不是超想睡覺？今天我們要把課本 Unit 1 單字變成會發音的闖關遊戲！" },
+          { ms: 5000, text: "而且漢頓還會手把手教你：做出來的 HTML 網頁檔要怎麼在 Mac 上打開才看得到彩色畫面喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：AI 看得懂照片、聽得懂麥克風，還會做發音網頁！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "先認識 AI 的三種感官！第一，點左下角加號丟課本照片或單字文字檔，它全部看得懂。" },
+          { ms: 5000, text: "第二，按右下角麥克風可以直接開口跟它說話；第三，它寫出來的遊戲網頁還能大聲唸出標準英文！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：背好魔法公式「角色 ＋ 任務 ＋ 格式」，成品超漂亮！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5200, text: "想讓 AI 一次做出超好玩的網頁，只要記住魔法提示詞三要素：角色、任務、加上格式！" },
+          { ms: 5400, text: "角色請它當英文小老師，任務是把 10 個單字做成 HTML 闖關遊戲，格式就指定馬卡龍水藍風加上發音按鈕！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：用左下「＋ → 檔案」把單字清單交給 AI！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5400, text: "第 1 步，在 Antigravity 開新對話，點左下角加號選「檔案」，把示範_U1英文單字選進來。", fn: ({ spot, $ }) => { $("s4PlusPop").classList.add("show"); spot("#s4Win", "#s4Plus", "#s4Spot", "#s4Call", "點左下「＋」→ 選「📎 檔案」夾入單字檔", "left:34cqw;bottom:6.5cqw;"); } },
+          { ms: 5200, text: "看到輸入框上面掛上黃色附件標籤就成功囉，模型選輕快省用量的 Hydrogen，盾牌一樣保持請求審閱！", fn: ({ spot, $ }) => { $("s4PlusPop").classList.remove("show"); $("s4Attach").style.display = "inline-flex"; $("s4OvFile").style.display = "block"; spot("#s4Win", "#s4Attach", "#s4Spot", "#s4Call", "附件掛上去囉！", "left:30cqw;bottom:9.5cqw;"); } }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：看到只新增 HTML 遊戲檔、沒刪原檔，就按允許！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5000, text: "接著把三要素魔法指令貼進輸入框，按下藍色送出箭頭！", fn: ({ later, $ }) => {
+            const txt = "請你當可愛的英文小老師，把單字檔做成會發音的 HTML 闖關遊戲！";
+            let i = 0;
+            const t = () => {
+              $("s5Typed").textContent = txt.slice(0, i);
+              i += 3;
+              if (i <= txt.length + 2) later(t, 36);
+              else { $("s5Send").classList.add("pressed"); later(() => { $("s5Typed").textContent = ""; $("s5Send").classList.remove("pressed"); $("s5User").style.display = "block"; }, 280); }
+            };
+            t();
+          } },
+          { ms: 5400, text: "彈出請求審閱視窗時，確認只新增一個 unit1_vocab_game.html 網頁檔，按「允許執行」就做好囉！", fn: ({ later, $ }) => { $("s5User").style.display = "block"; $("s5Modal").classList.add("show"); $("s5Allow").classList.add("pulse"); later(() => { $("s5Modal").classList.remove("show"); $("s5Ai").style.display = "block"; $("s5OutFile").style.display = "block"; }, 2100); } }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：超重要！右邊總覽點開是「原始碼」，用瀏覽器開才是彩色遊戲喔！",
+        waving: false, celebrate: false,
+        beats: [
+          { ms: 5600, text: "注意喔！很多新手去點右邊總覽裡的檔案，看到整頁英文 html 程式碼嚇一跳，以為做壞了！其實那只是背後的設計圖原始碼！" },
+          { ms: 5800, text: "想玩彩色遊戲有兩招：最簡單是直接跟 AI 說「幫我用預設瀏覽器打開網頁」，或是去電腦下方藍白笑臉 Finder 點兩下檔案就能玩！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：點左邊喇叭跟選項試玩，也可以點右邊看完整 10 題範例成品！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5200, text: "用瀏覽器打開後就會像左邊這樣超可愛！你可以現在點一下喇叭按鈕，聽它唸出 aquarium 水族館！" },
+          { ms: 5000, text: "右邊還有一顆「點我看完整 10 題範例成品」按鈕，點開就能看到做完 100 分的網頁長什麼樣子喔！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：換你在電腦上做一份專屬英文遊戲吧！",
+        waving: false, celebrate: true,
+        beats: [
+          { ms: 5400, text: "現在輪到你實作囉！右邊的一鍵複製咒語已經幫你把「做好後直接用預設瀏覽器打開」寫進去了。" },
+          { ms: 4800, text: "成功彈出瀏覽器並開聲音玩到 100 分，記得把左邊 4 個勾勾都點起來領徽章！" }
+        ]
+      },
+      {
+        tip: "🐟 醜魚漢頓小老師：第 4 集要教你專案怎麼分、.md 怎麼看，還有考卷跟錄音整理術！",
+        waving: true, celebrate: false,
+        beats: [
+          { ms: 5400, text: "恭喜把第一座破冰新手島全部通關！下一集第 4 集超重要，要教你整學期專案跟資料夾怎麼分、純文字 .md 怎麼看！" },
+          { ms: 4800, text: "還會教你放學後的考卷、課文跟上課錄音怎麼讓 AI 整理，我們第 4 集見，掰掰咕嚕！" }
+        ]
+      }
+    ];
+
+    window.initEpisodePlayer({
+      epId: "ep03",
+      scenes: SCENES,
+      onResetScene(idx, { $ }) {
+        if (idx === 3) {
+          $("s4PlusPop").classList.remove("show");
+          $("s4Attach").style.display = "none";
+          $("s4OvFile").style.display = "none";
+          $("s4Spot").classList.remove("show");
+          $("s4Call").classList.remove("show");
+        }
+        if (idx === 4) {
+          $("s5Typed").textContent = "";
+          $("s5Send").classList.remove("pressed");
+          $("s5User").style.display = "none";
+          $("s5Ai").style.display = "none";
+          $("s5Modal").classList.remove("show");
+          $("s5Allow").classList.remove("pulse");
+          $("s5OutFile").style.display = "none";
+        }
+      },
+      onReady({ $ }) {
+        const speakBtn = $("btnSpeakEn");
+        if (speakBtn) {
+          speakBtn.onclick = () => {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance("aquarium");
+              u.lang = "en-US"; u.rate = 0.88;
+              window.speechSynthesis.speak(u);
+              $("lgFeed").textContent = "🔊 正在唸出：aquarium（水族館）！";
+            } else {
+              $("lgFeed").textContent = "🔊 aquarium [əˈkwɛrɪəm] ＝ 水族館！";
+            }
+          };
+        }
+        document.querySelectorAll("#lgOpts .lg-opt").forEach((btn) => {
+          btn.onclick = () => {
+            document.querySelectorAll("#lgOpts .lg-opt").forEach((b) => b.classList.remove("good", "bad"));
+            if (btn.dataset.ans === "1") {
+              btn.classList.add("good");
+              $("lgScore").textContent = "得分：100 🌟";
+              $("lgFeed").textContent = "🎉 答對了！aquarium 就是水族館，超級棒！";
+            } else {
+              btn.classList.add("bad");
+              $("lgFeed").textContent = "💡 差一點點～按一下上面喇叭再聽一次提示喔！";
+            }
+          };
+        });
+      }
+    });
+  </script>
+</body>
+</html>
